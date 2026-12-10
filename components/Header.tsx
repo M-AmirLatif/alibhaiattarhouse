@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown, Globe, Menu, Search, ShoppingBag, X } from "lucide-react";
-import { BRAND, CATEGORIES } from "@/lib/brand";
+import { BRAND } from "@/lib/brand";
 import { useCart } from "@/components/CartContext";
 import { useLanguage } from "@/components/LanguageContext";
 
@@ -12,11 +12,46 @@ interface HeaderProps {
   showScentQuiz?: boolean;
 }
 
+const NAV_GROUPS = [
+  {
+    key: "fragrances",
+    labelEn: "Fragrances",
+    labelUr: "خوشبوئیں",
+    items: [
+      { slug: "attars", name: "Pure Attars", urduName: "عطر" },
+      { slug: "mens-perfumes", name: "Men's Perfumes", urduName: "مردانہ پرفیومز" },
+      { slug: "womens-perfumes", name: "Women's Perfumes", urduName: "زنانہ پرفیومز" },
+      { slug: "unisex-perfumes", name: "Unisex Perfumes", urduName: "یونیسیکس پرفیومز" },
+    ],
+  },
+  {
+    key: "oud",
+    labelEn: "Oud",
+    labelUr: "عود",
+    items: [
+      { slug: "oud", name: "All Oud", urduName: "عود" },
+      { slug: "everyday-oud", name: "Everyday Oud", urduName: "روزمرہ عود" },
+      { slug: "traditional-oud", name: "Traditional Oud", urduName: "روایتی عود" },
+      { slug: "premium-oud-oil", name: "Premium Oud Oil", urduName: "پریمیم عود آئل" },
+    ],
+  },
+  {
+    key: "accessories",
+    labelEn: "Accessories",
+    labelUr: "لوازمات",
+    items: [
+      { slug: "tasbeeh", name: "Tasbeeh", urduName: "تسبیح" },
+      { slug: "empty-bottles", name: "Empty Bottles", urduName: "خالی بوتلیں" },
+    ],
+  },
+] as const;
+
 export function Header({ showScentQuiz = false }: HeaderProps) {
   const { itemCount, openCart } = useCart();
   const { lang, toggleLang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [collectionsOpen, setCollectionsOpen] = useState(false);
+  const [openDesktopGroup, setOpenDesktopGroup] = useState<string | null>(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>("fragrances");
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -115,10 +150,10 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
             </div>
           </div>
 
-          {/* Desktop Centered Uppercase Navigation */}
+          {/* Desktop Centered Uppercase Navigation with Separate Category Dropdowns */}
           <nav
             aria-label="Main navigation"
-            className="hidden md:flex items-center justify-center gap-8 pb-3.5 text-xs uppercase tracking-[0.18em] text-espresso"
+            className="hidden md:flex items-center justify-center gap-7 lg:gap-8 pb-3.5 text-xs uppercase tracking-[0.16em] text-espresso"
           >
             <Link href="/" className="hover:text-gold-deep transition-colors py-1">
               {t("home")}
@@ -127,40 +162,46 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
               {t("shopAll")}
             </Link>
 
-            <div
-              className="relative"
-              onMouseEnter={() => setCollectionsOpen(true)}
-              onMouseLeave={() => setCollectionsOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => setCollectionsOpen((v) => !v)}
-                aria-expanded={collectionsOpen}
-                className="inline-flex items-center gap-1 hover:text-gold-deep transition-colors py-1 uppercase"
-              >
-                <span>{t("collections")}</span>
-                <ChevronDown className="w-3.5 h-3.5" />
-              </button>
-              {collectionsOpen && (
-                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60 z-50">
-                  <div className="bg-ivory border border-warm-border shadow-xl py-2">
-                    {CATEGORIES.map((cat) => (
-                      <Link
-                        key={cat.slug}
-                        href={`/collections/${cat.slug}`}
-                        onClick={() => setCollectionsOpen(false)}
-                        className="flex items-center justify-between px-4 py-2.5 text-[11px] tracking-[0.14em] text-espresso hover:bg-sand hover:text-gold-deep transition-colors"
-                      >
-                        <span>{cat.name}</span>
-                        <span className="font-urdu text-xs text-umber" dir="rtl">
-                          {cat.urduName}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
+            {NAV_GROUPS.map((group) => {
+              const isOpen = openDesktopGroup === group.key;
+              return (
+                <div
+                  key={group.key}
+                  className="relative"
+                  onMouseEnter={() => setOpenDesktopGroup(group.key)}
+                  onMouseLeave={() => setOpenDesktopGroup(null)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenDesktopGroup(isOpen ? null : group.key)}
+                    aria-expanded={isOpen}
+                    className="inline-flex items-center gap-1 hover:text-gold-deep transition-colors py-1 uppercase"
+                  >
+                    <span>{lang === "ur" ? group.labelUr : group.labelEn}</span>
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  </button>
+                  {isOpen && (
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60 z-50">
+                      <div className="bg-ivory border border-warm-border shadow-xl py-2">
+                        {group.items.map((item) => (
+                          <Link
+                            key={item.slug}
+                            href={`/collections/${item.slug}`}
+                            onClick={() => setOpenDesktopGroup(null)}
+                            className="flex items-center justify-between px-4 py-2.5 text-[11px] tracking-[0.14em] text-espresso hover:bg-sand hover:text-gold-deep transition-colors"
+                          >
+                            <span>{item.name}</span>
+                            <span className="font-urdu text-xs text-umber" dir="rtl">
+                              {item.urduName}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
+              );
+            })}
 
             {showScentQuiz && (
               <Link href="/#find-your-scent" className="hover:text-gold-deep transition-colors py-1">
@@ -177,7 +218,7 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
         </div>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer with Collapsible Category Dropdowns */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div
@@ -205,52 +246,74 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <div className="mt-6 flex flex-col gap-4 text-xs uppercase tracking-[0.16em]">
-                <Link href="/" onClick={() => setMobileOpen(false)} className="py-1">
+
+              <div className="mt-5 flex flex-col gap-3 text-xs uppercase tracking-[0.16em]">
+                <Link href="/" onClick={() => setMobileOpen(false)} className="py-1.5">
                   {t("home")}
                 </Link>
-                <Link href="/shop" onClick={() => setMobileOpen(false)} className="py-1">
+                <Link href="/shop" onClick={() => setMobileOpen(false)} className="py-1.5">
                   {t("shopAll")}
                 </Link>
-                <div className="border-t border-warm-border pt-3">
-                  <p className="text-[10px] text-umber mb-2">{t("collections")}</p>
-                  <div className="flex flex-col gap-2.5 pl-2">
-                    {CATEGORIES.map((cat) => (
-                      <Link
-                        key={cat.slug}
-                        href={`/collections/${cat.slug}`}
-                        onClick={() => setMobileOpen(false)}
-                        className="flex items-center justify-between py-1"
+
+                {NAV_GROUPS.map((group) => {
+                  const isOpen = openMobileGroup === group.key;
+                  return (
+                    <div key={group.key} className="border-t border-warm-border pt-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setOpenMobileGroup(isOpen ? null : group.key)}
+                        className="w-full flex items-center justify-between py-1.5 text-left uppercase tracking-[0.16em] font-semibold text-espresso"
                       >
-                        <span>{cat.name}</span>
-                        <span className="font-urdu text-xs text-umber" dir="rtl">
-                          {cat.urduName}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-                {showScentQuiz && (
-                  <Link
-                    href="/#find-your-scent"
-                    onClick={() => setMobileOpen(false)}
-                    className="py-1"
-                  >
-                    {t("findYourScent")}
+                        <span>{lang === "ur" ? group.labelUr : group.labelEn}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                      {isOpen && (
+                        <div className="mt-1.5 flex flex-col gap-2 pl-3 pb-1">
+                          {group.items.map((item) => (
+                            <Link
+                              key={item.slug}
+                              href={`/collections/${item.slug}`}
+                              onClick={() => setMobileOpen(false)}
+                              className="flex items-center justify-between py-1 text-[11px] text-umber hover:text-espresso"
+                            >
+                              <span>{item.name}</span>
+                              <span className="font-urdu text-xs" dir="rtl">
+                                {item.urduName}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+
+                <div className="border-t border-warm-border pt-3 flex flex-col gap-3">
+                  {showScentQuiz && (
+                    <Link
+                      href="/#find-your-scent"
+                      onClick={() => setMobileOpen(false)}
+                      className="py-1"
+                    >
+                      {t("findYourScent")}
+                    </Link>
+                  )}
+                  <Link href="/about" onClick={() => setMobileOpen(false)} className="py-1">
+                    {t("about")}
                   </Link>
-                )}
-                <Link href="/about" onClick={() => setMobileOpen(false)} className="py-1">
-                  {t("about")}
-                </Link>
-                <Link href="/contact" onClick={() => setMobileOpen(false)} className="py-1">
-                  {t("contact")}
-                </Link>
-                <Link href="/faqs" onClick={() => setMobileOpen(false)} className="py-1">
-                  {t("faqs")}
-                </Link>
+                  <Link href="/contact" onClick={() => setMobileOpen(false)} className="py-1">
+                    {t("contact")}
+                  </Link>
+                  <Link href="/faqs" onClick={() => setMobileOpen(false)} className="py-1">
+                    {t("faqs")}
+                  </Link>
+                </div>
               </div>
             </div>
-            <div className="pt-6 border-t border-warm-border text-xs text-umber space-y-1">
+
+            <div className="pt-6 border-t border-warm-border text-xs text-umber space-y-1 mt-6">
               <p>{BRAND.fullAddress}</p>
               <p>{BRAND.phoneDisplay}</p>
               <p>{BRAND.hours}</p>
