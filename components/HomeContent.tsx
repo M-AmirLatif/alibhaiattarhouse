@@ -26,6 +26,7 @@ const COLLECTION_CARDS = [
     urdu: "مردانہ پرفیومز",
     subtitle: "Bold & Refined",
     image: "/images/products/allotherproducts/1st.jpg",
+    contain: false,
   },
   {
     slug: "womens-perfumes",
@@ -33,6 +34,7 @@ const COLLECTION_CARDS = [
     urdu: "زنانہ پرفیومز",
     subtitle: "Graceful & Floral",
     image: "/images/products/allotherproducts/10th.jpg",
+    contain: false,
   },
   {
     slug: "unisex-perfumes",
@@ -40,6 +42,7 @@ const COLLECTION_CARDS = [
     urdu: "یونیسیکس پرفیومز",
     subtitle: "For Everyone",
     image: "/images/products/attars/attar2.jpg",
+    contain: false,
   },
   {
     slug: "everyday-oud",
@@ -47,6 +50,7 @@ const COLLECTION_CARDS = [
     urdu: "روزمرہ عود",
     subtitle: "Daily Wear Oud",
     image: "/images/products/oud/oud1.1.jpg",
+    contain: true,
   },
   {
     slug: "traditional-oud",
@@ -54,6 +58,7 @@ const COLLECTION_CARDS = [
     urdu: "روایتی عود",
     subtitle: "Classic Heritage",
     image: "/images/products/oud/oud2.1.jpg",
+    contain: true,
   },
   {
     slug: "premium-oud-oil",
@@ -61,6 +66,7 @@ const COLLECTION_CARDS = [
     urdu: "پریمیم عود آئل",
     subtitle: "Pure Concentrated Oil",
     image: "/images/products/oud/oud3.1.jpg",
+    contain: true,
   },
 ] as const;
 
@@ -171,14 +177,20 @@ export function HomeContent({
                 href={`/collections/${card.slug}`}
                 className="group flex flex-col border border-warm-border bg-alabaster hover:border-gold transition-colors overflow-hidden"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+                <div
+                  className={`relative aspect-[4/3] w-full overflow-hidden ${
+                    card.contain ? "bg-ivory p-4" : "bg-sand"
+                  }`}
+                >
                   <Image
                     src={card.image}
                     alt={card.title}
                     fill
                     quality={95}
                     sizes="(max-width: 640px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={`${
+                      card.contain ? "object-contain p-3" : "object-cover"
+                    } transition-transform duration-500 group-hover:scale-105`}
                   />
                 </div>
                 <div className="p-4 sm:p-5 text-center space-y-1 border-t border-warm-border bg-ivory">
