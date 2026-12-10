@@ -1,0 +1,145 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { CATEGORIES, type CategorySlug } from "@/lib/brand";
+import type { Product } from "@/lib/products";
+import { ProductCard } from "@/components/ProductCard";
+
+interface ShopCatalogProps {
+  products: Product[];
+  fixedCategory?: CategorySlug;
+}
+
+type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
+type PriceFilter = "all" | "under-1500" | "1500-3000" | "above-3000";
+
+export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
+  const [selectedCategory, setSelectedCategory] = useState<string>(fixedCategory || "all");
+  const [priceRange, setPriceRange] = useState<PriceFilter>("all");
+  const [sortBy, setSortBy] = useState<SortOption>("featured");
+
+  const filtered = useMemo(() => {
+    let list = [...products];
+
+    if (!fixedCategory && selectedCategory !== "all") {
+      list = list.filter((p) => p.category === selectedCategory);
+    }
+
+    if (priceRange !== "all") {
+      list = list.filter((p) => {
+        if (p.price === null) return false;
+        if (priceRange === "under-1500") return p.price < 1500;
+        if (priceRange === "1500-3000") return p.price >= 1500 && p.price <= 3000;
+        if (priceRange === "above-3000") return p.price > 3000;
+        return true;
+      });
+    }
+
+    list.sort((a, b) => {
+      if (sortBy === "featured") {
+        if (a.featured !== b.featured) return a.featured ? -1 : 1;
+        return 0;
+      }
+      if (sortBy === "name-asc") return a.name.localeCompare(b.name);
+      const priceA = a.price ?? Number.MAX_SAFE_INTEGER;
+      const priceB = b.price ?? Number.MAX_SAFE_INTEGER;
+      if (sortBy === "price-asc") return priceA - priceB;
+      if (sortBy === "price-desc") {
+        return (b.price ?? -1) - (a.price ?? -1);
+      }
+      return 0;
+    });
+
+    return list;
+  }, [products, fixedCategory, selectedCategory, priceRange, sortBy]);
+
+  return (
+    <div className="space-y-8">
+      {/* Filter & Sort Bar */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-warm-border">
+        <div className="flex flex-wrap items-center gap-2">
+          {!fixedCategory && (
+            <>
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("all")}
+                className={`px-3.5 py-2 text-xs uppercase tracking-[0.14em] border transition-colors ${
+                  selectedCategory === "all"
+                    ? "bg-espresso text-ivory border-espresso"
+                    : "bg-alabaster text-espresso border-warm-border hover:border-gold-deep"
+                }`}
+              >
+                All
+              </button>
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.slug)}
+                  className={`px-3.5 py-2 text-xs uppercase tracking-[0.14em] border transition-colors ${
+                    selectedCategory === cat.slug
+                      ? "bg-espresso text-ivory border-espresso"
+                      : "bg-alabaster text-espresso border-warm-border hover:border-gold-deep"
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </>
+          )}
+          {fixedCategory && (
+            <p className="text-xs uppercase tracking-[0.16em] text-umber">
+              Showing {filtered.length} {filtered.length === 1 ? "item" : "items"}
+            </p>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="flex items-center gap-2 text-xs text-umber">
+            <span className="uppercase tracking-wider">Price:</span>
+            <select
+              value={priceRange}
+              onChange={(e) => setPriceRange(e.target.value as PriceFilter)}
+              className="bg-alabaster border border-warm-border px-3 py-2 text-xs text-espresso focus:outline-none focus:border-gold-deep"
+            >
+              <option value="all">All Prices</option>
+              <option value="under-1500">Under PKR 1,500</option>
+              <option value="1500-3000">PKR 1,500 – 3,000</option>
+              <option value="above-3000">Above PKR 3,000</option>
+            </select>
+          </label>
+
+          <label className="flex items-center gap-2 text-xs text-umber">
+            <span className="uppercase tracking-wider">Sort:</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              className="bg-alabaster border border-warm-border px-3 py-2 text-xs text-espresso focus:outline-none focus:border-gold-deep"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      {/* Product Grid */}
+      {filtered.length === 0 ? (
+        <div className="py-16 text-center bg-alabaster border border-warm-border p-8 space-y-2">
+          <p className="font-serif-display text-2xl text-espresso">No items found</p>
+          <p className="text-xs text-umber">
+            Products in this collection or price range will appear here once added.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {filtered.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #f7f1e5;
+  --bg-alabaster: #fbf8f1;
+  --bg-sand: #efe6d5;
+  --ink-espresso: #1a130d;
+  --ink-secondary: #3d2f24;
+  --ink-muted: #5c4d3f;
+  --gold: #b88e4a;
+  --gold-deep: #9a7235;
+  --gold-light: #d4af6a;
+  --border-warm: #dfd2bc;
+  --sale-crimson: #8c2d19;
+  --whatsapp-green: #1e7e48;
+}
+
+@theme inline {
+  --color-ivory: var(--bg-ivory);
+  --color-alabaster: var(--bg-alabaster);
+  --color-sand: var(--bg-sand);
+  --color-espresso: var(--ink-espresso);
+  --color-espresso-soft: var(--ink-secondary);
+  --color-umber: var(--ink-muted);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-light: var(--gold-light);
+  --color-warm-border: var(--border-warm);
+  --color-sale: var(--sale-crimson);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-urdu: var(--font-noto-urdu), "Noto Nastaliq Urdu", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2;
+}

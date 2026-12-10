@@ -1,0 +1,79 @@
+export const BRAND = {
+  name: "Ali Bhai Attar House",
+  shortName: "ALI BHAI",
+  subtitle: "ATTAR HOUSE",
+  tagline: "Pure Attars & Oud",
+  logoPath: "/images/logo/logo-3.png",
+  address: "Lahore Rd, Raiwind, Pakistan",
+  plusCode: "764G+F2",
+  fullAddress: "Lahore Rd, Raiwind, Pakistan (Plus Code 764G+F2)",
+  phoneDisplay: "+92 310 1413887",
+  whatsappNumber: "923101413887",
+  hours: "Open daily, closes 11 PM",
+  shipping: "TCS shipping nationwide",
+  paymentMethod: "Cash on Delivery",
+  trustedSince: "2024",
+  googleRating: {
+    score: "4.4",
+    count: 23,
+  },
+  freeSampleHighlight: "Free sample with every order",
+} as const;
+
+export const GOOGLE_REVIEWS = [
+  {
+    id: "review-1",
+    text: "Parcel always deliver on time. And packaging is also good.",
+    source: "Google review",
+  },
+  {
+    id: "review-2",
+    text: "They always send original products at a reasonable price.",
+    source: "Google review",
+  },
+  {
+    id: "review-3",
+    text: "Very highly quality perfume with great service and with reasonable price.",
+    source: "Google review",
+  },
+  {
+    id: "review-4",
+    text: "Best perfumes with some gifts in shape of samples.",
+    source: "Google review",
+  },
+] as const;
+
+export const CATEGORIES = [
+  {
+    slug: "attars",
+    name: "Attars",
+    urduName: "عطر",
+    description: "Concentrated traditional perfume oils.",
+  },
+  {
+    slug: "oud",
+    name: "Oud",
+    urduName: "عود",
+    description: "Oud selections.",
+  },
+  {
+    slug: "janan-perfumes",
+    name: "Janan Perfumes",
+    urduName: "جانان پرفیومز",
+    description: "Janan perfume collection.",
+  },
+  {
+    slug: "tasbeeh",
+    name: "Tasbeeh",
+    urduName: "تسبیح",
+    description: "Traditional tasbeeh beads.",
+  },
+  {
+    slug: "empty-bottles",
+    name: "Empty Bottles",
+    urduName: "خالی بوتلیں",
+    description: "Attar bottles and vials.",
+  },
+] as const;
+
+export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
