@@ -77,13 +77,13 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
     <div className="space-y-8">
       {/* Filter & Sort Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-warm-border">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex md:flex-wrap items-center gap-2 overflow-x-auto pb-2 md:pb-0">
           {!fixedCategory && (
             <>
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
-                className={`px-3.5 py-2 text-xs uppercase tracking-[0.14em] border transition-colors ${
+                className={`px-3.5 py-2 text-[11px] sm:text-xs uppercase tracking-[0.14em] border whitespace-nowrap shrink-0 transition-colors ${
                   selectedCategory === "all"
                     ? "bg-espresso text-ivory border-espresso"
                     : "bg-alabaster text-espresso border-warm-border hover:border-gold-deep"
@@ -96,7 +96,7 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
                   key={cat.slug}
                   type="button"
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`px-3.5 py-2 text-xs uppercase tracking-[0.14em] border transition-colors ${
+                  className={`px-3.5 py-2 text-[11px] sm:text-xs uppercase tracking-[0.14em] border whitespace-nowrap shrink-0 transition-colors ${
                     selectedCategory === cat.slug
                       ? "bg-espresso text-ivory border-espresso"
                       : "bg-alabaster text-espresso border-warm-border hover:border-gold-deep"

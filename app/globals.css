@@ -38,6 +38,7 @@ body {
   background-color: var(--bg-ivory);
   color: var(--ink-espresso);
   font-family: var(--font-sans);
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 

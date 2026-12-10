@@ -31,14 +31,14 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
     <>
       <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-warm-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Top Row: Browse & Language (left) | Centered Bilingual Logo | Cart (right) */}
-          <div className="flex items-center justify-between h-20 md:h-24">
-            <div className="flex items-center gap-2 sm:gap-3 w-20 md:w-44 shrink-0">
+          {/* Top Row: Hamburger/Browse (left) | Centered Bilingual Logo | Language + Cart (right) */}
+          <div className="flex items-center justify-between gap-2 h-16 sm:h-20 md:h-24">
+            <div className="flex items-center gap-2 sm:gap-3 md:w-44 shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open menu"
-                className="md:hidden p-2 -ml-2 text-espresso hover:text-gold-deep transition-colors"
+                className="md:hidden p-1.5 -ml-1.5 text-espresso hover:text-gold-deep transition-colors"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -54,7 +54,7 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                 type="button"
                 onClick={toggleLang}
                 aria-label="Switch language between English and Urdu"
-                className="inline-flex items-center gap-1 px-2.5 py-1 border border-warm-border hover:border-gold bg-alabaster text-[10px] sm:text-[11px] font-semibold text-espresso transition-colors"
+                className="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-warm-border hover:border-gold bg-alabaster text-[11px] font-semibold text-espresso transition-colors"
               >
                 <Globe className="w-3 h-3 text-gold-deep" />
                 <span>{lang === "en" ? "اردو" : "EN"}</span>
@@ -63,10 +63,10 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
 
             <Link
               href="/"
-              className="flex items-center gap-2.5 sm:gap-3 group"
+              className="flex items-center gap-2 sm:gap-3 group min-w-0"
               aria-label={`${BRAND.name} Home`}
             >
-              <div className="w-10 h-10 md:w-14 md:h-14 relative shrink-0 overflow-hidden rounded-full border border-gold/60 bg-ivory">
+              <div className="w-9 h-9 sm:w-11 sm:h-11 md:w-14 md:h-14 relative shrink-0 overflow-hidden rounded-full border border-gold/60 bg-ivory">
                 <Image
                   src={BRAND.logoPath}
                   alt={`${BRAND.name} ${BRAND.urduName}`}
@@ -76,12 +76,12 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                   priority
                 />
               </div>
-              <div className="text-left">
-                <span className="block font-serif-display text-sm sm:text-xl md:text-2xl tracking-[0.14em] sm:tracking-[0.2em] font-semibold text-espresso group-hover:text-gold-deep transition-colors uppercase whitespace-nowrap">
+              <div className="text-left min-w-0">
+                <span className="block font-serif-display text-xs sm:text-lg md:text-2xl tracking-[0.1em] sm:tracking-[0.18em] font-semibold text-espresso group-hover:text-gold-deep transition-colors uppercase truncate">
                   {BRAND.shortName} {BRAND.subtitle}
                 </span>
                 <span
-                  className="block font-urdu text-xs sm:text-sm text-gold-deep leading-tight whitespace-nowrap"
+                  className="block font-urdu text-[11px] sm:text-sm text-gold-deep leading-tight truncate"
                   dir="rtl"
                 >
                   {BRAND.urduName}
@@ -89,12 +89,20 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
               </div>
             </Link>
 
-            <div className="flex items-center justify-end gap-3 w-20 md:w-44 shrink-0">
+            <div className="flex items-center justify-end gap-1.5 sm:gap-3 md:w-44 shrink-0">
+              <button
+                type="button"
+                onClick={toggleLang}
+                aria-label="Switch language between English and Urdu"
+                className="md:hidden inline-flex items-center gap-1 px-2 py-1 border border-warm-border bg-alabaster text-[10px] font-semibold text-espresso"
+              >
+                <span>{lang === "en" ? "اردو" : "EN"}</span>
+              </button>
               <button
                 type="button"
                 onClick={openCart}
                 aria-label={`Open cart with ${itemCount} items`}
-                className="relative inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-espresso hover:text-gold-deep transition-colors p-2 -mr-2"
+                className="relative inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-espresso hover:text-gold-deep transition-colors p-1.5 sm:p-2 -mr-1.5 sm:-mr-2"
               >
                 <ShoppingBag className="w-5 h-5" />
                 <span className="hidden sm:inline">{t("cart")}</span>
