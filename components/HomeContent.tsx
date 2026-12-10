@@ -178,8 +178,8 @@ export function HomeContent({
                 className="group flex flex-col border border-warm-border bg-alabaster hover:border-gold transition-colors overflow-hidden"
               >
                 <div
-                  className={`relative aspect-[4/3] w-full overflow-hidden ${
-                    card.contain ? "bg-ivory p-4" : "bg-sand"
+                  className={`relative aspect-square w-full overflow-hidden ${
+                    card.contain ? "bg-ivory" : "bg-sand"
                   }`}
                 >
                   <Image
@@ -189,8 +189,8 @@ export function HomeContent({
                     quality={95}
                     sizes="(max-width: 640px) 50vw, 33vw"
                     className={`${
-                      card.contain ? "object-contain p-3" : "object-cover"
-                    } transition-transform duration-500 group-hover:scale-105`}
+                      card.contain ? "object-contain scale-105" : "object-cover"
+                    } transition-transform duration-500 group-hover:scale-110`}
                   />
                 </div>
                 <div className="p-4 sm:p-5 text-center space-y-1 border-t border-warm-border bg-ivory">
