@@ -116,7 +116,7 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                   {BRAND.shortName} {BRAND.subtitle}
                 </span>
                 <span
-                  className="block font-urdu text-[11px] sm:text-sm text-gold-deep leading-tight truncate"
+                  className="inline-block font-urdu text-[11px] sm:text-sm text-gold-deep leading-tight truncate"
                   dir="rtl"
                 >
                   {BRAND.urduName}
@@ -228,12 +228,12 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
           />
           <div className="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-ivory border-r border-warm-border p-6 flex flex-col justify-between overflow-y-auto overscroll-contain">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-warm-border">
-                <div>
-                  <span className="block font-serif-display text-base tracking-[0.16em] uppercase font-semibold">
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-warm-border">
+                <div className="text-left min-w-0">
+                  <span className="block font-serif-display text-sm tracking-[0.12em] uppercase font-semibold whitespace-nowrap">
                     {BRAND.name}
                   </span>
-                  <span className="block font-urdu text-xs text-gold-deep" dir="rtl">
+                  <span className="inline-block font-urdu text-xs text-gold-deep mt-0.5" dir="rtl">
                     {BRAND.urduName}
                   </span>
                 </div>
