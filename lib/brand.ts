@@ -12,7 +12,9 @@ export const BRAND = {
   whatsappNumber: "923101413887",
   hours: "Open daily, closes 11 PM",
   shipping: "TCS shipping nationwide",
-  paymentMethod: "Advance Payment Only",
+  deliveryPolicy: "Nationwide TCS delivery (charges confirmed by city before payment)",
+  paymentMethod: "Full Advance Payment Only (No COD)",
+  onlinePaymentMethods: "JazzCash • Easypaisa • Bank Transfer",
   trustedSince: "2024",
   googleRating: {
     score: "4.4",
@@ -46,6 +48,66 @@ export const GOOGLE_REVIEWS = [
 
 export const CATEGORIES = [
   {
+    slug: "mens-perfumes",
+    name: "Men's Perfumes",
+    urduName: "مردانہ پرفیومز",
+    description: "Attars and fragrances crafted for men.",
+  },
+  {
+    slug: "womens-perfumes",
+    name: "Women's Perfumes",
+    urduName: "زنانہ پرفیومز",
+    description: "Attars and fragrances crafted for women.",
+  },
+  {
+    slug: "unisex-perfumes",
+    name: "Unisex Perfumes",
+    urduName: "یونیسیکس پرفیومز",
+    description: "Versatile attars and fragrances for both men and women.",
+  },
+  {
+    slug: "everyday-oud",
+    name: "Everyday Oud",
+    urduName: "روزمرہ عود",
+    description: "Approachable oud fragrances for daily wear.",
+  },
+  {
+    slug: "traditional-oud",
+    name: "Traditional Oud",
+    urduName: "روایتی عود",
+    description: "Classic traditional oud selections.",
+  },
+  {
+    slug: "premium-oud-oil",
+    name: "Premium Oud Oil",
+    urduName: "پریمیم عود آئل",
+    description: "Concentrated pure oud oil selections.",
+  },
+  {
+    slug: "attars",
+    name: "Attars",
+    urduName: "عطر",
+    description: "Concentrated traditional perfume oils.",
+  },
+  {
+    slug: "oud",
+    name: "Oud",
+    urduName: "عود",
+    description: "Oud and luxury fragrance selections.",
+  },
+  {
+    slug: "tasbeeh",
+    name: "Tasbeeh",
+    urduName: "تسبیح",
+    description: "Traditional tasbeeh beads.",
+  },
+  {
+    slug: "empty-bottles",
+    name: "Empty Bottles",
+    urduName: "خالی بوتلیں",
+    description: "Attar bottles and vials.",
+  },
+  {
     slug: "men",
     name: "Men",
     urduName: "مردانہ",
@@ -62,30 +124,6 @@ export const CATEGORIES = [
     name: "Unisex",
     urduName: "یونیسیکس",
     description: "Versatile attars and fragrances for both men and women.",
-  },
-  {
-    slug: "oud",
-    name: "Oud",
-    urduName: "عود",
-    description: "Oud and luxury fragrance selections.",
-  },
-  {
-    slug: "attars",
-    name: "Attars",
-    urduName: "عطر",
-    description: "Concentrated traditional perfume oils.",
-  },
-  {
-    slug: "tasbeeh",
-    name: "Tasbeeh",
-    urduName: "تسبیح",
-    description: "Traditional tasbeeh beads.",
-  },
-  {
-    slug: "empty-bottles",
-    name: "Empty Bottles",
-    urduName: "خالی بوتلیں",
-    description: "Attar bottles and vials.",
   },
   {
     slug: "janan-perfumes",

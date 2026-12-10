@@ -14,11 +14,11 @@ const FAQS = [
   },
   {
     q: "What payment methods do you accept?",
-    a: "We accept Advance Payment Only (JazzCash, Easypaisa, or Bank Transfer) confirmed on WhatsApp prior to parcel dispatch.",
+    a: "We accept 100% Full Advance Payment Only via online payment (JazzCash, Easypaisa, or Bank Transfer). Cash on Delivery (COD) is not available.",
   },
   {
-    q: "How do you ship orders across Pakistan?",
-    a: `All nationwide orders are dispatched via ${BRAND.shipping} in secure packaging.`,
+    q: "How do you ship orders across Pakistan and what are the delivery charges?",
+    a: `All nationwide orders are dispatched via ${BRAND.shipping} in secure packaging. Delivery charges are confirmed by city and parcel weight on WhatsApp before payment.`,
   },
   {
     q: "Do I get a free sample with my order?",

@@ -23,22 +23,23 @@ export default function DeliveryReturnsPage() {
       <div className="bg-alabaster border border-warm-border p-8 space-y-6 text-sm text-umber leading-relaxed">
         <section className="space-y-2">
           <h2 className="font-serif-display text-2xl text-espresso font-semibold">
-            TCS Nationwide Delivery
+            TCS Nationwide Delivery &amp; Charges
           </h2>
           <p>
-            We deliver across Pakistan using TCS Courier. Every parcel is packed carefully to
-            protect glass bottles and attar vials during transit.
+            We deliver across Pakistan using TCS Courier. Delivery charges depend on your city
+            and parcel weight and are confirmed directly on WhatsApp before you make payment. Every
+            parcel is packed carefully to protect glass bottles and attar vials during transit.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="font-serif-display text-2xl text-espresso font-semibold">
-            Advance Payment Only
+            Full Advance Payment Only (No COD)
           </h2>
           <p>
-            All orders are fulfilled on an Advance Payment Only basis (JazzCash, Easypaisa, or Bank
-            Transfer). Account details are shared directly on WhatsApp (+92 310 1413887) to confirm
-            your order before TCS dispatch.
+            We do not offer Cash on Delivery (COD). All orders require 100% full advance payment via
+            JazzCash, Easypaisa, or Bank Transfer. Account details are shared on WhatsApp
+            ({BRAND.phoneDisplay}) to confirm your order before TCS dispatch.
           </p>
         </section>
 

@@ -200,8 +200,15 @@ export function CartDrawer() {
                   </span>
                 </div>
                 <div className="bg-sand border border-warm-border p-3 space-y-1 text-xs">
-                  <p className="font-semibold text-espresso">{t("advancePaymentOnly")}</p>
-                  <p className="text-[11px] text-umber">{t("advanceNote")}</p>
+                  <p className="font-semibold text-espresso">
+                    {BRAND.paymentMethod}
+                  </p>
+                  <p className="text-[11px] text-umber">
+                    Online Payment: {BRAND.onlinePaymentMethods}
+                  </p>
+                  <p className="text-[11px] text-umber">
+                    {BRAND.deliveryPolicy}
+                  </p>
                 </div>
               </div>
 

@@ -21,32 +21,46 @@ interface HomeContentProps {
 
 const COLLECTION_CARDS = [
   {
-    slug: "men",
-    title: "Men",
-    urdu: "مردانہ",
+    slug: "mens-perfumes",
+    title: "Men's Perfumes",
+    urdu: "مردانہ پرفیومز",
     subtitle: "Bold & Refined",
     image: "/images/products/allotherproducts/1st.jpg",
   },
   {
-    slug: "women",
-    title: "Women",
-    urdu: "زنانہ",
+    slug: "womens-perfumes",
+    title: "Women's Perfumes",
+    urdu: "زنانہ پرفیومز",
     subtitle: "Graceful & Floral",
     image: "/images/products/allotherproducts/10th.jpg",
   },
   {
-    slug: "unisex",
-    title: "Unisex",
-    urdu: "یونیسیکس",
+    slug: "unisex-perfumes",
+    title: "Unisex Perfumes",
+    urdu: "یونیسیکس پرفیومز",
     subtitle: "For Everyone",
     image: "/images/products/attars/attar2.jpg",
   },
   {
-    slug: "oud",
-    title: "Oud",
-    urdu: "عود",
-    subtitle: "Signature Luxury",
+    slug: "everyday-oud",
+    title: "Everyday Oud",
+    urdu: "روزمرہ عود",
+    subtitle: "Daily Wear Oud",
+    image: "/images/products/oud/oud1.1.jpg",
+  },
+  {
+    slug: "traditional-oud",
+    title: "Traditional Oud",
+    urdu: "روایتی عود",
+    subtitle: "Classic Heritage",
     image: "/images/products/oud/oud2.1.jpg",
+  },
+  {
+    slug: "premium-oud-oil",
+    title: "Premium Oud Oil",
+    urdu: "پریمیم عود آئل",
+    subtitle: "Pure Concentrated Oil",
+    image: "/images/products/oud/oud3.1.jpg",
   },
 ] as const;
 
@@ -150,7 +164,7 @@ export function HomeContent({
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
             {COLLECTION_CARDS.map((card) => (
               <Link
                 key={card.slug}

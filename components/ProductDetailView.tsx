@@ -205,11 +205,13 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           </div>
           <div className="flex items-center gap-2.5">
             <Truck className="w-4 h-4 text-gold-deep shrink-0" />
-            <span>{BRAND.shipping}</span>
+            <span>{BRAND.deliveryPolicy}</span>
           </div>
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-4 h-4 text-gold-deep shrink-0" />
-            <span>{BRAND.paymentMethod} (JazzCash / Easypaisa / Bank Transfer)</span>
+            <span>
+              {BRAND.paymentMethod} — {BRAND.onlinePaymentMethods}
+            </span>
           </div>
         </div>
       </div>

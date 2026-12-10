@@ -18,12 +18,28 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
   const [priceRange, setPriceRange] = useState<PriceFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
 
+  const shopFilterCategories = CATEGORIES.filter(
+    (c) => !["men", "women", "unisex", "oud", "janan-perfumes"].includes(c.slug)
+  );
+
   const filtered = useMemo(() => {
     let list = [...products];
 
     if (!fixedCategory && selectedCategory !== "all") {
-      if (selectedCategory === "men" || selectedCategory === "women" || selectedCategory === "unisex") {
-        list = list.filter((p) => p.audience === selectedCategory);
+      if (selectedCategory === "men" || selectedCategory === "mens-perfumes") {
+        list = list.filter((p) => p.audience === "men");
+      } else if (selectedCategory === "women" || selectedCategory === "womens-perfumes") {
+        list = list.filter((p) => p.audience === "women");
+      } else if (selectedCategory === "unisex" || selectedCategory === "unisex-perfumes") {
+        list = list.filter((p) => p.audience === "unisex");
+      } else if (
+        selectedCategory === "everyday-oud" ||
+        selectedCategory === "traditional-oud" ||
+        selectedCategory === "premium-oud-oil"
+      ) {
+        list = list.filter(
+          (p) => p.category === selectedCategory || (selectedCategory === "traditional-oud" && p.category === "oud")
+        );
       } else {
         list = list.filter((p) => p.category === selectedCategory);
       }
@@ -75,7 +91,7 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
               >
                 All
               </button>
-              {CATEGORIES.map((cat) => (
+              {shopFilterCategories.map((cat) => (
                 <button
                   key={cat.slug}
                   type="button"

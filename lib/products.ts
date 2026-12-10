@@ -38,8 +38,19 @@ export function getAllProducts(): Product[] {
 }
 
 export function getProductsByCategory(category: CategorySlug): Product[] {
-  if (category === "men" || category === "women" || category === "unisex") {
-    return products.filter((p) => p.audience === category);
+  if (category === "men" || category === "mens-perfumes") {
+    return products.filter((p) => p.audience === "men");
+  }
+  if (category === "women" || category === "womens-perfumes") {
+    return products.filter((p) => p.audience === "women");
+  }
+  if (category === "unisex" || category === "unisex-perfumes") {
+    return products.filter((p) => p.audience === "unisex");
+  }
+  if (category === "everyday-oud" || category === "traditional-oud" || category === "premium-oud-oil") {
+    return products.filter(
+      (p) => p.category === category || (category === "traditional-oud" && p.category === "oud")
+    );
   }
   return products.filter((p) => p.category === category);
 }
