@@ -1,0 +1,483 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { Gift, MessageCircle, ShieldCheck, Star, Truck, Wallet } from "lucide-react";
+import { BRAND, GOOGLE_REVIEWS } from "@/lib/brand";
+import type { Product } from "@/lib/products";
+import { ProductCard } from "@/components/ProductCard";
+import { ScentQuiz } from "@/components/ScentQuiz";
+import { useLanguage } from "@/components/LanguageContext";
+
+interface HomeContentProps {
+  allProducts: Product[];
+  bestSellers: Product[];
+  newArrivals: Product[];
+  attars: Product[];
+  oud: Product[];
+  tasbeeh: Product[];
+  bottles: Product[];
+}
+
+const COLLECTION_CARDS = [
+  {
+    slug: "men",
+    title: "Men",
+    urdu: "مردانہ",
+    subtitle: "Bold & Refined",
+    image: "/images/products/allotherproducts/1st.jpg",
+  },
+  {
+    slug: "women",
+    title: "Women",
+    urdu: "زنانہ",
+    subtitle: "Graceful & Floral",
+    image: "/images/products/allotherproducts/10th.jpg",
+  },
+  {
+    slug: "unisex",
+    title: "Unisex",
+    urdu: "یونیسیکس",
+    subtitle: "For Everyone",
+    image: "/images/products/attars/attar2.jpg",
+  },
+  {
+    slug: "oud",
+    title: "Oud",
+    urdu: "عود",
+    subtitle: "Signature Luxury",
+    image: "/images/products/oud/oud2.1.jpg",
+  },
+] as const;
+
+export function HomeContent({
+  allProducts,
+  bestSellers,
+  newArrivals,
+  attars,
+  oud,
+  tasbeeh,
+  bottles,
+}: HomeContentProps) {
+  const { t } = useLanguage();
+
+  const whatsappHeroUrl = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
+    `Assalam-o-Alaikum ${BRAND.name}, I would like to place an order.`
+  )}`;
+
+  return (
+    <div>
+      {/* Luxury Black, Gold & White Cinematic Hero */}
+      <section className="relative min-h-[76vh] sm:min-h-[84vh] bg-espresso text-ivory flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/products/attars/attar1.jpg"
+            alt="Ali Bhai Attar House Pure Attars and Oud"
+            fill
+            priority
+            quality={95}
+            sizes="100vw"
+            className="object-cover opacity-35"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/85 to-espresso/45" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+          <div className="max-w-2xl space-y-6">
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold-light">
+              {t("heroEyebrow")}
+            </p>
+            <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.06] tracking-wide text-ivory">
+              {t("heroTitle")}
+            </h1>
+            <p className="text-sm sm:text-base text-ivory/85 leading-relaxed max-w-xl">
+              {t("heroSubtitle")}
+            </p>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                href="/shop"
+                className="inline-flex items-center justify-center px-8 py-3.5 border border-gold text-gold-light hover:bg-gold hover:text-espresso text-xs uppercase tracking-[0.22em] font-semibold transition-colors"
+              >
+                {t("shopNow")}
+              </Link>
+              <a
+                href={whatsappHeroUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{t("orderOnWhatsapp")}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Highlights Strip */}
+      <section className="bg-alabaster border-b border-warm-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-espresso">
+          <div className="flex items-start sm:items-center gap-2.5 justify-start">
+            <Gift className="w-4 h-4 text-gold-deep shrink-0 mt-0.5 sm:mt-0" />
+            <span className="tracking-wide">{BRAND.freeSampleHighlight}</span>
+          </div>
+          <div className="flex items-start sm:items-center gap-2.5 justify-start">
+            <Truck className="w-4 h-4 text-gold-deep shrink-0 mt-0.5 sm:mt-0" />
+            <span className="tracking-wide">{BRAND.shipping}</span>
+          </div>
+          <div className="flex items-start sm:items-center gap-2.5 justify-start">
+            <Wallet className="w-4 h-4 text-gold-deep shrink-0 mt-0.5 sm:mt-0" />
+            <span className="tracking-wide">{t("advancePaymentOnly")}</span>
+          </div>
+          <div className="flex items-start sm:items-center gap-2.5 justify-start">
+            <ShieldCheck className="w-4 h-4 text-gold-deep shrink-0 mt-0.5 sm:mt-0" />
+            <span className="tracking-wide">
+              {BRAND.googleRating.score} ★ Google ({BRAND.googleRating.count} reviews)
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Shop by Collection: Men, Women, Unisex, Oud */}
+      <section className="py-16 sm:py-20 bg-ivory">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-2 mb-10">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-gold-deep">
+              {BRAND.tagline}
+            </p>
+            <h2 className="font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.14em] text-espresso font-semibold">
+              {t("shopByCollection")}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {COLLECTION_CARDS.map((card) => (
+              <Link
+                key={card.slug}
+                href={`/collections/${card.slug}`}
+                className="group relative aspect-[3/4] overflow-hidden border border-warm-border bg-espresso"
+              >
+                <Image
+                  src={card.image}
+                  alt={card.title}
+                  fill
+                  quality={95}
+                  sizes="(max-width: 640px) 50vw, 25vw"
+                  className="object-cover opacity-75 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-65"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 text-center space-y-1">
+                  <p className="font-urdu text-base text-gold-light" dir="rtl">
+                    {card.urdu}
+                  </p>
+                  <h3 className="font-serif-display text-2xl sm:text-3xl text-ivory font-semibold uppercase tracking-[0.16em]">
+                    {card.title}
+                  </h3>
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-gold-light">
+                    {card.subtitle}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Best Sellers */}
+      {bestSellers.length > 0 && (
+        <section className="py-16 sm:py-20 bg-alabaster border-y border-warm-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center space-y-3 mb-10">
+              <h2 className="font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.14em] text-espresso font-semibold">
+                {t("bestSellers")}
+              </h2>
+              <div>
+                <Link
+                  href="/shop"
+                  className="inline-block px-5 py-2 border border-warm-border bg-ivory hover:border-espresso text-[11px] uppercase tracking-[0.2em] text-espresso transition-colors"
+                >
+                  {t("viewAll")}
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {bestSellers.slice(0, 4).map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* New Arrivals */}
+      {newArrivals.length > 0 && (
+        <section className="py-16 sm:py-20 bg-ivory">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center space-y-3 mb-10">
+              <h2 className="font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.14em] text-espresso font-semibold">
+                {t("newArrivals")}
+              </h2>
+              <div>
+                <Link
+                  href="/shop"
+                  className="inline-block px-5 py-2 border border-warm-border bg-alabaster hover:border-espresso text-[11px] uppercase tracking-[0.2em] text-espresso transition-colors"
+                >
+                  {t("viewAll")}
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {newArrivals.slice(0, 4).map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Pure Attars */}
+      <section className="py-16 sm:py-20 bg-alabaster border-y border-warm-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-3 mb-10">
+            <h2 className="font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.14em] text-espresso font-semibold">
+              {t("pureAttars")}
+            </h2>
+            <div>
+              <Link
+                href="/collections/attars"
+                className="inline-block px-5 py-2 border border-warm-border bg-ivory hover:border-espresso text-[11px] uppercase tracking-[0.2em] text-espresso transition-colors"
+              >
+                {t("viewAll")}
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {attars.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Oud Collection */}
+      <section className="py-16 sm:py-20 bg-ivory">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-3 mb-10">
+            <h2 className="font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.14em] text-espresso font-semibold">
+              {t("oudCollection")}
+            </h2>
+            <div>
+              <Link
+                href="/collections/oud"
+                className="inline-block px-5 py-2 border border-warm-border bg-alabaster hover:border-espresso text-[11px] uppercase tracking-[0.2em] text-espresso transition-colors"
+              >
+                {t("viewAll")}
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {oud.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Full-Width Editorial Banner */}
+      <section className="relative bg-espresso text-ivory py-20 sm:py-24 overflow-hidden">
+        <Image
+          src="/images/products/attars/attar1.jpg"
+          alt="Free sample with every order"
+          fill
+          quality={95}
+          sizes="100vw"
+          className="object-cover opacity-25"
+        />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+          <p className="text-[11px] uppercase tracking-[0.26em] text-gold-light">
+            {BRAND.freeSampleHighlight}
+          </p>
+          <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold tracking-wide">
+            Original Fragrances, Delivered Nationwide
+          </h2>
+          <p className="text-sm text-ivory/80 max-w-xl mx-auto leading-relaxed">
+            Every parcel is packed with care and dispatched via {BRAND.shipping} with{" "}
+            {BRAND.paymentMethod}.
+          </p>
+          <div className="pt-2">
+            <Link
+              href="/shop"
+              className="inline-block px-8 py-3 bg-gold text-espresso hover:bg-gold-light text-xs uppercase tracking-[0.2em] font-semibold transition-colors"
+            >
+              {t("shopAll")}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Tasbeeh & Empty Bottles */}
+      <section className="py-16 sm:py-20 bg-ivory">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          {tasbeeh.length > 0 && (
+            <div>
+              <div className="text-center space-y-3 mb-10">
+                <h2 className="font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.14em] text-espresso font-semibold">
+                  {t("tasbeeh")}
+                </h2>
+                <div>
+                  <Link
+                    href="/collections/tasbeeh"
+                    className="inline-block px-5 py-2 border border-warm-border bg-alabaster hover:border-espresso text-[11px] uppercase tracking-[0.2em] text-espresso transition-colors"
+                  >
+                    {t("viewAll")}
+                  </Link>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                {tasbeeh.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {bottles.length > 0 && (
+            <div>
+              <div className="text-center space-y-3 mb-10">
+                <h2 className="font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.14em] text-espresso font-semibold">
+                  {t("emptyBottles")}
+                </h2>
+                <div>
+                  <Link
+                    href="/collections/empty-bottles"
+                    className="inline-block px-5 py-2 border border-warm-border bg-alabaster hover:border-espresso text-[11px] uppercase tracking-[0.2em] text-espresso transition-colors"
+                  >
+                    {t("viewAll")}
+                  </Link>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                {bottles.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Conditional "Find Your Scent" Quiz */}
+      <ScentQuiz products={allProducts} />
+
+      {/* About Us with Overlapping Images */}
+      <section className="py-16 sm:py-24 bg-alabaster border-t border-warm-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-5 max-w-xl">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-gold-deep">
+              Raiwind, Lahore • Since {BRAND.trustedSince}
+            </p>
+            <h2 className="font-serif-display text-3xl sm:text-5xl text-espresso font-semibold tracking-wide">
+              {t("aboutTitle")}
+            </h2>
+            <p className="text-sm sm:text-base text-umber leading-relaxed">
+              Located on {BRAND.address}, {BRAND.name} is a traditional attar and perfume store
+              dedicated to original products at reasonable prices, good packaging, and friendly
+              service. Every order includes complimentary samples and nationwide TCS delivery.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/about"
+                className="inline-block px-7 py-3 border border-espresso text-espresso hover:bg-espresso hover:text-gold-light text-xs uppercase tracking-[0.2em] transition-colors"
+              >
+                {t("readOurStory")}
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-block px-7 py-3 border border-warm-border bg-ivory text-espresso hover:border-gold-deep text-xs uppercase tracking-[0.2em] transition-colors"
+              >
+                {t("findUs")}
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative h-[380px] sm:h-[440px]">
+            <div className="absolute left-0 bottom-0 w-[62%] h-[78%] border border-warm-border shadow-md overflow-hidden bg-sand">
+              <Image
+                src="/images/products/attars/attar2.jpg"
+                alt="Traditional attar bottle"
+                fill
+                loading="eager"
+                quality={95}
+                sizes="(max-width: 1024px) 60vw, 350px"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute right-0 top-0 w-[56%] h-[74%] border-4 border-ivory shadow-xl overflow-hidden bg-sand">
+              <Image
+                src="/images/products/oud/oud2.1.jpg"
+                alt="Oud selection at Ali Bhai Attar House"
+                fill
+                loading="eager"
+                quality={95}
+                sizes="(max-width: 1024px) 55vw, 320px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Reviews Strip */}
+      <section className="py-16 sm:py-20 bg-ivory border-t border-warm-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-3 mb-12">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-alabaster border border-warm-border">
+              <div className="flex items-center gap-0.5 text-gold-deep">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star
+                    key={i}
+                    className={`w-4 h-4 ${i < 4 ? "fill-gold text-gold" : "fill-gold/40 text-gold"}`}
+                  />
+                ))}
+              </div>
+              <span className="text-xs font-semibold text-espresso">
+                {BRAND.googleRating.score} out of 5
+              </span>
+              <span className="text-xs text-umber">
+                ({BRAND.googleRating.count} Google reviews)
+              </span>
+            </div>
+            <h2 className="font-serif-display text-3xl sm:text-4xl text-espresso font-semibold tracking-wide">
+              {t("whatCustomersSay")}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {GOOGLE_REVIEWS.map((review) => (
+              <blockquote
+                key={review.id}
+                className="bg-alabaster border border-warm-border p-6 flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center gap-0.5 text-gold">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-gold text-gold" />
+                    ))}
+                  </div>
+                  <p className="text-sm text-espresso leading-relaxed">
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                </div>
+                <footer className="text-[11px] uppercase tracking-[0.16em] text-umber pt-2 border-t border-warm-border">
+                  {review.source}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ivory: #f7f1e5;
-  --bg-alabaster: #fbf8f1;
-  --bg-sand: #efe6d5;
-  --ink-espresso: #1a130d;
-  --ink-secondary: #3d2f24;
-  --ink-muted: #5c4d3f;
-  --gold: #b88e4a;
-  --gold-deep: #9a7235;
-  --gold-light: #d4af6a;
-  --border-warm: #dfd2bc;
-  --sale-crimson: #8c2d19;
+  --bg-ivory: #ffffff;
+  --bg-alabaster: #fafafa;
+  --bg-sand: #f4f1ea;
+  --ink-espresso: #0a0a0a;
+  --ink-secondary: #1c1c1c;
+  --ink-muted: #525252;
+  --gold: #c9a24d;
+  --gold-deep: #a67c2e;
+  --gold-light: #e2c578;
+  --border-warm: #e5e0d5;
+  --sale-crimson: #9b1c1c;
   --whatsapp-green: #1e7e48;
 }
 
@@ -48,6 +48,6 @@ body {
 }
 
 .font-urdu {
-  font-family: var(--font-urdu);
+  font-family: var(--font-noto-urdu), "Noto Nastaliq Urdu", serif;
   line-height: 2;
 }

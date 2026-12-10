@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How do I place an order?",
-    a: "Add your desired items to the cart, open the Cart Drawer, enter your name, phone number, address, and city, and click 'Order via WhatsApp (COD)'. Your order details will open directly in WhatsApp for quick confirmation.",
+    a: "Add your desired items to the cart, open the Cart Drawer, enter your name, phone number, address, and city, and click 'Order via WhatsApp (Advance Payment)' — or tap 'Order on WhatsApp' directly on any product.",
   },
   {
     q: "What payment methods do you accept?",
-    a: "We accept COD (Cash on Delivery). Orders under PKR 3,000 are full COD; orders between PKR 3,000 and PKR 4,999 require PKR 500 advance, and orders PKR 5,000+ require PKR 1,000 advance before parcel dispatch.",
+    a: "We accept Advance Payment Only (JazzCash, Easypaisa, or Bank Transfer) confirmed on WhatsApp prior to parcel dispatch.",
   },
   {
     q: "How do you ship orders across Pakistan?",

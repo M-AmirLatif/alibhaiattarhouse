@@ -27,8 +27,8 @@ export default function PrivacyTermsPage() {
           </h2>
           <p>
             Your name, phone number, delivery address, and city entered in the Cart Drawer are used
-            solely to compose your WhatsApp order message and arrange TCS Cash on Delivery shipping.
-            We do not sell or share your personal details with third parties outside of courier
+            solely to compose your WhatsApp order message and arrange TCS nationwide delivery. We do
+            not sell or share your personal details with third parties outside of courier
             fulfillment.
           </p>
         </section>

@@ -2,6 +2,7 @@ import rawProducts from "@/data/products.json";
 import { CATEGORIES, type CategorySlug } from "@/lib/brand";
 
 export type ScentFamily = "floral" | "woody" | "musky" | "oud" | "sweet" | "";
+export type Audience = "men" | "women" | "unisex" | "";
 
 export interface ProductSizeOption {
   label: string;
@@ -15,6 +16,11 @@ export interface Product {
   name: string;
   urduName: string;
   category: CategorySlug;
+  audience?: Audience;
+  size?: string;
+  longevity?: string;
+  bestSeller?: boolean;
+  newArrival?: boolean;
   price: number | null;
   oldPrice: number | null;
   images: string[];
@@ -32,7 +38,18 @@ export function getAllProducts(): Product[] {
 }
 
 export function getProductsByCategory(category: CategorySlug): Product[] {
+  if (category === "men" || category === "women" || category === "unisex") {
+    return products.filter((p) => p.audience === category);
+  }
   return products.filter((p) => p.category === category);
+}
+
+export function getBestSellers(): Product[] {
+  return products.filter((p) => Boolean(p.bestSeller));
+}
+
+export function getNewArrivals(): Product[] {
+  return products.filter((p) => Boolean(p.newArrival));
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
@@ -59,16 +76,4 @@ export function getDiscountPercent(price: number | null, oldPrice: number | null
     return null;
   }
   return Math.round(((oldPrice - price) / oldPrice) * 100);
-}
-
-/**
- * Tiered advance payment for parcel orders:
- * - Under PKR 3,000: PKR 0 advance (Full COD)
- * - PKR 3,000 – 4,999: PKR 500 advance
- * - PKR 5,000+: PKR 1,000 advance
- */
-export function getAdvanceAmount(subtotal: number): number {
-  if (subtotal >= 5000) return 1000;
-  if (subtotal >= 3000) return 500;
-  return 0;
 }

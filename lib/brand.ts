@@ -1,5 +1,6 @@
 export const BRAND = {
   name: "Ali Bhai Attar House",
+  urduName: "علی بھائی عطر ہاؤس",
   shortName: "ALI BHAI",
   subtitle: "ATTAR HOUSE",
   tagline: "Pure Attars & Oud",
@@ -11,7 +12,7 @@ export const BRAND = {
   whatsappNumber: "923101413887",
   hours: "Open daily, closes 11 PM",
   shipping: "TCS shipping nationwide",
-  paymentMethod: "COD",
+  paymentMethod: "Advance Payment Only",
   trustedSince: "2024",
   googleRating: {
     score: "4.4",
@@ -45,22 +46,34 @@ export const GOOGLE_REVIEWS = [
 
 export const CATEGORIES = [
   {
-    slug: "attars",
-    name: "Attars",
-    urduName: "عطر",
-    description: "Concentrated traditional perfume oils.",
+    slug: "men",
+    name: "Men",
+    urduName: "مردانہ",
+    description: "Attars and fragrances crafted for men.",
+  },
+  {
+    slug: "women",
+    name: "Women",
+    urduName: "زنانہ",
+    description: "Attars and fragrances crafted for women.",
+  },
+  {
+    slug: "unisex",
+    name: "Unisex",
+    urduName: "یونیسیکس",
+    description: "Versatile attars and fragrances for both men and women.",
   },
   {
     slug: "oud",
     name: "Oud",
     urduName: "عود",
-    description: "Oud selections.",
+    description: "Oud and luxury fragrance selections.",
   },
   {
-    slug: "janan-perfumes",
-    name: "Janan Perfumes",
-    urduName: "جانان پرفیومز",
-    description: "Janan perfume collection.",
+    slug: "attars",
+    name: "Attars",
+    urduName: "عطر",
+    description: "Concentrated traditional perfume oils.",
   },
   {
     slug: "tasbeeh",
@@ -73,6 +86,12 @@ export const CATEGORIES = [
     name: "Empty Bottles",
     urduName: "خالی بوتلیں",
     description: "Attar bottles and vials.",
+  },
+  {
+    slug: "janan-perfumes",
+    name: "Janan Perfumes",
+    urduName: "جانان پرفیومز",
+    description: "Janan perfume collection.",
   },
 ] as const;
 

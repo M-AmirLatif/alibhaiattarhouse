@@ -3,10 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Gift, ShoppingBag, Truck, Wallet, MessageCircle } from "lucide-react";
+import { Clock, Gift, MessageCircle, Ruler, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { formatPKR, getDiscountPercent, type Product } from "@/lib/products";
 import { useCart } from "@/components/CartContext";
+import { useLanguage } from "@/components/LanguageContext";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -14,11 +15,13 @@ interface ProductDetailViewProps {
 
 export function ProductDetailView({ product }: ProductDetailViewProps) {
   const { addItem } = useCart();
+  const { t } = useLanguage();
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedSizeIdx, setSelectedSizeIdx] = useState(0);
 
   const hasSizes = product.sizes && product.sizes.length > 0;
   const activeSize = hasSizes ? product.sizes[selectedSizeIdx] : null;
+  const displaySize = activeSize?.label || product.size || "";
   const displayPrice = activeSize ? activeSize.price : product.price;
   const displayOldPrice = activeSize ? (activeSize.oldPrice ?? null) : product.oldPrice;
   const discount = getDiscountPercent(displayPrice, displayOldPrice);
@@ -31,15 +34,15 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       name: product.name,
       urduName: product.urduName,
       image: product.images[0] || BRAND.logoPath,
-      sizeLabel: activeSize?.label,
+      sizeLabel: displaySize || undefined,
       price: displayPrice,
     });
   };
 
   const whatsappDirect = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
-    `Assalam-o-Alaikum, I would like to inquire about "${product.name}"${
-      activeSize ? ` (${activeSize.label})` : ""
-    }.`
+    `Assalam-o-Alaikum ${BRAND.name}, I would like to order "${product.name}"${
+      displaySize ? ` (${displaySize})` : ""
+    } — ${formatPKR(displayPrice)} (${BRAND.paymentMethod}).`
   )}`;
 
   return (
@@ -116,6 +119,34 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           </div>
         </div>
 
+        {/* Size & Longevity Specs */}
+        {(displaySize || product.longevity) && (
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            {displaySize && (
+              <div className="border border-warm-border bg-ivory p-3 flex items-center gap-2">
+                <Ruler className="w-4 h-4 text-gold-deep shrink-0" />
+                <div>
+                  <span className="block text-[10px] uppercase tracking-wider text-umber">
+                    {t("size")}
+                  </span>
+                  <span className="font-semibold text-espresso">{displaySize}</span>
+                </div>
+              </div>
+            )}
+            {product.longevity && (
+              <div className="border border-warm-border bg-ivory p-3 flex items-center gap-2">
+                <Clock className="w-4 h-4 text-gold-deep shrink-0" />
+                <div>
+                  <span className="block text-[10px] uppercase tracking-wider text-umber">
+                    {t("longevity")}
+                  </span>
+                  <span className="font-semibold text-espresso">{product.longevity}</span>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         {product.description && (
           <p className="text-sm text-umber leading-relaxed whitespace-pre-line" dir="auto">
             {product.description}
@@ -125,7 +156,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         {hasSizes && (
           <div className="space-y-2.5">
             <p className="text-xs uppercase tracking-[0.16em] text-espresso font-medium">
-              Select Size
+              Select {t("size")}
             </p>
             <div className="flex flex-wrap gap-2.5">
               {product.sizes.map((s, idx) => (
@@ -135,7 +166,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   onClick={() => setSelectedSizeIdx(idx)}
                   className={`px-4 py-2 text-xs uppercase tracking-wider border transition-colors ${
                     idx === selectedSizeIdx
-                      ? "bg-espresso text-ivory border-espresso"
+                      ? "bg-espresso text-gold-light border-espresso"
                       : "bg-ivory text-espresso border-warm-border hover:border-gold-deep"
                   }`}
                 >
@@ -147,24 +178,24 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         )}
 
         <div className="space-y-3 pt-2">
-          <button
-            type="button"
-            onClick={handleAdd}
-            className="w-full py-4 bg-espresso hover:bg-gold-deep text-ivory text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>Add to Cart</span>
-          </button>
-
           <a
             href={whatsappDirect}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 border border-warm-border hover:border-espresso bg-ivory text-espresso text-xs uppercase tracking-[0.18em] font-medium flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-4 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
           >
-            <MessageCircle className="w-4 h-4 text-[#1e7e48]" />
-            <span>Ask on WhatsApp</span>
+            <MessageCircle className="w-4 h-4" />
+            <span>{t("orderOnWhatsapp")}</span>
           </a>
+
+          <button
+            type="button"
+            onClick={handleAdd}
+            className="w-full py-3.5 bg-espresso hover:bg-gold-deep text-ivory text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span>{t("addToCart")}</span>
+          </button>
         </div>
 
         <div className="pt-4 border-t border-warm-border space-y-2.5 text-xs text-umber">
@@ -177,8 +208,8 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             <span>{BRAND.shipping}</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <Wallet className="w-4 h-4 text-gold-deep shrink-0" />
-            <span>{BRAND.paymentMethod}</span>
+            <ShieldCheck className="w-4 h-4 text-gold-deep shrink-0" />
+            <span>{BRAND.paymentMethod} (JazzCash / Easypaisa / Bank Transfer)</span>
           </div>
         </div>
       </div>

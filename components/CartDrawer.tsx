@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Gift, Minus, Plus, ShoppingBag, Trash2, X, MessageCircle } from "lucide-react";
 import { useCart } from "@/components/CartContext";
-import { formatPKR, getAdvanceAmount } from "@/lib/products";
+import { useLanguage } from "@/components/LanguageContext";
+import { formatPKR } from "@/lib/products";
 import { BRAND } from "@/lib/brand";
 
 export function CartDrawer() {
@@ -18,6 +19,7 @@ export function CartDrawer() {
     subtotal,
     hasUnpricedItems,
   } = useCart();
+  const { t } = useLanguage();
 
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
@@ -44,12 +46,9 @@ export function CartDrawer() {
     }
     setError("");
 
-    const advanceAmount = getAdvanceAmount(subtotal);
-    const remainingCod = Math.max(0, subtotal - advanceAmount);
-
     const lines = [
       `Assalam-o-Alaikum *${BRAND.name}*,`,
-      `I would like to place a COD order:`,
+      `I would like to place an Advance Payment order:`,
       ``,
       `*Order Items:*`,
       ...items.map((item, idx) => {
@@ -59,13 +58,8 @@ export function CartDrawer() {
         return `${idx + 1}. ${item.name}${sizeText} x ${item.quantity} — ${priceText}`;
       }),
       ``,
-      `*Subtotal:* ${hasUnpricedItems && subtotal === 0 ? "To be confirmed" : formatPKR(subtotal)}`,
-      ...(advanceAmount > 0
-        ? [
-            `*Advance Payment:* ${formatPKR(advanceAmount)} (confirmed on WhatsApp before dispatch)`,
-            `*Remaining COD on Delivery:* ${formatPKR(remainingCod)}`,
-          ]
-        : [`*Payment Method:* ${BRAND.paymentMethod}`]),
+      `*Total Amount:* ${hasUnpricedItems && subtotal === 0 ? "To be confirmed" : formatPKR(subtotal)}`,
+      `*Payment Method:* ${BRAND.paymentMethod} (Please share JazzCash / Easypaisa / Bank details)`,
       `*Delivery:* ${BRAND.shipping}`,
       `*Note:* ${BRAND.freeSampleHighlight}`,
       ``,
@@ -83,7 +77,7 @@ export function CartDrawer() {
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className="fixed inset-0 bg-espresso/55 backdrop-blur-xs"
+        className="fixed inset-0 bg-espresso/60 backdrop-blur-xs"
         onClick={closeCart}
         aria-hidden="true"
       />
@@ -91,38 +85,38 @@ export function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Shopping Cart"
-        className="relative z-10 w-full max-w-md bg-alabaster border-l border-warm-border h-full flex flex-col shadow-2xl"
+        className="relative z-10 w-full max-w-md bg-ivory border-l border-warm-border h-full flex flex-col shadow-2xl"
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-warm-border">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-warm-border bg-espresso text-ivory">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-4 h-4 text-gold-deep" />
+            <ShoppingBag className="w-4 h-4 text-gold-light" />
             <h2 className="font-serif-display text-xl tracking-wide uppercase font-semibold">
-              Your Cart
+              {t("yourCart")}
             </h2>
           </div>
           <button
             type="button"
             onClick={closeCart}
             aria-label="Close cart"
-            className="p-1.5 text-espresso hover:text-gold-deep"
+            className="p-1.5 text-ivory hover:text-gold-light"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="bg-sand/80 px-6 py-2.5 border-b border-warm-border flex items-center gap-2 text-xs text-espresso">
+        <div className="bg-sand px-6 py-2.5 border-b border-warm-border flex items-center gap-2 text-xs text-espresso">
           <Gift className="w-4 h-4 text-gold-deep shrink-0" />
-          <span>{BRAND.freeSampleHighlight} • {BRAND.paymentMethod}</span>
+          <span>
+            {BRAND.freeSampleHighlight} • {t("advancePaymentOnly")}
+          </span>
         </div>
 
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           {items.length === 0 ? (
             <div className="text-center py-16 space-y-3">
               <ShoppingBag className="w-10 h-10 text-umber/50 mx-auto" />
-              <p className="font-serif-display text-xl text-espresso">Your cart is empty</p>
-              <p className="text-xs text-umber">
-                Explore our pure attars, oud, and traditional collections.
-              </p>
+              <p className="font-serif-display text-xl text-espresso">{t("emptyCart")}</p>
+              <p className="text-xs text-umber">{t("emptyCartHint")}</p>
             </div>
           ) : (
             <>
@@ -148,7 +142,9 @@ export function CartDrawer() {
                             {item.name}
                           </p>
                           {item.sizeLabel && (
-                            <p className="text-[11px] text-umber mt-0.5">Size: {item.sizeLabel}</p>
+                            <p className="text-[11px] text-umber mt-0.5">
+                              {t("size")}: {item.sizeLabel}
+                            </p>
                           )}
                         </div>
                         <button
@@ -162,7 +158,7 @@ export function CartDrawer() {
                       </div>
 
                       <div className="mt-3 flex items-center justify-between">
-                        <div className="inline-flex items-center border border-warm-border bg-ivory">
+                        <div className="inline-flex items-center border border-warm-border bg-alabaster">
                           <button
                             type="button"
                             onClick={() =>
@@ -198,46 +194,29 @@ export function CartDrawer() {
 
               <div className="border-t border-warm-border pt-4 space-y-2">
                 <div className="flex items-center justify-between text-sm font-semibold text-espresso">
-                  <span>Estimated Subtotal</span>
+                  <span>{t("estimatedSubtotal")}</span>
                   <span>
                     {hasUnpricedItems && subtotal === 0 ? "Confirm on WhatsApp" : formatPKR(subtotal)}
                   </span>
                 </div>
-                {getAdvanceAmount(subtotal) > 0 && (
-                  <div className="bg-sand/80 border border-warm-border p-3 space-y-1 text-xs">
-                    <div className="flex items-center justify-between font-semibold text-espresso">
-                      <span>Advance Payment Required</span>
-                      <span className="text-gold-deep">
-                        {formatPKR(getAdvanceAmount(subtotal))}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-umber">
-                      <span>Remaining COD on Delivery</span>
-                      <span>{formatPKR(subtotal - getAdvanceAmount(subtotal))}</span>
-                    </div>
-                    <p className="text-[11px] text-umber pt-1">
-                      Orders PKR 3,000+ require PKR 500 advance (PKR 5,000+ require PKR 1,000) via
-                      WhatsApp before dispatch.
-                    </p>
-                  </div>
-                )}
-                <p className="text-[11px] text-umber">
-                  {BRAND.shipping} • {BRAND.paymentMethod}
-                </p>
+                <div className="bg-sand border border-warm-border p-3 space-y-1 text-xs">
+                  <p className="font-semibold text-espresso">{t("advancePaymentOnly")}</p>
+                  <p className="text-[11px] text-umber">{t("advanceNote")}</p>
+                </div>
               </div>
 
-              {/* WhatsApp COD Checkout Form */}
+              {/* WhatsApp Advance Payment Checkout Form */}
               <form onSubmit={handleCheckout} className="space-y-3 border-t border-warm-border pt-5">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-espresso">
-                    COD Order Details
+                    {t("advancePaymentTitle")}
                   </h3>
                   <button
                     type="button"
                     onClick={clearCart}
                     className="text-[11px] text-umber hover:text-sale underline"
                   >
-                    Clear cart
+                    {t("clearCart")}
                   </button>
                 </div>
 
@@ -250,34 +229,34 @@ export function CartDrawer() {
                 <input
                   type="text"
                   required
-                  placeholder="Full Name *"
+                  placeholder={t("fullNamePlaceholder")}
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs bg-ivory border border-warm-border focus:outline-none focus:border-gold-deep"
+                  className="w-full px-3 py-2.5 text-xs bg-alabaster border border-warm-border focus:outline-none focus:border-gold-deep"
                 />
                 <input
                   type="tel"
                   required
-                  placeholder="Phone / WhatsApp Number (e.g. 03XX-XXXXXXX) *"
+                  placeholder={t("phonePlaceholder")}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs bg-ivory border border-warm-border focus:outline-none focus:border-gold-deep"
+                  className="w-full px-3 py-2.5 text-xs bg-alabaster border border-warm-border focus:outline-none focus:border-gold-deep"
                 />
                 <input
                   type="text"
                   required
-                  placeholder="Complete Delivery Address *"
+                  placeholder={t("addressPlaceholder")}
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs bg-ivory border border-warm-border focus:outline-none focus:border-gold-deep"
+                  className="w-full px-3 py-2.5 text-xs bg-alabaster border border-warm-border focus:outline-none focus:border-gold-deep"
                 />
                 <input
                   type="text"
                   required
-                  placeholder="City (e.g. Lahore, Karachi, Islamabad) *"
+                  placeholder={t("cityPlaceholder")}
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full px-3 py-2.5 text-xs bg-ivory border border-warm-border focus:outline-none focus:border-gold-deep"
+                  className="w-full px-3 py-2.5 text-xs bg-alabaster border border-warm-border focus:outline-none focus:border-gold-deep"
                 />
 
                 <button
@@ -285,7 +264,7 @@ export function CartDrawer() {
                   className="w-full py-3.5 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>Order via WhatsApp (COD)</span>
+                  <span>{t("placeOrderWhatsapp")}</span>
                 </button>
               </form>
             </>

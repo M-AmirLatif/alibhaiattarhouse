@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const priceText = product.price !== null ? `${formatPKR(product.price)} — ` : "";
   const description =
     product.description ||
-    `${priceText}${product.name} at Ali Bhai Attar House. Cash on Delivery via TCS with a free sample on every order.`;
+    `${priceText}${product.name} at Ali Bhai Attar House. Advance Payment Only via TCS with a free sample on every order.`;
   const image = product.images[0];
 
   return {
@@ -56,8 +56,36 @@ export default async function ProductPage({ params }: ProductPageProps) {
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    image: product.images,
+    description: product.description || `${product.name} — Ali Bhai Attar House`,
+    brand: {
+      "@type": "Brand",
+      name: "Ali Bhai Attar House",
+    },
+    ...(product.price !== null
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "PKR",
+            price: product.price,
+            availability: product.inStock
+              ? "https://schema.org/InStock"
+              : "https://schema.org/OutOfStock",
+          },
+        }
+      : {}),
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
       <div>
         <BackButton fallbackHref={`/collections/${product.category}`} />
       </div>

@@ -33,13 +33,12 @@ export default function DeliveryReturnsPage() {
 
         <section className="space-y-2">
           <h2 className="font-serif-display text-2xl text-espresso font-semibold">
-            COD &amp; Advance Payment Policy
+            Advance Payment Only
           </h2>
           <p>
-            All parcels are dispatched via TCS on a COD basis. For orders under PKR 3,000, the full
-            amount is payable on delivery. For orders between PKR 3,000 and PKR 4,999, an advance
-            of PKR 500 is required; for orders of PKR 5,000 or more, an advance of PKR 1,000 is
-            required via WhatsApp before dispatch, with the remaining balance payable as COD.
+            All orders are fulfilled on an Advance Payment Only basis (JazzCash, Easypaisa, or Bank
+            Transfer). Account details are shared directly on WhatsApp (+92 310 1413887) to confirm
+            your order before TCS dispatch.
           </p>
         </section>
 

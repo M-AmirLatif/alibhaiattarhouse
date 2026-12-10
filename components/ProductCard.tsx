@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Eye, ShoppingBag } from "lucide-react";
+import { Eye, MessageCircle, ShoppingBag } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { formatPKR, getDiscountPercent, type Product } from "@/lib/products";
 import { useCart } from "@/components/CartContext";
+import { useLanguage } from "@/components/LanguageContext";
 
 interface ProductCardProps {
   product: Product;
@@ -13,12 +14,14 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { openQuickView, addItem } = useCart();
-  const primaryImage = product.images[0] || "/images/logo/logo-3.png";
+  const { t } = useLanguage();
+  const primaryImage = product.images[0] || BRAND.logoPath;
   const defaultSize = product.sizes && product.sizes.length > 0 ? product.sizes[0] : null;
   const activePrice = defaultSize ? defaultSize.price : product.price;
   const activeOldPrice = defaultSize ? (defaultSize.oldPrice ?? null) : product.oldPrice;
   const discount = getDiscountPercent(activePrice, activeOldPrice);
   const showSaleBadge = activeOldPrice !== null && activeOldPrice > 0;
+  const displaySize = defaultSize?.label || product.size || "";
 
   const handleAddToCart = () => {
     addItem({
@@ -27,10 +30,16 @@ export function ProductCard({ product }: ProductCardProps) {
       name: product.name,
       urduName: product.urduName,
       image: primaryImage,
-      sizeLabel: defaultSize?.label,
+      sizeLabel: displaySize || undefined,
       price: activePrice,
     });
   };
+
+  const whatsappUrl = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
+    `Assalam-o-Alaikum ${BRAND.name}, I want to order:\nProduct: ${product.name}${
+      displaySize ? ` (${displaySize})` : ""
+    }\nPrice: ${formatPKR(activePrice)}\nPayment: ${BRAND.paymentMethod}`
+  )}`;
 
   return (
     <article className="group flex flex-col">
@@ -52,13 +61,19 @@ export function ProductCard({ product }: ProductCardProps) {
           </span>
         )}
 
+        {displaySize && (
+          <span className="absolute top-2.5 left-2.5 bg-espresso/90 text-gold-light text-[10px] uppercase tracking-[0.12em] px-2 py-1 font-medium">
+            {displaySize}
+          </span>
+        )}
+
         <button
           type="button"
           onClick={() => openQuickView(product)}
-          className="absolute inset-x-3 bottom-3 bg-alabaster/95 text-espresso border border-warm-border py-2 px-3 text-[11px] uppercase tracking-[0.16em] font-medium flex items-center justify-center gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 focus:opacity-100 focus:translate-y-0 transition-all duration-200 hover:bg-espresso hover:text-ivory"
+          className="absolute inset-x-3 bottom-3 bg-ivory/95 text-espresso border border-warm-border py-2 px-3 text-[11px] uppercase tracking-[0.16em] font-medium flex items-center justify-center gap-1.5 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 focus:opacity-100 focus:translate-y-0 transition-all duration-200 hover:bg-espresso hover:text-gold-light"
         >
           <Eye className="w-3.5 h-3.5" />
-          <span>Quick View</span>
+          <span>{t("quickView")}</span>
         </button>
       </div>
 
@@ -76,25 +91,40 @@ export function ProductCard({ product }: ProductCardProps) {
           </p>
         )}
 
+        {product.longevity && (
+          <p className="text-[11px] text-gold-deep uppercase tracking-wider">
+            {t("longevity")}: {product.longevity}
+          </p>
+        )}
+
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-umber">
           {activeOldPrice !== null && (
             <span className="line-through text-umber/65">{formatPKR(activeOldPrice)}</span>
           )}
-          <span className="font-medium text-espresso">{formatPKR(activePrice)}</span>
+          <span className="font-semibold text-espresso">{formatPKR(activePrice)}</span>
           {discount !== null && (
             <span className="text-sale font-medium">Save {discount}%</span>
           )}
         </div>
 
-        <div className="pt-2.5 mt-auto">
+        <div className="pt-2.5 mt-auto space-y-1.5">
           <button
             type="button"
             onClick={handleAddToCart}
             className="w-full py-2.5 px-3 bg-espresso text-ivory hover:bg-gold-deep text-[11px] uppercase tracking-[0.16em] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
-            <span>Add to Cart</span>
+            <span>{t("addToCart")}</span>
           </button>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-2 px-3 border border-[#1e7e48] text-[#1e7e48] hover:bg-[#1e7e48] hover:text-white text-[10px] uppercase tracking-[0.14em] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <MessageCircle className="w-3 h-3" />
+            <span>{t("orderOnWhatsapp")}</span>
+          </a>
         </div>
       </div>
     </article>

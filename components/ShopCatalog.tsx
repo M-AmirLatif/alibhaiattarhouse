@@ -22,7 +22,11 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
     let list = [...products];
 
     if (!fixedCategory && selectedCategory !== "all") {
-      list = list.filter((p) => p.category === selectedCategory);
+      if (selectedCategory === "men" || selectedCategory === "women" || selectedCategory === "unisex") {
+        list = list.filter((p) => p.audience === selectedCategory);
+      } else {
+        list = list.filter((p) => p.category === selectedCategory);
+      }
     }
 
     if (priceRange !== "all") {

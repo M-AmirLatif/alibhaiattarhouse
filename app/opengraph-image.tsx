@@ -31,8 +31,8 @@ export default async function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #1A130D 0%, #261C13 55%, #1A130D 100%)",
-          color: "#F7F1E5",
+          background: "linear-gradient(135deg, #0A0A0A 0%, #171717 55%, #0A0A0A 100%)",
+          color: "#FFFFFF",
           padding: "36px",
           fontFamily: "Georgia, serif",
         }}
@@ -153,9 +153,9 @@ export default async function OpenGraphImage() {
             }}
           >
             <span>Free Sample With Every Order</span>
-            <span style={{ color: "#B88E4A" }}>•</span>
-            <span>COD Nationwide</span>
-            <span style={{ color: "#B88E4A" }}>•</span>
+            <span style={{ color: "#C9A24D" }}>•</span>
+            <span>Advance Payment Only</span>
+            <span style={{ color: "#C9A24D" }}>•</span>
             <span>+92 310 1413887</span>
           </div>
         </div>
