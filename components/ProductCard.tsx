@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Eye } from "lucide-react";
+import { Eye, ShoppingBag } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 import { formatPKR, getDiscountPercent, type Product } from "@/lib/products";
 import { useCart } from "@/components/CartContext";
 
@@ -11,10 +12,25 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { openQuickView } = useCart();
+  const { openQuickView, addItem } = useCart();
   const primaryImage = product.images[0] || "/images/logo/logo-3.png";
-  const discount = getDiscountPercent(product.price, product.oldPrice);
-  const showSaleBadge = product.oldPrice !== null && product.oldPrice > 0;
+  const defaultSize = product.sizes && product.sizes.length > 0 ? product.sizes[0] : null;
+  const activePrice = defaultSize ? defaultSize.price : product.price;
+  const activeOldPrice = defaultSize ? (defaultSize.oldPrice ?? null) : product.oldPrice;
+  const discount = getDiscountPercent(activePrice, activeOldPrice);
+  const showSaleBadge = activeOldPrice !== null && activeOldPrice > 0;
+
+  const handleAddToCart = () => {
+    addItem({
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      urduName: product.urduName,
+      image: primaryImage,
+      sizeLabel: defaultSize?.label,
+      price: activePrice,
+    });
+  };
 
   return (
     <article className="group flex flex-col">
@@ -46,7 +62,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </button>
       </div>
 
-      <div className="pt-3 text-center space-y-1">
+      <div className="pt-3 flex-1 flex flex-col text-center space-y-1">
         <Link
           href={`/products/${product.slug}`}
           className="block text-xs sm:text-sm uppercase tracking-[0.12em] text-espresso hover:text-gold-deep transition-colors font-medium"
@@ -60,14 +76,25 @@ export function ProductCard({ product }: ProductCardProps) {
           </p>
         )}
 
-        <div className="flex items-center justify-center gap-2 text-xs text-umber">
-          {product.oldPrice !== null && (
-            <span className="line-through text-umber/65">{formatPKR(product.oldPrice)}</span>
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-umber">
+          {activeOldPrice !== null && (
+            <span className="line-through text-umber/65">{formatPKR(activeOldPrice)}</span>
           )}
-          <span className="font-medium text-espresso">{formatPKR(product.price)}</span>
+          <span className="font-medium text-espresso">{formatPKR(activePrice)}</span>
           {discount !== null && (
             <span className="text-sale font-medium">Save {discount}%</span>
           )}
+        </div>
+
+        <div className="pt-2.5 mt-auto">
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="w-full py-2.5 px-3 bg-espresso text-ivory hover:bg-gold-deep text-[11px] uppercase tracking-[0.16em] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span>Add to Cart</span>
+          </button>
         </div>
       </div>
     </article>
