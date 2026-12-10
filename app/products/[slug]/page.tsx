@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllProducts, getProductBySlug, getProductsByCategory } from "@/lib/products";
+import {
+  formatPKR,
+  getAllProducts,
+  getProductBySlug,
+  getProductsByCategory,
+} from "@/lib/products";
 import { ProductDetailView } from "@/components/ProductDetailView";
 import { ProductCard } from "@/components/ProductCard";
 import { BackButton } from "@/components/BackButton";
@@ -17,10 +22,28 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return { title: "Product" };
+
+  const title = product.urduName ? `${product.name} (${product.urduName})` : product.name;
+  const priceText = product.price !== null ? `${formatPKR(product.price)} — ` : "";
+  const description =
+    product.description ||
+    `${priceText}${product.name} at Ali Bhai Attar House. Cash on Delivery via TCS with a free sample on every order.`;
+  const image = product.images[0];
+
   return {
     title: product.name,
-    description:
-      product.description || `${product.name} at Ali Bhai Attar House. Cash on Delivery via TCS.`,
+    description,
+    openGraph: {
+      title,
+      description,
+      images: image ? [{ url: image, width: 1200, height: 1200, alt: product.name }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: image ? [image] : undefined,
+    },
   };
 }
 

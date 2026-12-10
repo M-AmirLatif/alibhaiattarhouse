@@ -33,6 +33,9 @@ const notoUrdu = Noto_Nastaliq_Urdu({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://ali-bhai-attar-house.vercel.app"
+  ),
   title: {
     default: `${BRAND.name} | ${BRAND.tagline} — Raiwind, Lahore`,
     template: `%s | ${BRAND.name}`,
@@ -46,6 +49,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_PK",
     siteName: BRAND.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND.name} | ${BRAND.tagline}`,
+    description:
+      "Pure attars, oud, and fragrances from Raiwind, Lahore. Free sample with every order & TCS Cash on Delivery across Pakistan.",
   },
 };
 
