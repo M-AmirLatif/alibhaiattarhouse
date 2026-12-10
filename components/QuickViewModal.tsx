@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { X, ShoppingBag, Gift } from "lucide-react";
+import { X, ShoppingBag, Gift, ArrowLeft } from "lucide-react";
 import { useCart } from "@/components/CartContext";
 import { formatPKR, getDiscountPercent } from "@/lib/products";
 import { BRAND } from "@/lib/brand";
@@ -62,6 +62,16 @@ export function QuickViewModal() {
         aria-label={quickViewProduct.name}
         className="relative z-10 w-full max-w-3xl bg-alabaster border border-warm-border shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2"
       >
+        <button
+          type="button"
+          onClick={closeQuickView}
+          aria-label="Go back"
+          className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 bg-alabaster/95 text-espresso hover:text-gold-deep border border-warm-border text-[11px] uppercase tracking-[0.14em] font-medium"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back</span>
+        </button>
+
         <button
           type="button"
           onClick={closeQuickView}
