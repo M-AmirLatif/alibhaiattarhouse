@@ -164,30 +164,31 @@ export function HomeContent({
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-7">
             {COLLECTION_CARDS.map((card) => (
               <Link
                 key={card.slug}
                 href={`/collections/${card.slug}`}
-                className="group relative aspect-[3/4] overflow-hidden border border-warm-border bg-espresso"
+                className="group flex flex-col border border-warm-border bg-alabaster hover:border-gold transition-colors overflow-hidden"
               >
-                <Image
-                  src={card.image}
-                  alt={card.title}
-                  fill
-                  quality={95}
-                  sizes="(max-width: 640px) 50vw, 25vw"
-                  className="object-cover opacity-75 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-65"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-center space-y-1">
-                  <p className="font-urdu text-base text-gold-light" dir="rtl">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-sand">
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    quality={95}
+                    sizes="(max-width: 640px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4 sm:p-5 text-center space-y-1 border-t border-warm-border bg-ivory">
+                  <p className="font-urdu text-sm sm:text-base text-gold-deep leading-snug" dir="rtl">
                     {card.urdu}
                   </p>
-                  <h3 className="font-serif-display text-2xl sm:text-3xl text-ivory font-semibold uppercase tracking-[0.16em]">
+                  <h3 className="font-serif-display text-lg sm:text-2xl text-espresso group-hover:text-gold-deep transition-colors font-semibold uppercase tracking-[0.12em]">
                     {card.title}
                   </h3>
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-gold-light">
+                  <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-umber">
                     {card.subtitle}
                   </p>
                 </div>
