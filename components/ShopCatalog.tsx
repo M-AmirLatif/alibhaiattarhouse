@@ -94,13 +94,15 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-umber">
-            <span className="uppercase tracking-wider">Price:</span>
+        <div className="grid grid-cols-2 md:flex md:items-center gap-3 w-full md:w-auto shrink-0">
+          <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-xs text-umber w-full md:w-auto">
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.14em] font-medium">
+              Price
+            </span>
             <select
               value={priceRange}
               onChange={(e) => setPriceRange(e.target.value as PriceFilter)}
-              className="bg-alabaster border border-warm-border px-3 py-2 text-xs text-espresso focus:outline-none focus:border-gold-deep"
+              className="w-full md:w-auto bg-alabaster border border-warm-border px-3 py-2 text-xs text-espresso focus:outline-none focus:border-gold-deep"
             >
               <option value="all">All Prices</option>
               <option value="under-1500">Under PKR 1,500</option>
@@ -109,12 +111,14 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
             </select>
           </label>
 
-          <label className="flex items-center gap-2 text-xs text-umber">
-            <span className="uppercase tracking-wider">Sort:</span>
+          <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-xs text-umber w-full md:w-auto">
+            <span className="text-[10px] sm:text-xs uppercase tracking-[0.14em] font-medium">
+              Sort
+            </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="bg-alabaster border border-warm-border px-3 py-2 text-xs text-espresso focus:outline-none focus:border-gold-deep"
+              className="w-full md:w-auto bg-alabaster border border-warm-border px-3 py-2 text-xs text-espresso focus:outline-none focus:border-gold-deep"
             >
               <option value="featured">Featured</option>
               <option value="price-asc">Price: Low to High</option>

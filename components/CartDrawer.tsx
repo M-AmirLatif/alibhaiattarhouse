@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Gift, Minus, Plus, ShoppingBag, Trash2, X, MessageCircle } from "lucide-react";
 import { useCart } from "@/components/CartContext";
@@ -24,6 +24,15 @@ export function CartDrawer() {
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

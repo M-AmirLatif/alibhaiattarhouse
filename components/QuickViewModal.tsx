@@ -18,6 +18,15 @@ export function QuickViewModal() {
     setSelectedSizeIdx(0);
   }, [quickViewProduct]);
 
+  useEffect(() => {
+    if (!quickViewProduct) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [quickViewProduct]);
+
   if (!quickViewProduct) return null;
 
   const hasSizes = quickViewProduct.sizes && quickViewProduct.sizes.length > 0;
