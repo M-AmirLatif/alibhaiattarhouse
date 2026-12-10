@@ -5,6 +5,7 @@ import { BRAND } from "@/lib/brand";
 import { hasScentQuizProducts } from "@/lib/products";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { CartProvider } from "@/components/CartContext";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -100,6 +101,7 @@ export default function RootLayout({
         />
         <LanguageProvider>
           <CartProvider>
+            <ScrollToTop />
             <AnnouncementBar />
             <Header showScentQuiz={showScentQuiz} />
             <main className="flex-1">{children}</main>

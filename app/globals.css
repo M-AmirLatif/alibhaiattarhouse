@@ -32,9 +32,7 @@
   --font-urdu: var(--font-noto-urdu), "Noto Nastaliq Urdu", serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* Instant top-of-page scroll on route navigation */
 
 body {
   background-color: var(--bg-ivory);
