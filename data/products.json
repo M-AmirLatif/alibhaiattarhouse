@@ -419,21 +419,6 @@
     "inStock": true
   },
   {
-    "id": "allother-2",
-    "slug": "allother-2",
-    "name": "Carolina Herrera",
-    "urduName": "کرولینا ہراے",
-    "category": "attars",
-    "price": 600,
-    "oldPrice": 700,
-    "images": ["/images/products/allotherproducts/2nd.jpg"],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "Man and Woman",
-    "featured": true,
-    "inStock": true
-  },
-  {
     "id": "allother-3",
     "slug": "allother-3",
     "name": "Shamsha Super",
@@ -460,38 +445,6 @@
     "sizes": [],
     "scentFamily": "",
     "description": "Man And Woman",
-    "featured": false,
-    "inStock": true
-  },
-  {
-    "id": "allother-5",
-    "slug": "allother-5",
-    "name": "janan Gold Edition ⚜️",
-    "urduName": "",
-    "category": "oud",
-    "price": 6200,
-    "oldPrice": 6800,
-    "images": ["/images/products/allotherproducts/5th.jpg"],
-    "sizes": [
-      { "label": "100ml", "price": 6200, "oldPrice": 6800 }
-    ],
-    "scentFamily": "",
-    "description": "J. brings to you a masterpiece by the name of Janan which has been composed by carefully handpicking the finest of ingredients from a wide range of striking medleys in order to meet your taste.\nIt is a perfect harmony of leather with a blend of chypre and musky inspiration which overall is revitalized by the fruity origins that make it an alluring choice for the genteel spirit.\nIt starts off with a provocative citrus splurge of bergamot, black currant, red apple, and pineapple. Once the citrus has played its part, the floral heart of jasmine, rose and birch takes over and showcases their gorgeous notes with a blend of patchouli. The final act of the theatre is played by the musky base of oakmoss and amber which is exquisitely laid on the creamy vanilla base. It assures you a performance to remember.\nCategory: Fresh, Woody\nMain Accords: Bergamot, Fruity (Red Apple, Pineapple), White Floral, Patchouli, Leather, Smokey, Oak Moss\nSize: 100ml",
-    "featured": false,
-    "inStock": true
-  },
-  {
-    "id": "allother-6",
-    "slug": "allother-6",
-    "name": "Perfume bottle",
-    "urduName": "",
-    "category": "empty-bottles",
-    "price": 250,
-    "oldPrice": 280,
-    "images": ["/images/products/allotherproducts/6th.jpg"],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "50 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
     "inStock": true
   },
@@ -552,70 +505,6 @@
     "sizes": [],
     "scentFamily": "",
     "description": "Woman",
-    "featured": false,
-    "inStock": true
-  },
-  {
-    "id": "allother-11",
-    "slug": "allother-11",
-    "name": "Sahirat Al-Arab",
-    "urduName": "ساحرة العرب",
-    "category": "attars",
-    "price": 500,
-    "oldPrice": 600,
-    "images": ["/images/products/allotherproducts/11th.jpg"],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": false,
-    "inStock": true
-  },
-  {
-    "id": "allother-12",
-    "slug": "allother-12",
-    "name": "Madawi Arabian Oud",
-    "urduName": "مداوی اربین عود",
-    "category": "attars",
-    "price": 1200,
-    "oldPrice": 1300,
-    "images": ["/images/products/allotherproducts/12th.jpg"],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "Man and Woman",
-    "featured": false,
-    "inStock": true
-  },
-  {
-    "id": "allother-13",
-    "slug": "allother-13",
-    "name": "Kökka",
-    "urduName": "",
-    "category": "tasbeeh",
-    "price": 650,
-    "oldPrice": null,
-    "images": ["/images/products/allotherproducts/13th.jpg"],
-    "sizes": [
-      { "label": "10MM", "price": 650, "oldPrice": null }
-    ],
-    "scentFamily": "",
-    "description": "اب چونکہ یہ لکڑی انبیاء کرام کے ہاتھوں استعمال ہوئی، تو علمائے کرام، صوفیاء، اور اولیاء اللہ نے اسے روحانیت کا ذریعہ سمجھا:\n• اس سے بنائی گئی تسبیح کو:\n• برکت والی\n• ذکر میں اخلاص بڑھانے والی\n• اور اللہ کے مقربین کے ساتھ نسبت رکھنے والی چیز سمجھا جاتا ہے۔\nاسی وجہ سے کوکہ تسبیح کو عام لکڑی کی تسبیح سے الگ درجہ دیا جاتا ہے۔",
-    "featured": false,
-    "inStock": true
-  },
-  {
-    "id": "allother-14",
-    "slug": "allother-14",
-    "name": "Kökka Tasbeeh",
-    "urduName": "",
-    "category": "tasbeeh",
-    "price": 1050,
-    "oldPrice": null,
-    "images": ["/images/products/allotherproducts/14th.jpg"],
-    "sizes": [
-      { "label": "10MM", "price": 1050, "oldPrice": null }
-    ],
-    "scentFamily": "",
-    "description": "اب چونکہ یہ لکڑی انبیاء کرام کے ہاتھوں استعمال ہوئی، تو علمائے کرام، صوفیاء، اور اولیاء اللہ نے اسے روحانیت کا ذریعہ سمجھا:\n• اس سے بنائی گئی تسبیح کو:\n• برکت والی\n• ذکر میں اخلاص بڑھانے والی\n• اور اللہ کے مقربین کے ساتھ نسبت رکھنے والی چیز سمجھا جاتا ہے۔\nاسی وجہ سے کوکہ تسبیح کو عام لکڑی کی تسبیح سے الگ درجہ دیا جاتا ہے۔",
     "featured": false,
     "inStock": true
   },
