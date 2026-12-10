@@ -11,15 +11,10 @@ export const size = {
 export const contentType = "image/png";
 
 function getLogoDataUrl(): string | null {
-  const candidates = [
-    path.join(process.cwd(), "public", "images", "logo", "logo-3.png"),
-    path.join(process.cwd(), "assets", "logo", "logo-3.png"),
-  ];
-  for (const filePath of candidates) {
-    if (fs.existsSync(filePath)) {
-      const base64 = fs.readFileSync(filePath).toString("base64");
-      return `data:image/png;base64,${base64}`;
-    }
+  const logoFile = path.join(process.cwd(), "public", "images", "logo", "logo-3.png");
+  if (fs.existsSync(/*turbopackIgnore: true*/ logoFile)) {
+    const base64 = fs.readFileSync(/*turbopackIgnore: true*/ logoFile).toString("base64");
+    return `data:image/png;base64,${base64}`;
   }
   return null;
 }
