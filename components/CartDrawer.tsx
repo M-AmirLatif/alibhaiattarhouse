@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Gift, Minus, Plus, ShoppingBag, Trash2, X, MessageCircle } from "lucide-react";
 import { useCart } from "@/components/CartContext";
-import { formatPKR } from "@/lib/products";
+import { formatPKR, getAdvanceAmount } from "@/lib/products";
 import { BRAND } from "@/lib/brand";
 
 export function CartDrawer() {
@@ -44,9 +44,12 @@ export function CartDrawer() {
     }
     setError("");
 
+    const advanceAmount = getAdvanceAmount(subtotal);
+    const remainingCod = Math.max(0, subtotal - advanceAmount);
+
     const lines = [
       `Assalam-o-Alaikum *${BRAND.name}*,`,
-      `I would like to place a Cash on Delivery order:`,
+      `I would like to place a COD order:`,
       ``,
       `*Order Items:*`,
       ...items.map((item, idx) => {
@@ -57,7 +60,12 @@ export function CartDrawer() {
       }),
       ``,
       `*Subtotal:* ${hasUnpricedItems && subtotal === 0 ? "To be confirmed" : formatPKR(subtotal)}`,
-      `*Payment Method:* ${BRAND.paymentMethod}`,
+      ...(advanceAmount > 0
+        ? [
+            `*Advance Payment:* ${formatPKR(advanceAmount)} (confirmed on WhatsApp before dispatch)`,
+            `*Remaining COD on Delivery:* ${formatPKR(remainingCod)}`,
+          ]
+        : [`*Payment Method:* ${BRAND.paymentMethod}`]),
       `*Delivery:* ${BRAND.shipping}`,
       `*Note:* ${BRAND.freeSampleHighlight}`,
       ``,
@@ -188,15 +196,33 @@ export function CartDrawer() {
                 ))}
               </ul>
 
-              <div className="border-t border-warm-border pt-4 space-y-1.5">
+              <div className="border-t border-warm-border pt-4 space-y-2">
                 <div className="flex items-center justify-between text-sm font-semibold text-espresso">
                   <span>Estimated Subtotal</span>
                   <span>
                     {hasUnpricedItems && subtotal === 0 ? "Confirm on WhatsApp" : formatPKR(subtotal)}
                   </span>
                 </div>
+                {getAdvanceAmount(subtotal) > 0 && (
+                  <div className="bg-sand/80 border border-warm-border p-3 space-y-1 text-xs">
+                    <div className="flex items-center justify-between font-semibold text-espresso">
+                      <span>Advance Payment Required</span>
+                      <span className="text-gold-deep">
+                        {formatPKR(getAdvanceAmount(subtotal))}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-umber">
+                      <span>Remaining COD on Delivery</span>
+                      <span>{formatPKR(subtotal - getAdvanceAmount(subtotal))}</span>
+                    </div>
+                    <p className="text-[11px] text-umber pt-1">
+                      Orders PKR 3,000+ require PKR 500 advance (PKR 5,000+ require PKR 1,000) via
+                      WhatsApp before dispatch.
+                    </p>
+                  </div>
+                )}
                 <p className="text-[11px] text-umber">
-                  {BRAND.shipping} • {BRAND.paymentMethod} only
+                  {BRAND.shipping} • {BRAND.paymentMethod}
                 </p>
               </div>
 
@@ -204,7 +230,7 @@ export function CartDrawer() {
               <form onSubmit={handleCheckout} className="space-y-3 border-t border-warm-border pt-5">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-espresso">
-                    Cash on Delivery Details
+                    COD Order Details
                   </h3>
                   <button
                     type="button"

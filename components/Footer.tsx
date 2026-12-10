@@ -137,7 +137,7 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-3">
             <span className="px-2.5 py-1 border border-ivory/25 text-ivory/85 uppercase tracking-wider text-[10px]">
-              Cash on Delivery
+              COD
             </span>
             <span className="px-2.5 py-1 border border-ivory/25 text-ivory/85 uppercase tracking-wider text-[10px]">
               TCS Nationwide

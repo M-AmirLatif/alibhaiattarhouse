@@ -40,7 +40,7 @@ export default function HomePage() {
             </h1>
             <p className="text-sm sm:text-base text-ivory/85 leading-relaxed max-w-xl">
               Concentrated perfume oils, oud, and traditional fragrances — delivered nationwide via
-              TCS with Cash on Delivery and a free sample with every order.
+              TCS with COD and a free sample with every order.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link

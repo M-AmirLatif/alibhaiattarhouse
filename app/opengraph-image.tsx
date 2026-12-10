@@ -154,7 +154,7 @@ export default async function OpenGraphImage() {
           >
             <span>Free Sample With Every Order</span>
             <span style={{ color: "#B88E4A" }}>•</span>
-            <span>Cash on Delivery</span>
+            <span>COD Nationwide</span>
             <span style={{ color: "#B88E4A" }}>•</span>
             <span>+92 310 1413887</span>
           </div>

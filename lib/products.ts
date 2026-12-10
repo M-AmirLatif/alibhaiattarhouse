@@ -60,3 +60,15 @@ export function getDiscountPercent(price: number | null, oldPrice: number | null
   }
   return Math.round(((oldPrice - price) / oldPrice) * 100);
 }
+
+/**
+ * Tiered advance payment for parcel orders:
+ * - Under PKR 3,000: PKR 0 advance (Full COD)
+ * - PKR 3,000 – 4,999: PKR 500 advance
+ * - PKR 5,000+: PKR 1,000 advance
+ */
+export function getAdvanceAmount(subtotal: number): number {
+  if (subtotal >= 5000) return 1000;
+  if (subtotal >= 3000) return 500;
+  return 0;
+}

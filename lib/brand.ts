@@ -11,7 +11,7 @@ export const BRAND = {
   whatsappNumber: "923101413887",
   hours: "Open daily, closes 11 PM",
   shipping: "TCS shipping nationwide",
-  paymentMethod: "Cash on Delivery",
+  paymentMethod: "COD",
   trustedSince: "2024",
   googleRating: {
     score: "4.4",

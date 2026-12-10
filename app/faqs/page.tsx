@@ -14,7 +14,7 @@ const FAQS = [
   },
   {
     q: "What payment methods do you accept?",
-    a: "We accept Cash on Delivery (COD) only.",
+    a: "We accept COD (Cash on Delivery). Orders under PKR 3,000 are full COD; orders between PKR 3,000 and PKR 4,999 require PKR 500 advance, and orders PKR 5,000+ require PKR 1,000 advance before parcel dispatch.",
   },
   {
     q: "How do you ship orders across Pakistan?",

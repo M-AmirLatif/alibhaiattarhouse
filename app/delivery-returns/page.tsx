@@ -33,11 +33,13 @@ export default function DeliveryReturnsPage() {
 
         <section className="space-y-2">
           <h2 className="font-serif-display text-2xl text-espresso font-semibold">
-            Cash on Delivery Only
+            COD &amp; Advance Payment Policy
           </h2>
           <p>
-            All orders are fulfilled on a Cash on Delivery (COD) basis. You pay the courier in cash
-            when your parcel arrives.
+            All parcels are dispatched via TCS on a COD basis. For orders under PKR 3,000, the full
+            amount is payable on delivery. For orders between PKR 3,000 and PKR 4,999, an advance
+            of PKR 500 is required; for orders of PKR 5,000 or more, an advance of PKR 1,000 is
+            required via WhatsApp before dispatch, with the remaining balance payable as COD.
           </p>
         </section>
 
