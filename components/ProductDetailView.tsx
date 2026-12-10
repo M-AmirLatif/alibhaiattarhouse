@@ -52,7 +52,8 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             alt={product.name}
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            quality={95}
+            sizes="(max-width: 1024px) 100vw, 800px"
             className="object-cover"
           />
           {displayOldPrice !== null && displayOldPrice > 0 && (
@@ -75,7 +76,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                     : "border-warm-border hover:border-gold-deep"
                 }`}
               >
-                <Image src={img} alt="" fill sizes="120px" className="object-cover" />
+                <Image src={img} alt="" fill quality={95} sizes="180px" className="object-cover" />
               </button>
             ))}
           </div>

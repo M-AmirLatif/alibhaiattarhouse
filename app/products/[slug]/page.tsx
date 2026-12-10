@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getAllProducts, getProductBySlug, getProductsByCategory } from "@/lib/products";
 import { ProductDetailView } from "@/components/ProductDetailView";
 import { ProductCard } from "@/components/ProductCard";
+import { BackButton } from "@/components/BackButton";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -33,7 +34,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
     .slice(0, 4);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-16">
+      <div>
+        <BackButton fallbackHref={`/collections/${product.category}`} />
+      </div>
       <ProductDetailView product={product} />
 
       {related.length > 0 && (

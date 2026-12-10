@@ -78,7 +78,8 @@ export function QuickViewModal() {
               src={currentImg}
               alt={quickViewProduct.name}
               fill
-              sizes="(max-width: 768px) 90vw, 400px"
+              quality={95}
+              sizes="(max-width: 768px) 95vw, 600px"
               className="object-cover"
             />
           </div>

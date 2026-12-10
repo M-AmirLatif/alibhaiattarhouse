@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
+import { BackButton } from "@/components/BackButton";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -10,7 +11,10 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-16">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
+      <div>
+        <BackButton fallbackHref="/" />
+      </div>
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <p className="text-[11px] uppercase tracking-[0.24em] text-gold-deep">
           Trusted Since {BRAND.trustedSince}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/brand";
+import { BackButton } from "@/components/BackButton";
 
 export const metadata: Metadata = {
   title: "Delivery & Returns",
@@ -8,7 +9,10 @@ export const metadata: Metadata = {
 
 export default function DeliveryReturnsPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
+      <div>
+        <BackButton fallbackHref="/" />
+      </div>
       <div className="text-center space-y-3">
         <p className="text-[11px] uppercase tracking-[0.24em] text-gold-deep">Shipping Policy</p>
         <h1 className="font-serif-display text-4xl sm:text-5xl text-espresso font-semibold uppercase tracking-wide">

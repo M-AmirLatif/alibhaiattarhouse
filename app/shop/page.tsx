@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllProducts } from "@/lib/products";
 import { ShopCatalog } from "@/components/ShopCatalog";
+import { BackButton } from "@/components/BackButton";
 
 export const metadata: Metadata = {
   title: "Shop All",
@@ -12,7 +13,10 @@ export default function ShopPage() {
   const products = getAllProducts();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+      <div className="mb-6">
+        <BackButton fallbackHref="/" />
+      </div>
       <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
         <p className="text-[11px] uppercase tracking-[0.24em] text-gold-deep">
           Complete Collection
