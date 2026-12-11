@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { CATEGORIES, type CategorySlug } from "@/lib/brand";
-import type { Product } from "@/lib/products";
+import { matchesCategory, type Product } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { useLanguage } from "@/components/LanguageContext";
 
@@ -41,25 +41,7 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
     }
 
     if (!fixedCategory && selectedCategory !== "all") {
-      if (selectedCategory === "men" || selectedCategory === "mens-perfumes") {
-        list = list.filter((p) => p.audience === "men");
-      } else if (selectedCategory === "women" || selectedCategory === "womens-perfumes") {
-        list = list.filter((p) => p.audience === "women");
-      } else if (selectedCategory === "unisex" || selectedCategory === "unisex-perfumes") {
-        list = list.filter((p) => p.audience === "unisex");
-      } else if (
-        selectedCategory === "everyday-oud" ||
-        selectedCategory === "traditional-oud" ||
-        selectedCategory === "premium-oud-oil"
-      ) {
-        list = list.filter(
-          (p) =>
-            p.category === selectedCategory ||
-            (selectedCategory === "traditional-oud" && p.category === "oud")
-        );
-      } else {
-        list = list.filter((p) => p.category === selectedCategory);
-      }
+      list = list.filter((p) => matchesCategory(p, selectedCategory));
     }
 
     if (priceRange !== "all") {

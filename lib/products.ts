@@ -37,22 +37,33 @@ export function getAllProducts(): Product[] {
   return products;
 }
 
-export function getProductsByCategory(category: CategorySlug): Product[] {
+export function matchesCategory(product: Product, category: string): boolean {
+  if (category === "all") return true;
   if (category === "men" || category === "mens-perfumes") {
-    return products.filter((p) => p.audience === "men");
+    return product.category === "mens-perfumes" || product.audience === "men";
   }
   if (category === "women" || category === "womens-perfumes") {
-    return products.filter((p) => p.audience === "women");
+    return product.category === "womens-perfumes" || product.audience === "women";
   }
   if (category === "unisex" || category === "unisex-perfumes") {
-    return products.filter((p) => p.audience === "unisex");
+    return product.category === "unisex-perfumes" || product.audience === "unisex";
   }
-  if (category === "everyday-oud" || category === "traditional-oud" || category === "premium-oud-oil") {
-    return products.filter(
-      (p) => p.category === category || (category === "traditional-oud" && p.category === "oud")
+  if (category === "oud") {
+    return (
+      product.category === "oud" ||
+      product.category === "everyday-oud" ||
+      product.category === "traditional-oud" ||
+      product.category === "premium-oud-oil"
     );
   }
-  return products.filter((p) => p.category === category);
+  if (category === "traditional-oud") {
+    return product.category === "traditional-oud" || product.category === "oud";
+  }
+  return product.category === category;
+}
+
+export function getProductsByCategory(category: CategorySlug): Product[] {
+  return products.filter((p) => matchesCategory(p, category));
 }
 
 export function getBestSellers(): Product[] {
