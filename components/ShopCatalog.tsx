@@ -1,9 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
 import { CATEGORIES, type CategorySlug } from "@/lib/brand";
 import type { Product } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
+import { useLanguage } from "@/components/LanguageContext";
 
 interface ShopCatalogProps {
   products: Product[];
@@ -14,6 +16,8 @@ type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
 type PriceFilter = "all" | "under-1500" | "1500-3000" | "above-3000";
 
 export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
+  const { t } = useLanguage();
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>(fixedCategory || "all");
   const [priceRange, setPriceRange] = useState<PriceFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
@@ -24,6 +28,17 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
 
   const filtered = useMemo(() => {
     let list = [...products];
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase();
+      list = list.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          (p.urduName && p.urduName.toLowerCase().includes(q)) ||
+          (p.description && p.description.toLowerCase().includes(q)) ||
+          p.category.toLowerCase().includes(q)
+      );
+    }
 
     if (!fixedCategory && selectedCategory !== "all") {
       if (selectedCategory === "men" || selectedCategory === "mens-perfumes") {
@@ -38,7 +53,9 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
         selectedCategory === "premium-oud-oil"
       ) {
         list = list.filter(
-          (p) => p.category === selectedCategory || (selectedCategory === "traditional-oud" && p.category === "oud")
+          (p) =>
+            p.category === selectedCategory ||
+            (selectedCategory === "traditional-oud" && p.category === "oud")
         );
       } else {
         list = list.filter((p) => p.category === selectedCategory);
@@ -71,10 +88,33 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
     });
 
     return list;
-  }, [products, fixedCategory, selectedCategory, priceRange, sortBy]);
+  }, [products, searchQuery, fixedCategory, selectedCategory, priceRange, sortBy]);
 
   return (
     <div className="space-y-8">
+      {/* Search Bar */}
+      <div className="relative max-w-xl mx-auto">
+        <Search className="w-4 h-4 text-umber absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder={t("searchPlaceholder")}
+          aria-label={t("searchPlaceholder")}
+          className="w-full pl-10 pr-10 py-3 bg-alabaster border border-warm-border text-xs sm:text-sm text-espresso placeholder:text-umber/75 focus:outline-none focus:border-gold-deep"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery("")}
+            aria-label="Clear search"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-umber hover:text-espresso p-1"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
+      </div>
+
       {/* Filter & Sort Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-warm-border">
         <div className="flex md:flex-wrap items-center gap-2 overflow-x-auto pb-2 md:pb-0">
@@ -89,7 +129,7 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
                     : "bg-alabaster text-espresso border-warm-border hover:border-gold-deep"
                 }`}
               >
-                All
+                {t("allLabel")}
               </button>
               {shopFilterCategories.map((cat) => (
                 <button
@@ -109,7 +149,7 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
           )}
           {fixedCategory && (
             <p className="text-xs uppercase tracking-[0.16em] text-umber">
-              Showing {filtered.length} {filtered.length === 1 ? "item" : "items"}
+              {t("showingLabel")} {filtered.length} {t("itemsLabel")}
             </p>
           )}
         </div>
@@ -117,33 +157,33 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
         <div className="grid grid-cols-2 md:flex md:items-center gap-3 w-full md:w-auto shrink-0">
           <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-xs text-umber w-full md:w-auto">
             <span className="text-[10px] sm:text-xs uppercase tracking-[0.14em] font-medium">
-              Price
+              {t("priceLabel")}
             </span>
             <select
               value={priceRange}
               onChange={(e) => setPriceRange(e.target.value as PriceFilter)}
               className="w-full md:w-auto bg-alabaster border border-warm-border px-3 py-2 text-xs text-espresso focus:outline-none focus:border-gold-deep"
             >
-              <option value="all">All Prices</option>
-              <option value="under-1500">Under PKR 1,500</option>
-              <option value="1500-3000">PKR 1,500 – 3,000</option>
-              <option value="above-3000">Above PKR 3,000</option>
+              <option value="all">{t("allPrices")}</option>
+              <option value="under-1500">{t("under1500")}</option>
+              <option value="1500-3000">{t("range1500to3000")}</option>
+              <option value="above-3000">{t("above3000")}</option>
             </select>
           </label>
 
           <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 text-xs text-umber w-full md:w-auto">
             <span className="text-[10px] sm:text-xs uppercase tracking-[0.14em] font-medium">
-              Sort
+              {t("sortLabel")}
             </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               className="w-full md:w-auto bg-alabaster border border-warm-border px-3 py-2 text-xs text-espresso focus:outline-none focus:border-gold-deep"
             >
-              <option value="featured">Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="name-asc">Name: A–Z</option>
+              <option value="featured">{t("sortFeatured")}</option>
+              <option value="price-asc">{t("sortPriceAsc")}</option>
+              <option value="price-desc">{t("sortPriceDesc")}</option>
+              <option value="name-asc">{t("sortNameAsc")}</option>
             </select>
           </label>
         </div>
@@ -152,10 +192,8 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
       {/* Product Grid */}
       {filtered.length === 0 ? (
         <div className="py-16 text-center bg-alabaster border border-warm-border p-8 space-y-2">
-          <p className="font-serif-display text-2xl text-espresso">No items found</p>
-          <p className="text-xs text-umber">
-            Products in this collection or price range will appear here once added.
-          </p>
+          <p className="font-serif-display text-2xl text-espresso">{t("noItemsFound")}</p>
+          <p className="text-xs text-umber">{t("noItemsHint")}</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
