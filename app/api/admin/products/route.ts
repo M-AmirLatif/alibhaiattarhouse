@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
-import { readProductsFromDisk, saveProductsCatalog } from "@/lib/catalogPersistence";
+import { createProductInCatalog, fetchAdminProducts } from "@/lib/catalogPersistence";
 import { getMainCategoryForSubcategory } from "@/lib/catalogSchema";
 import type { Product } from "@/lib/products";
 
@@ -16,7 +16,7 @@ export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const products = readProductsFromDisk();
+  const products = await fetchAdminProducts();
   return NextResponse.json({ products });
 }
 
@@ -34,17 +34,16 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Subcategory is required." }, { status: 400 });
     }
 
-    const products = readProductsFromDisk();
+    const existing = await fetchAdminProducts();
     const { sub } = getMainCategoryForSubcategory(incoming.category);
     const baseSlug = slugify(incoming.name) || `${sub.slug}-item`;
     let uniqueSlug = baseSlug;
     let counter = 2;
-    while (products.some((p) => p.slug === uniqueSlug || p.id === uniqueSlug)) {
+    while (existing.some((p) => p.slug === uniqueSlug || p.id === uniqueSlug)) {
       uniqueSlug = `${baseSlug}-${counter}`;
       counter += 1;
     }
 
-    // Only keep fields relevant to the selected category's fieldGroup
     const isFragrance = sub.fieldGroup === "fragrance";
 
     const newProduct: Product = {
@@ -68,13 +67,8 @@ export async function POST(req: Request) {
       inStock: incoming.inStock !== false,
     };
 
-    const nextProducts = [newProduct, ...products];
-    const result = await saveProductsCatalog(
-      nextProducts,
-      `Admin: add product ${newProduct.name} (${newProduct.category})`
-    );
-
-    return NextResponse.json({ product: newProduct, products: nextProducts, persist: result });
+    const { products, persist } = await createProductInCatalog(newProduct);
+    return NextResponse.json({ product: newProduct, products, persist });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to create product.";
     return NextResponse.json({ error: message }, { status: 500 });

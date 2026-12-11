@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
-import { readProductsFromDisk } from "@/lib/catalogPersistence";
+import { fetchAdminProducts } from "@/lib/catalogPersistence";
 import { AdminDashboard } from "@/components/AdminDashboard";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function AdminPage() {
   const authenticated = await isAdminAuthenticated();
-  const products = authenticated ? readProductsFromDisk() : [];
+  const products = authenticated ? await fetchAdminProducts() : [];
 
   return <AdminDashboard initialAuthenticated={authenticated} initialProducts={products} />;
 }

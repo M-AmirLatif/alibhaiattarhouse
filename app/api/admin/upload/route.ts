@@ -31,7 +31,12 @@ export async function POST(req: Request) {
       .replace(/^-+|-+$/g, "");
     const fileName = `${base || "product"}-${Date.now()}${ext}`;
 
-    const url = await saveUploadedProductImage(sub.assetFolder, fileName, buffer);
+    const url = await saveUploadedProductImage(
+      sub.assetFolder,
+      fileName,
+      buffer,
+      file.type || "image/jpeg"
+    );
     return NextResponse.json({ url });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Image upload failed.";

@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIES } from "@/lib/brand";
-import { getAllProducts } from "@/lib/products";
+import { fetchAllProducts } from "@/lib/products";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://alibhaiattarhouse.pk";
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ali-bhai-attar-house.vercel.app";
+  const allProducts = await fetchAllProducts();
 
   const staticRoutes = [
     "",
@@ -23,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const productRoutes = getAllProducts().map((p) => ({
+  const productRoutes = allProducts.map((p) => ({
     url: `${baseUrl}/products/${p.slug}`,
     lastModified: new Date(),
   }));

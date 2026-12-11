@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CATEGORIES, type CategorySlug } from "@/lib/brand";
-import { getCategoryInfo, getProductsByCategory } from "@/lib/products";
+import { type CategorySlug } from "@/lib/brand";
+import { fetchAllProducts, getCategoryInfo, matchesCategory } from "@/lib/products";
 import { ShopCatalog } from "@/components/ShopCatalog";
 import { BackButton } from "@/components/BackButton";
 
+export const dynamic = "force-dynamic";
+
 interface CollectionPageProps {
   params: Promise<{ category: string }>;
-}
-
-export async function generateStaticParams() {
-  return CATEGORIES.map((cat) => ({ category: cat.slug }));
 }
 
 export async function generateMetadata({ params }: CollectionPageProps): Promise<Metadata> {
@@ -19,7 +17,7 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
   if (!info) return { title: "Collection" };
   return {
     title: info.name,
-    description: `${info.name} collection at Ali Bhai Attar House. TCS nationwide Cash on Delivery.`,
+    description: `${info.name} collection at Ali Bhai Attar House. TCS nationwide delivery.`,
   };
 }
 
@@ -28,7 +26,8 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
   const info = getCategoryInfo(category);
   if (!info) notFound();
 
-  const items = getProductsByCategory(info.slug as CategorySlug);
+  const allProducts = await fetchAllProducts();
+  const items = allProducts.filter((p) => matchesCategory(p, info.slug));
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
@@ -45,7 +44,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         <p className="text-sm text-umber">{info.description}</p>
       </div>
 
-      <ShopCatalog products={items} fixedCategory={info.slug} />
+      <ShopCatalog products={items} fixedCategory={info.slug as CategorySlug} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import rawProducts from "@/data/products.json";
 import { CATEGORIES, type CategorySlug } from "@/lib/brand";
+import { getSupabasePublic, isSupabaseConfigured } from "@/lib/supabase";
 
 export type ScentFamily = "floral" | "woody" | "musky" | "oud" | "sweet" | "";
 export type Audience = "men" | "women" | "unisex" | "";
@@ -32,6 +33,102 @@ export interface Product {
 }
 
 export const products: Product[] = rawProducts as Product[];
+
+interface DbProductRow {
+  id: string;
+  slug: string;
+  name: string;
+  urdu_name: string | null;
+  category: string;
+  audience: string | null;
+  size: string | null;
+  longevity: string | null;
+  best_seller: boolean | null;
+  new_arrival: boolean | null;
+  price: number | null;
+  old_price: number | null;
+  images: string[] | null;
+  sizes: ProductSizeOption[] | null;
+  scent_family: string | null;
+  description: string | null;
+  featured: boolean | null;
+  in_stock: boolean | null;
+}
+
+export function mapDbRowToProduct(row: DbProductRow): Product {
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    urduName: row.urdu_name || "",
+    category: row.category as CategorySlug,
+    audience: (row.audience || "") as Audience,
+    size: row.size || "",
+    longevity: row.longevity || "",
+    bestSeller: Boolean(row.best_seller),
+    newArrival: Boolean(row.new_arrival),
+    price: row.price,
+    oldPrice: row.old_price,
+    images: Array.isArray(row.images) ? row.images : [],
+    sizes: Array.isArray(row.sizes) ? row.sizes : [],
+    scentFamily: (row.scent_family || "") as ScentFamily,
+    description: row.description || "",
+    featured: Boolean(row.featured),
+    inStock: row.in_stock !== false,
+  };
+}
+
+export function mapProductToDbRow(p: Product, sortOrder = 0) {
+  return {
+    id: p.id,
+    slug: p.slug,
+    name: p.name,
+    urdu_name: p.urduName || "",
+    category: p.category,
+    audience: p.audience || "",
+    size: p.size || "",
+    longevity: p.longevity || "",
+    best_seller: Boolean(p.bestSeller),
+    new_arrival: Boolean(p.newArrival),
+    price: p.price,
+    old_price: p.oldPrice,
+    images: p.images || [],
+    sizes: p.sizes || [],
+    scent_family: p.scentFamily || "",
+    description: p.description || "",
+    featured: Boolean(p.featured),
+    in_stock: p.inStock !== false,
+    sort_order: sortOrder,
+    updated_at: new Date().toISOString(),
+  };
+}
+
+export async function fetchAllProducts(): Promise<Product[]> {
+  if (!isSupabaseConfigured()) {
+    return products;
+  }
+  try {
+    const supabase = getSupabasePublic();
+    if (!supabase) return products;
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: false });
+
+    if (error || !data || data.length === 0) {
+      return products;
+    }
+    return (data as DbProductRow[]).map(mapDbRowToProduct);
+  } catch {
+    return products;
+  }
+}
+
+export async function fetchProductBySlug(slug: string): Promise<Product | undefined> {
+  const list = await fetchAllProducts();
+  return list.find((p) => p.slug === slug);
+}
 
 export function getAllProducts(): Product[] {
   return products;

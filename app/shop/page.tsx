@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { getAllProducts } from "@/lib/products";
+import { fetchAllProducts } from "@/lib/products";
 import { ShopCatalog } from "@/components/ShopCatalog";
 import { BackButton } from "@/components/BackButton";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Shop All",
   description:
-    "Browse pure attars, oud, perfumes, tasbeeh, and empty attar bottles from Ali Bhai Attar House. Cash on Delivery via TCS nationwide.",
+    "Browse pure attars, oud, perfumes, tasbeeh, and empty attar bottles from Ali Bhai Attar House. Nationwide TCS delivery with Advance Payment.",
 };
 
-export default function ShopPage() {
-  const products = getAllProducts();
+export default async function ShopPage() {
+  const products = await fetchAllProducts();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">

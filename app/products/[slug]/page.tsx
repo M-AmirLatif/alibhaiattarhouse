@@ -1,26 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  formatPKR,
-  getAllProducts,
-  getProductBySlug,
-  getProductsByCategory,
-} from "@/lib/products";
+import { fetchAllProducts, formatPKR, matchesCategory } from "@/lib/products";
 import { ProductDetailView } from "@/components/ProductDetailView";
 import { ProductCard } from "@/components/ProductCard";
 import { BackButton } from "@/components/BackButton";
+
+export const dynamic = "force-dynamic";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return getAllProducts().map((p) => ({ slug: p.slug }));
-}
-
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const all = await fetchAllProducts();
+  const product = all.find((p) => p.slug === slug);
   if (!product) return { title: "Product" };
 
   const title = product.urduName ? `${product.name} (${product.urduName})` : product.name;
@@ -49,11 +43,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const allProducts = await fetchAllProducts();
+  const product = allProducts.find((p) => p.slug === slug);
   if (!product) notFound();
 
-  const related = getProductsByCategory(product.category)
-    .filter((p) => p.id !== product.id)
+  const related = allProducts
+    .filter((p) => p.id !== product.id && matchesCategory(p, product.category))
     .slice(0, 4);
 
   const productSchema = {
