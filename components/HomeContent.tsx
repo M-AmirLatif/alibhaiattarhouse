@@ -21,26 +21,10 @@ interface HomeContentProps {
 
 const COLLECTION_CARDS = [
   {
-    slug: "mens-perfumes",
-    title: "Men's Perfumes",
-    urdu: "مردانہ پرفیومز",
-    subtitle: "Bold & Refined",
-    image: "/images/products/allotherproducts/1st.jpg",
-    contain: false,
-  },
-  {
-    slug: "womens-perfumes",
-    title: "Women's Perfumes",
-    urdu: "زنانہ پرفیومز",
-    subtitle: "Graceful & Floral",
-    image: "/images/products/allotherproducts/10th.jpg",
-    contain: false,
-  },
-  {
-    slug: "unisex-perfumes",
-    title: "Unisex Perfumes",
-    urdu: "یونیسیکس پرفیومز",
-    subtitle: "For Everyone",
+    slug: "attars",
+    title: "Pure Attars",
+    urdu: "خالص عطر",
+    subtitle: "Concentrated Perfume Oils",
     image: "/images/products/attars/attar2.jpg",
     contain: false,
   },
@@ -170,7 +154,7 @@ export function HomeContent({
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7">
             {COLLECTION_CARDS.map((card) => (
               <Link
                 key={card.slug}
