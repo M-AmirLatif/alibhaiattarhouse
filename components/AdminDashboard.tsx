@@ -130,6 +130,15 @@ export function AdminDashboard({
     setIsAdmin(authenticated);
   }, [authenticated, setIsAdmin]);
 
+  useEffect(() => {
+    if (!formOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [formOpen]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
@@ -563,7 +572,7 @@ export function AdminDashboard({
             className="fixed inset-0 bg-espresso/65 backdrop-blur-xs"
             onClick={() => setFormOpen(false)}
           />
-          <div className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-ivory border border-warm-border shadow-2xl p-6 sm:p-8 space-y-6">
+          <div className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto overscroll-contain bg-ivory border border-warm-border shadow-2xl p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-warm-border">
               <h2 className="font-serif-display text-2xl sm:text-3xl text-espresso font-semibold uppercase">
                 {form.id ? `Edit: ${form.name}` : "Upload New Product"}
@@ -855,7 +864,7 @@ export function AdminDashboard({
                   dir="auto"
                   value={form.description}
                   onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-                  className="w-full px-3 py-2.5 bg-alabaster border border-warm-border text-xs"
+                  className="w-full px-3 py-2.5 bg-alabaster border border-warm-border text-xs resize-y"
                 />
               </label>
 

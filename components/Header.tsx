@@ -67,9 +67,9 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
   if (isAdminRoute) {
     return (
       <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-ivory">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-ivory">
               <Image
                 src={BRAND.logoPath}
                 alt={BRAND.name}
@@ -78,15 +78,15 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                 className="object-cover"
               />
             </div>
-            <div>
-              <span className="block font-serif-display text-sm sm:text-base tracking-[0.16em] uppercase font-semibold text-gold-light">
-                {BRAND.name} — Admin
+            <div className="min-w-0">
+              <span className="block font-serif-display text-xs sm:text-base tracking-[0.1em] sm:tracking-[0.16em] uppercase font-semibold text-gold-light truncate">
+                {BRAND.shortName} — Admin
               </span>
             </div>
           </Link>
           <Link
             href="/"
-            className="px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors"
+            className="shrink-0 whitespace-nowrap px-3 sm:px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] font-semibold transition-colors"
           >
             View Storefront
           </Link>
@@ -202,9 +202,9 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
               if (isAdminRoute) {
     return (
       <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-ivory">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-ivory">
               <Image
                 src={BRAND.logoPath}
                 alt={BRAND.name}
@@ -213,15 +213,15 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                 className="object-cover"
               />
             </div>
-            <div>
-              <span className="block font-serif-display text-sm sm:text-base tracking-[0.16em] uppercase font-semibold text-gold-light">
-                {BRAND.name} — Admin
+            <div className="min-w-0">
+              <span className="block font-serif-display text-xs sm:text-base tracking-[0.1em] sm:tracking-[0.16em] uppercase font-semibold text-gold-light truncate">
+                {BRAND.shortName} — Admin
               </span>
             </div>
           </Link>
           <Link
             href="/"
-            className="px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors"
+            className="shrink-0 whitespace-nowrap px-3 sm:px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] font-semibold transition-colors"
           >
             View Storefront
           </Link>
@@ -326,9 +326,9 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                   if (isAdminRoute) {
     return (
       <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-ivory">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-ivory">
               <Image
                 src={BRAND.logoPath}
                 alt={BRAND.name}
@@ -337,15 +337,15 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                 className="object-cover"
               />
             </div>
-            <div>
-              <span className="block font-serif-display text-sm sm:text-base tracking-[0.16em] uppercase font-semibold text-gold-light">
-                {BRAND.name} — Admin
+            <div className="min-w-0">
+              <span className="block font-serif-display text-xs sm:text-base tracking-[0.1em] sm:tracking-[0.16em] uppercase font-semibold text-gold-light truncate">
+                {BRAND.shortName} — Admin
               </span>
             </div>
           </Link>
           <Link
             href="/"
-            className="px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors"
+            className="shrink-0 whitespace-nowrap px-3 sm:px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] font-semibold transition-colors"
           >
             View Storefront
           </Link>
