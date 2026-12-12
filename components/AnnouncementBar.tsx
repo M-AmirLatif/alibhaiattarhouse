@@ -26,22 +26,22 @@ export function AnnouncementBar() {
 
     return (
       <div className="bg-espresso text-ivory text-xs py-2.5 px-4 border-b border-gold/50">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-gold-light font-medium">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex items-center justify-center sm:justify-start gap-2 text-gold-light font-medium text-center sm:text-left leading-snug">
             <Shield className="w-4 h-4 shrink-0" />
             <span>Admin Mode Active — Edit or Delete any product directly on the site</span>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center justify-center sm:justify-end gap-2.5 w-full sm:w-auto shrink-0">
             <Link
               href="/admin"
-              className="px-3 py-1 bg-gold text-espresso hover:bg-gold-light text-[11px] uppercase tracking-wider font-semibold transition-colors"
+              className="px-3.5 py-1.5 bg-gold text-espresso hover:bg-gold-light text-[11px] uppercase tracking-wider font-semibold transition-colors whitespace-nowrap"
             >
               Admin Dashboard
             </Link>
             <button
               type="button"
               onClick={handleExitAdmin}
-              className="inline-flex items-center gap-1 px-2.5 py-1 border border-ivory/30 text-ivory hover:border-gold-light text-[11px] uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-ivory/30 text-ivory hover:border-gold-light text-[11px] uppercase tracking-wider transition-colors whitespace-nowrap"
             >
               <LogOut className="w-3 h-3" />
               <span>Exit Admin</span>
