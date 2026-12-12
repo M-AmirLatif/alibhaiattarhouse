@@ -210,6 +210,7 @@ export function AdminDashboard({
 }: AdminDashboardProps) {
   const { setIsAdmin } = useAdminMode();
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
@@ -260,11 +261,11 @@ export function AdminDashboard({
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setAuthError(data.error || "Invalid password.");
+        setAuthError(data.error || "Invalid email or password.");
         return;
       }
       const listRes = await fetch("/api/admin/products");
@@ -531,18 +532,36 @@ export function AdminDashboard({
             </p>
           )}
 
-          <div className="space-y-2">
-            <label className="block text-[11px] uppercase tracking-[0.16em] text-espresso font-medium">
-              Admin Password
-            </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter admin password"
-              className="w-full px-3.5 py-2.5 bg-ivory border border-warm-border text-sm focus:outline-none focus:border-gold-deep"
-            />
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <label className="block text-[11px] uppercase tracking-[0.16em] text-espresso font-medium">
+                Admin Email
+              </label>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter admin email"
+                className="w-full px-3.5 py-2.5 bg-ivory border border-warm-border text-sm focus:outline-none focus:border-gold-deep"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-[11px] uppercase tracking-[0.16em] text-espresso font-medium">
+                Admin Password
+              </label>
+              <input
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter admin password"
+                className="w-full px-3.5 py-2.5 bg-ivory border border-warm-border text-sm focus:outline-none focus:border-gold-deep"
+              />
+            </div>
           </div>
 
           <button

@@ -3,12 +3,22 @@ import { cookies } from "next/headers";
 
 export const ADMIN_COOKIE_NAME = "abah_admin_session";
 
+const DEFAULT_ADMIN_EMAIL = "shoaib.khanmayo4042@gmail.com";
+
+export function getAdminEmail(): string {
+  return (process.env.ADMIN_EMAIL || DEFAULT_ADMIN_EMAIL).trim().toLowerCase();
+}
+
 function getAdminPassword(): string {
   return process.env.ADMIN_PASSWORD || "alibhai2026";
 }
 
 function getSessionSecret(): string {
   return process.env.ADMIN_SESSION_SECRET || `${getAdminPassword()}-session-secret`;
+}
+
+export function verifyEmail(input: string): boolean {
+  return input.trim().toLowerCase() === getAdminEmail();
 }
 
 export function verifyPassword(input: string): boolean {

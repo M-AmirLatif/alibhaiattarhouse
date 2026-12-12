@@ -18,13 +18,13 @@ export function Footer() {
           {/* Brand Column with Urdu + English */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden border border-gold/60 bg-ivory shrink-0">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden border border-gold/60 bg-white shrink-0">
                 <Image
                   src={BRAND.logoPath}
                   alt={BRAND.name}
                   fill
                   sizes="48px"
-                  className="object-cover"
+                  className="object-contain p-0.5"
                 />
               </div>
               <div>

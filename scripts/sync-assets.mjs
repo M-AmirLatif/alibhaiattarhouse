@@ -42,6 +42,7 @@ function syncDirectory(srcDir, destDir) {
     if (entry.isDirectory()) {
       count += syncDirectory(srcPath, path.join(destDir, entry.name));
     } else if (entry.isFile()) {
+      if (path.extname(entry.name).toLowerCase() === ".pdf") continue;
       const buffer = fs.readFileSync(srcPath);
       const ext = detectExtension(buffer, entry.name);
       const currentExt = path.extname(entry.name).toLowerCase();

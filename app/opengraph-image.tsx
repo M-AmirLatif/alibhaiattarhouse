@@ -11,7 +11,7 @@ export const size = {
 export const contentType = "image/png";
 
 function getLogoDataUrl(): string | null {
-  const logoFile = path.join(process.cwd(), "public", "images", "logo", "logo-3.png");
+  const logoFile = path.join(process.cwd(), "public", "images", "logo", "logo-final.png");
   if (fs.existsSync(/*turbopackIgnore: true*/ logoFile)) {
     const base64 = fs.readFileSync(/*turbopackIgnore: true*/ logoFile).toString("base64");
     return `data:image/png;base64,${base64}`;

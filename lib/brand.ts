@@ -4,7 +4,7 @@ export const BRAND = {
   shortName: "ALI BHAI",
   subtitle: "ATTAR HOUSE",
   tagline: "Pure Attars & Oud",
-  logoPath: "/images/logo/logo-3.png",
+  logoPath: "/images/logo/logo-final.png",
   address: "Lahore Rd, Raiwind, Pakistan",
   plusCode: "764G+F2",
   fullAddress: "Lahore Rd, Raiwind, Pakistan (Plus Code 764G+F2)",
