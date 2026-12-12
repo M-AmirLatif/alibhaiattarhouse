@@ -236,6 +236,33 @@ async function saveProductsFallback(
   };
 }
 
+export async function createSignedProductImageUpload(
+  assetFolder: string,
+  fileName: string
+): Promise<{ signedUrl: string; token: string; path: string; publicUrl: string } | null> {
+  if (!isSupabaseAdminConfigured()) return null;
+  const supabase = getSupabaseAdmin();
+  if (!supabase) return null;
+
+  const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "-");
+  const storagePath = `${assetFolder}/${safeName}`;
+  const { data, error } = await supabase.storage
+    .from("product-images")
+    .createSignedUploadUrl(storagePath, { upsert: true });
+
+  if (error || !data) {
+    throw new Error(`Supabase signed upload failed: ${error?.message || "unknown error"}`);
+  }
+
+  const { data: pub } = supabase.storage.from("product-images").getPublicUrl(storagePath);
+  return {
+    signedUrl: data.signedUrl,
+    token: data.token,
+    path: data.path,
+    publicUrl: pub.publicUrl,
+  };
+}
+
 export async function saveUploadedProductImage(
   assetFolder: string,
   fileName: string,

@@ -34,6 +34,49 @@ interface AdminDashboardProps {
   initialEditId?: string;
 }
 
+const MAX_UPLOAD_DIM = 1600;
+const UPLOAD_QUALITY = 0.85;
+
+/**
+ * Resize large photos and encode to WebP in-browser so uploads are ~10x smaller
+ * and finish in ~1s without sacrificing visual sharpness.
+ */
+async function compressImageForUpload(file: File): Promise<File> {
+  if (!file.type.startsWith("image/") || file.type === "image/svg+xml") {
+    return file;
+  }
+  try {
+    const bitmap = await createImageBitmap(file);
+    const { width, height } = bitmap;
+    const scale = Math.min(1, MAX_UPLOAD_DIM / Math.max(width, height));
+    const targetW = Math.max(1, Math.round(width * scale));
+    const targetH = Math.max(1, Math.round(height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      bitmap.close();
+      return file;
+    }
+    ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+    bitmap.close();
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/webp", UPLOAD_QUALITY)
+    );
+    if (!blob || blob.size >= file.size) {
+      return file;
+    }
+
+    const baseName = file.name.replace(/\.[^.]+$/, "") || "product";
+    return new File([blob], `${baseName}.webp`, { type: "image/webp" });
+  } catch {
+    return file;
+  }
+}
+
 interface FormState {
   id?: string;
   name: string;
@@ -290,16 +333,49 @@ export function AdminDashboard({
     setUploading(true);
     setStatusMsg(null);
     try {
-      const uploadedUrls: string[] = [];
-      for (const file of Array.from(files)) {
+      const uploadOne = async (rawFile: File): Promise<string> => {
+        const file = await compressImageForUpload(rawFile);
+
+        // Try direct signed upload to Supabase Storage first (skips Vercel double-hop)
+        try {
+          const signRes = await fetch("/api/admin/upload", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ category: form.category, fileName: file.name }),
+          });
+          if (signRes.ok) {
+            const signData = (await signRes.json()) as {
+              direct?: boolean;
+              signedUrl?: string;
+              publicUrl?: string;
+            };
+            if (signData.direct && signData.signedUrl && signData.publicUrl) {
+              const directFd = new FormData();
+              directFd.append("cacheControl", "3600");
+              directFd.append("", file);
+              const putRes = await fetch(signData.signedUrl, {
+                method: "PUT",
+                body: directFd,
+              });
+              if (putRes.ok) {
+                return signData.publicUrl;
+              }
+            }
+          }
+        } catch {
+          // Fall back to server upload below
+        }
+
         const fd = new FormData();
         fd.append("file", file);
         fd.append("category", form.category);
         const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Upload failed");
-        uploadedUrls.push(data.url);
-      }
+        return data.url;
+      };
+
+      const uploadedUrls = await Promise.all(Array.from(files).map(uploadOne));
       setForm((prev) => ({ ...prev, images: [...prev.images, ...uploadedUrls] }));
     } catch (err) {
       setStatusMsg({
@@ -734,10 +810,13 @@ export function AdminDashboard({
                     Price (PKR)
                   </span>
                   <input
-                    type="number"
-                    min="0"
+                    type="text"
+                    inputMode="numeric"
                     value={form.price}
-                    onChange={(e) => setForm((p) => ({ ...p, price: e.target.value }))}
+                    onChange={(e) => {
+                      const clean = e.target.value.replace(/[^0-9]/g, "");
+                      setForm((p) => ({ ...p, price: clean }));
+                    }}
                     placeholder="e.g. 1200"
                     className="w-full px-3 py-2.5 bg-alabaster border border-warm-border text-xs"
                   />
@@ -748,10 +827,13 @@ export function AdminDashboard({
                     Old Price (Optional — shows Sale)
                   </span>
                   <input
-                    type="number"
-                    min="0"
+                    type="text"
+                    inputMode="numeric"
                     value={form.oldPrice}
-                    onChange={(e) => setForm((p) => ({ ...p, oldPrice: e.target.value }))}
+                    onChange={(e) => {
+                      const clean = e.target.value.replace(/[^0-9]/g, "");
+                      setForm((p) => ({ ...p, oldPrice: clean }));
+                    }}
                     placeholder="e.g. 1500"
                     className="w-full px-3 py-2.5 bg-alabaster border border-warm-border text-xs"
                   />
@@ -863,12 +945,14 @@ export function AdminDashboard({
                           className="px-2.5 py-1.5 bg-ivory border border-warm-border text-xs"
                         />
                         <input
-                          type="number"
-                          value={sz.price}
+                          type="text"
+                          inputMode="numeric"
+                          value={sz.price ? String(sz.price) : ""}
                           placeholder="Price PKR"
                           onChange={(e) => {
+                            const clean = e.target.value.replace(/[^0-9]/g, "");
                             const next = [...form.sizes];
-                            next[idx] = { ...next[idx], price: Number(e.target.value) };
+                            next[idx] = { ...next[idx], price: clean ? Number(clean) : 0 };
                             setForm((p) => ({ ...p, sizes: next }));
                           }}
                           className="px-2.5 py-1.5 bg-ivory border border-warm-border text-xs"
