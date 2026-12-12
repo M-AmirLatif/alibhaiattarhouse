@@ -229,6 +229,7 @@ export function AdminDashboard({
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
   const [pendingDeleteProduct, setPendingDeleteProduct] = useState<Product | null>(null);
   const [deletingProduct, setDeletingProduct] = useState(false);
   const [pendingDeleteImageIdx, setPendingDeleteImageIdx] = useState<number | null>(null);
@@ -383,6 +384,7 @@ export function AdminDashboard({
 
       const uploadedUrls = await Promise.all(Array.from(files).map(uploadOne));
       setForm((prev) => ({ ...prev, images: [...prev.images, ...uploadedUrls] }));
+      setFormError(null);
     } catch (err) {
       setStatusMsg({
         type: "err",
@@ -395,8 +397,23 @@ export function AdminDashboard({
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSaving(true);
+    setFormError(null);
     setStatusMsg(null);
+
+    if (!form.name.trim()) {
+      setFormError("Product Name (English) is required.");
+      return;
+    }
+    if (!form.price.trim() || Number(form.price) <= 0) {
+      setFormError("Price (PKR) is required and must be greater than 0.");
+      return;
+    }
+    if (form.images.length === 0) {
+      setFormError("Please upload at least one product image before saving.");
+      return;
+    }
+
+    setSaving(true);
     try {
       const normalizedSizes = activeSubDef.fieldGroup === "fragrance" ? form.sizes : [];
       const effectiveSize =
@@ -446,9 +463,11 @@ export function AdminDashboard({
         detail: data.persist?.message,
       });
     } catch (err) {
+      const msg = err instanceof Error ? err.message : "Save failed.";
+      setFormError(msg);
       setStatusMsg({
         type: "err",
-        text: err instanceof Error ? err.message : "Save failed.",
+        text: msg,
       });
     } finally {
       setSaving(false);
@@ -556,6 +575,7 @@ export function AdminDashboard({
             type="button"
             onClick={() => {
               setForm(emptyForm());
+              setFormError(null);
               setFormOpen(true);
             }}
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-espresso text-gold-light hover:bg-gold-deep hover:text-ivory text-xs uppercase tracking-[0.18em] font-semibold transition-colors"
@@ -715,6 +735,7 @@ export function AdminDashboard({
                     type="button"
                     onClick={() => {
                       setForm(productToForm(p));
+                      setFormError(null);
                       setFormOpen(true);
                     }}
                     className="flex-1 py-2 px-3 bg-espresso text-ivory hover:bg-gold-deep text-[11px] uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors"
@@ -830,7 +851,7 @@ export function AdminDashboard({
 
                 <label className="space-y-1.5 text-xs">
                   <span className="block uppercase tracking-wider font-medium text-espresso">
-                    Price (PKR)
+                    Price (PKR) *
                   </span>
                   <input
                     type="text"
@@ -1059,7 +1080,7 @@ export function AdminDashboard({
               {/* Images */}
               <div className="space-y-2">
                 <span className="block text-xs uppercase tracking-wider font-medium text-espresso">
-                  Product Images
+                  Product Images *
                 </span>
                 <div className="flex flex-wrap gap-3">
                   {form.images.map((img, idx) => (
@@ -1112,6 +1133,12 @@ export function AdminDashboard({
                   </label>
                 ))}
               </div>
+
+              {formError && (
+                <div className="px-4 py-3 text-xs border border-sale bg-red-50 text-sale font-medium">
+                  {formError}
+                </div>
+              )}
 
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-warm-border">
                 <button

@@ -35,13 +35,33 @@ export async function PATCH(
     else if (sub.slug === "womens-perfumes") nextAudience = "women";
     else if (sub.slug === "unisex-perfumes") nextAudience = "unisex";
 
+    const nextName = (updates.name ?? current.name).trim();
+    const nextPrice = updates.price !== undefined ? updates.price : current.price;
+    const nextImages = updates.images !== undefined ? updates.images : current.images;
+
+    if (!nextName) {
+      return NextResponse.json({ error: "Product name is required." }, { status: 400 });
+    }
+    if (typeof nextPrice !== "number" || nextPrice <= 0) {
+      return NextResponse.json(
+        { error: "Price (PKR) is required and must be greater than 0." },
+        { status: 400 }
+      );
+    }
+    if (!Array.isArray(nextImages) || nextImages.length === 0) {
+      return NextResponse.json(
+        { error: "At least one product image is required." },
+        { status: 400 }
+      );
+    }
+
     const updated: Product = {
       ...current,
       ...updates,
       id: current.id,
       slug: current.slug,
       category: sub.slug,
-      name: (updates.name ?? current.name).trim(),
+      name: nextName,
       urduName: (updates.urduName ?? current.urduName ?? "").trim(),
       audience: nextAudience,
       size: (updates.size ?? current.size ?? "").trim(),
@@ -49,8 +69,9 @@ export async function PATCH(
       scentFamily: isFragrance ? (updates.scentFamily ?? current.scentFamily ?? "") : "",
       sizes: isFragrance ? (updates.sizes ?? current.sizes ?? []) : [],
       description: (updates.description ?? current.description ?? "").trim(),
-      price: updates.price !== undefined ? updates.price : current.price,
+      price: nextPrice,
       oldPrice: updates.oldPrice !== undefined ? updates.oldPrice : current.oldPrice,
+      images: nextImages,
     };
 
     const { products, persist } = await updateProductInCatalog(updated);

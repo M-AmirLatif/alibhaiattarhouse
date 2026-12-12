@@ -33,6 +33,18 @@ export async function POST(req: Request) {
     if (!incoming.category) {
       return NextResponse.json({ error: "Subcategory is required." }, { status: 400 });
     }
+    if (typeof incoming.price !== "number" || incoming.price <= 0) {
+      return NextResponse.json(
+        { error: "Price (PKR) is required and must be greater than 0." },
+        { status: 400 }
+      );
+    }
+    if (!Array.isArray(incoming.images) || incoming.images.length === 0) {
+      return NextResponse.json(
+        { error: "At least one product image is required." },
+        { status: 400 }
+      );
+    }
 
     const existing = await fetchAdminProducts();
     const { sub } = getMainCategoryForSubcategory(incoming.category);
