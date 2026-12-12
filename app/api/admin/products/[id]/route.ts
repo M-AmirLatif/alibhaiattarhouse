@@ -72,6 +72,12 @@ export async function PATCH(
       price: nextPrice,
       oldPrice: updates.oldPrice !== undefined ? updates.oldPrice : current.oldPrice,
       images: nextImages,
+      bestSeller:
+        sub.slug === "top-selling-ittars"
+          ? true
+          : updates.bestSeller !== undefined
+            ? Boolean(updates.bestSeller)
+            : Boolean(current.bestSeller),
     };
 
     const { products, persist } = await updateProductInCatalog(updated);

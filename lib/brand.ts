@@ -90,6 +90,12 @@ export const CATEGORIES = [
     description: "Concentrated traditional perfume oils.",
   },
   {
+    slug: "top-selling-ittars",
+    name: "Top Selling Ittars",
+    urduName: "ٹاپ سیلنگ عطر",
+    description: "Our most loved and top selling pure attars.",
+  },
+  {
     slug: "oud",
     name: "Oud",
     urduName: "عود",

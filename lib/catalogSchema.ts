@@ -32,6 +32,13 @@ export const CATALOG_HIERARCHY: MainCategoryDef[] = [
         fieldGroup: "fragrance",
         assetFolder: "attars",
       },
+      {
+        slug: "top-selling-ittars",
+        name: "Top Selling Ittars",
+        urduName: "ٹاپ سیلنگ عطر",
+        fieldGroup: "fragrance",
+        assetFolder: "attars",
+      },
     ],
   },
   {

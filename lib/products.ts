@@ -154,6 +154,15 @@ export function matchesCategory(product: Product, category: string): boolean {
   if (category === "unisex" || category === "unisex-perfumes") {
     return product.category === "unisex-perfumes";
   }
+  if (category === "attars") {
+    return product.category === "attars" || product.category === "top-selling-ittars";
+  }
+  if (category === "top-selling-ittars") {
+    return (
+      product.category === "top-selling-ittars" ||
+      (product.category === "attars" && Boolean(product.bestSeller))
+    );
+  }
   if (category === "oud") {
     return (
       product.category === "oud" ||

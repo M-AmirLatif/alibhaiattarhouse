@@ -332,7 +332,12 @@ export function AdminDashboard({
       if (subSlug === "mens-perfumes") nextAudience = "men";
       else if (subSlug === "womens-perfumes") nextAudience = "women";
       else if (subSlug === "unisex-perfumes") nextAudience = "unisex";
-      return { ...prev, category: subSlug, audience: nextAudience };
+      return {
+        ...prev,
+        category: subSlug,
+        audience: nextAudience,
+        bestSeller: subSlug === "top-selling-ittars" ? true : prev.bestSeller,
+      };
     });
   };
 
@@ -1115,7 +1120,12 @@ export function AdminDashboard({
               <div className="flex flex-wrap gap-4 text-xs pt-1">
                 {(
                   [
-                    ["bestSeller", "Best Seller"],
+                    [
+                      "bestSeller",
+                      form.mainCategory === "attars"
+                        ? "Top Selling Ittar (Best Seller)"
+                        : "Best Seller",
+                    ],
                     ["newArrival", "New Arrival"],
                     ["inStock", "In Stock"],
                   ] as const
@@ -1124,6 +1134,7 @@ export function AdminDashboard({
                     <input
                       type="checkbox"
                       checked={form[key]}
+                      disabled={key === "bestSeller" && form.category === "top-selling-ittars"}
                       onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.checked }))}
                     />
                     <span>{label}</span>

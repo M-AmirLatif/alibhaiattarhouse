@@ -42,7 +42,10 @@ const NAV_GROUPS: NavGroup[] = [
       {
         titleEn: "Attars / Ittar",
         titleUr: "عطر",
-        items: [{ slug: "attars", name: "Pure Attars", urduName: "خالص عطر" }],
+        items: [
+          { slug: "attars", name: "Pure Attars", urduName: "خالص عطر" },
+          { slug: "top-selling-ittars", name: "Top Selling Ittars", urduName: "ٹاپ سیلنگ عطر" },
+        ],
       },
       {
         titleEn: "Branded Perfumes",

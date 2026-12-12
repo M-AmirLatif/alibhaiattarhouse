@@ -67,7 +67,7 @@ export async function POST(req: Request) {
       audience: isFragrance ? incoming.audience || "" : "",
       size: (incoming.size || "").trim(),
       longevity: isFragrance ? (incoming.longevity || "").trim() : "",
-      bestSeller: Boolean(incoming.bestSeller),
+      bestSeller: sub.slug === "top-selling-ittars" ? true : Boolean(incoming.bestSeller),
       newArrival: Boolean(incoming.newArrival),
       price: typeof incoming.price === "number" ? incoming.price : null,
       oldPrice: typeof incoming.oldPrice === "number" ? incoming.oldPrice : null,
