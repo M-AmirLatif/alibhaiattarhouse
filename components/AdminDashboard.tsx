@@ -929,7 +929,7 @@ export function AdminDashboard({
                   dir="auto"
                   value={form.description}
                   onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-                  className="w-full px-3 py-2.5 bg-alabaster border border-warm-border text-xs resize-y"
+                  className="w-full px-3 py-2.5 bg-alabaster border border-warm-border text-xs resize-none focus:outline-none focus:border-gold-deep"
                 />
               </label>
 
