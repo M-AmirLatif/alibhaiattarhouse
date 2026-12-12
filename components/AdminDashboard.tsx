@@ -17,6 +17,7 @@ import {
   Upload,
   X,
   ExternalLink,
+  CheckCircle2,
 } from "lucide-react";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import {
@@ -231,6 +232,11 @@ export function AdminDashboard({
   const [pendingDeleteProduct, setPendingDeleteProduct] = useState<Product | null>(null);
   const [deletingProduct, setDeletingProduct] = useState(false);
   const [pendingDeleteImageIdx, setPendingDeleteImageIdx] = useState<number | null>(null);
+  const [successPopup, setSuccessPopup] = useState<{
+    title: string;
+    message: string;
+    detail?: string;
+  } | null>(null);
 
   useEffect(() => {
     setIsAdmin(authenticated);
@@ -392,14 +398,18 @@ export function AdminDashboard({
     setSaving(true);
     setStatusMsg(null);
     try {
+      const normalizedSizes = activeSubDef.fieldGroup === "fragrance" ? form.sizes : [];
+      const effectiveSize =
+        normalizedSizes.length > 0 ? normalizedSizes[0].label || form.size : form.size;
+
       const payload = {
         name: form.name,
         urduName: form.urduName,
         category: form.category,
         price: form.price.trim() ? Number(form.price) : null,
         oldPrice: form.oldPrice.trim() ? Number(form.oldPrice) : null,
-        size: form.size,
-        sizes: activeSubDef.fieldGroup === "fragrance" ? form.sizes : [],
+        size: effectiveSize,
+        sizes: normalizedSizes,
         audience: activeSubDef.fieldGroup === "fragrance" ? form.audience : "",
         scentFamily: activeSubDef.fieldGroup === "fragrance" ? form.scentFamily : "",
         longevity: activeSubDef.fieldGroup === "fragrance" ? form.longevity : "",
@@ -428,6 +438,13 @@ export function AdminDashboard({
         type: "ok",
         text: data.persist?.message || "Product saved successfully.",
       });
+      setSuccessPopup({
+        title: isEdit ? "Product Updated" : "Product Uploaded",
+        message: isEdit
+          ? `"${form.name}" has been updated and is now live in ${activeSubDef.name}.`
+          : `"${form.name}" has been uploaded and added to ${activeSubDef.name}.`,
+        detail: data.persist?.message,
+      });
     } catch (err) {
       setStatusMsg({
         type: "err",
@@ -449,11 +466,17 @@ export function AdminDashboard({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Delete failed.");
       if (Array.isArray(data.products)) setProducts(data.products);
+      const deletedName = pendingDeleteProduct.name;
       setStatusMsg({
         type: "ok",
-        text: data.persist?.message || `Deleted "${pendingDeleteProduct.name}".`,
+        text: data.persist?.message || `Deleted "${deletedName}".`,
       });
       setPendingDeleteProduct(null);
+      setSuccessPopup({
+        title: "Product Deleted",
+        message: `"${deletedName}" has been permanently removed from your storefront.`,
+        detail: data.persist?.message,
+      });
     } catch (err) {
       setStatusMsg({
         type: "err",
@@ -847,23 +870,27 @@ export function AdminDashboard({
                     Fragrance Specifications
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1 text-xs">
-                      <span className="block uppercase tracking-wider text-espresso">
-                        Target Collection
-                      </span>
-                      <CustomSelect
-                        value={form.audience}
-                        onChange={(val) =>
-                          setForm((p) => ({ ...p, audience: val as Audience }))
-                        }
-                        options={[
-                          { value: "", label: "None / General" },
-                          { value: "men", label: "Men's Perfumes" },
-                          { value: "women", label: "Women's Perfumes" },
-                          { value: "unisex", label: "Unisex Perfumes" },
-                        ]}
-                      />
-                    </div>
+                    {!["mens-perfumes", "womens-perfumes", "unisex-perfumes"].includes(
+                      form.category
+                    ) && (
+                      <div className="space-y-1 text-xs">
+                        <span className="block uppercase tracking-wider text-espresso">
+                          Target Collection
+                        </span>
+                        <CustomSelect
+                          value={form.audience}
+                          onChange={(val) =>
+                            setForm((p) => ({ ...p, audience: val as Audience }))
+                          }
+                          options={[
+                            { value: "", label: "None / General" },
+                            { value: "men", label: "Men's Perfumes" },
+                            { value: "women", label: "Women's Perfumes" },
+                            { value: "unisex", label: "Unisex Perfumes" },
+                          ]}
+                        />
+                      </div>
+                    )}
 
                     <div className="space-y-1 text-xs">
                       <span className="block uppercase tracking-wider text-espresso">
@@ -885,18 +912,20 @@ export function AdminDashboard({
                       />
                     </div>
 
-                    <label className="space-y-1 text-xs">
-                      <span className="block uppercase tracking-wider text-espresso">
-                        Default Size
-                      </span>
-                      <input
-                        type="text"
-                        value={form.size}
-                        onChange={(e) => setForm((p) => ({ ...p, size: e.target.value }))}
-                        placeholder="e.g. 12 ml / 1 Tola or 100ml"
-                        className="w-full px-3 py-2 bg-ivory border border-warm-border text-xs"
-                      />
-                    </label>
+                    {form.sizes.length === 0 && (
+                      <label className="space-y-1 text-xs">
+                        <span className="block uppercase tracking-wider text-espresso">
+                          Size / Volume
+                        </span>
+                        <input
+                          type="text"
+                          value={form.size}
+                          onChange={(e) => setForm((p) => ({ ...p, size: e.target.value }))}
+                          placeholder="e.g. 12 ml / 1 Tola or 100ml"
+                          className="w-full px-3 py-2 bg-ivory border border-warm-border text-xs"
+                        />
+                      </label>
+                    )}
 
                     <label className="space-y-1 text-xs">
                       <span className="block uppercase tracking-wider text-espresso">
@@ -1070,7 +1099,6 @@ export function AdminDashboard({
                   [
                     ["bestSeller", "Best Seller"],
                     ["newArrival", "New Arrival"],
-                    ["featured", "Featured"],
                     ["inStock", "In Stock"],
                   ] as const
                 ).map(([key, label]) => (
@@ -1132,6 +1160,43 @@ export function AdminDashboard({
           }
         }}
       />
+
+      {successPopup && (
+        <div
+          className="fixed inset-0 z-[130] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+          onClick={() => setSuccessPopup(null)}
+        >
+          <div
+            className="w-full max-w-md bg-ivory border border-gold/60 shadow-2xl p-6 sm:p-7 text-center space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mx-auto w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+              <CheckCircle2 className="w-6 h-6 text-emerald-700" />
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-gold-deep font-semibold">
+                Action Completed
+              </p>
+              <h3 className="font-serif text-xl uppercase tracking-[0.06em] text-espresso">
+                {successPopup.title}
+              </h3>
+              <p className="text-sm text-espresso-light leading-relaxed">
+                {successPopup.message}
+              </p>
+              {successPopup.detail && (
+                <p className="text-[11px] text-taupe pt-1">{successPopup.detail}</p>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setSuccessPopup(null)}
+              className="w-full sm:w-auto px-8 py-2.5 bg-espresso text-gold-light hover:bg-gold-deep hover:text-ivory text-xs uppercase tracking-[0.2em] font-semibold transition-colors"
+            >
+              OK, Got It
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
