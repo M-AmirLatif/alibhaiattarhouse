@@ -53,7 +53,7 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
   const { isAdmin, isAdminRoute } = useAdminMode();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDesktopGroup, setOpenDesktopGroup] = useState<string | null>(null);
-  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>("fragrances");
+  const [openMobileGroups, setOpenMobileGroups] = useState<string[]>(["fragrances"]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -325,44 +325,18 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                 </Link>
 
                 {NAV_GROUPS.map((group) => {
-                  const isOpen = openMobileGroup === group.key;
-                  if (isAdminRoute) {
-    return (
-      <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 relative shrink-0 overflow-hidden rounded-md bg-ivory/95 p-0.5">
-              <Image
-                src={BRAND.logoPath}
-                alt={BRAND.name}
-                fill
-                sizes="48px"
-                quality={100}
-                className="object-contain"
-              />
-            </div>
-            <div className="min-w-0">
-              <span className="block font-serif-display text-xs sm:text-base tracking-[0.1em] sm:tracking-[0.16em] uppercase font-semibold text-gold-light truncate">
-                {BRAND.shortName} — Admin
-              </span>
-            </div>
-          </Link>
-          <Link
-            href="/"
-            className="shrink-0 whitespace-nowrap px-3 sm:px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] font-semibold transition-colors"
-          >
-            View Storefront
-          </Link>
-        </div>
-      </header>
-    );
-  }
-
-  return (
+                  const isOpen = openMobileGroups.includes(group.key);
+                  return (
                     <div key={group.key} className="border-t border-warm-border pt-2.5">
                       <button
                         type="button"
-                        onClick={() => setOpenMobileGroup(isOpen ? null : group.key)}
+                        onClick={() =>
+                          setOpenMobileGroups((prev) =>
+                            prev.includes(group.key)
+                              ? prev.filter((k) => k !== group.key)
+                              : [...prev, group.key]
+                          )
+                        }
                         className="w-full flex items-center justify-between py-1.5 text-left uppercase tracking-[0.16em] font-semibold text-espresso"
                       >
                         <span>{lang === "ur" ? group.labelUr : group.labelEn}</span>
