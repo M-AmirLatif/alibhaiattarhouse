@@ -69,13 +69,14 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
       <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-white">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 relative shrink-0 overflow-hidden rounded-md bg-ivory/95 p-0.5">
               <Image
                 src={BRAND.logoPath}
                 alt={BRAND.name}
                 fill
-                sizes="36px"
-                className="object-contain p-0.5"
+                sizes="48px"
+                quality={100}
+                className="object-contain"
               />
             </div>
             <div className="min-w-0">
@@ -134,13 +135,14 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
               className="flex items-center gap-2 sm:gap-3 group min-w-0"
               aria-label={`${BRAND.name} Home`}
             >
-              <div className="w-9 h-9 sm:w-11 sm:h-11 md:w-14 md:h-14 relative shrink-0 overflow-hidden rounded-full border border-gold/60 bg-white">
+              <div className="w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 relative shrink-0">
                 <Image
                   src={BRAND.logoPath}
                   alt={`${BRAND.name} ${BRAND.urduName}`}
                   fill
-                  sizes="56px"
-                  className="object-contain p-0.5"
+                  sizes="(max-width: 640px) 44px, (max-width: 768px) 56px, 64px"
+                  quality={100}
+                  className="object-contain"
                   priority
                 />
               </div>
@@ -204,13 +206,14 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
       <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-white">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 relative shrink-0 overflow-hidden rounded-md bg-ivory/95 p-0.5">
               <Image
                 src={BRAND.logoPath}
                 alt={BRAND.name}
                 fill
-                sizes="36px"
-                className="object-contain p-0.5"
+                sizes="48px"
+                quality={100}
+                className="object-contain"
               />
             </div>
             <div className="min-w-0">
@@ -328,13 +331,14 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
       <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-white">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 relative shrink-0 overflow-hidden rounded-md bg-ivory/95 p-0.5">
               <Image
                 src={BRAND.logoPath}
                 alt={BRAND.name}
                 fill
-                sizes="36px"
-                className="object-contain p-0.5"
+                sizes="48px"
+                quality={100}
+                className="object-contain"
               />
             </div>
             <div className="min-w-0">
