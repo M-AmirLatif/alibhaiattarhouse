@@ -123,12 +123,13 @@ function emptyForm(): FormState {
 
 function productToForm(p: Product): FormState {
   const { mainKey, sub } = getMainCategoryForSubcategory(p.category);
+  const isTopSellingSlug = sub.slug === "top-selling-ittars";
   return {
     id: p.id,
     name: p.name,
     urduName: p.urduName || "",
     mainCategory: mainKey,
-    category: sub.slug,
+    category: isTopSellingSlug ? "attars" : sub.slug,
     price: p.price !== null ? String(p.price) : "",
     oldPrice: p.oldPrice !== null ? String(p.oldPrice) : "",
     size: p.size || "",
@@ -836,11 +837,13 @@ export function AdminDashboard({
                   <CustomSelect
                     value={form.category}
                     onChange={(val) => handleSubcategoryChange(val as CategorySlug)}
-                    options={dependentSubcategories.map((sub) => ({
-                      value: sub.slug,
-                      label: sub.name,
-                      urdu: sub.urduName,
-                    }))}
+                    options={dependentSubcategories
+                      .filter((sub) => sub.slug !== "top-selling-ittars")
+                      .map((sub) => ({
+                        value: sub.slug,
+                        label: sub.name,
+                        urdu: sub.urduName,
+                      }))}
                   />
                 </div>
               </div>
@@ -1134,7 +1137,6 @@ export function AdminDashboard({
                     <input
                       type="checkbox"
                       checked={form[key]}
-                      disabled={key === "bestSeller" && form.category === "top-selling-ittars"}
                       onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.checked }))}
                     />
                     <span>{label}</span>
