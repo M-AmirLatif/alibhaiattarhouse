@@ -30,6 +30,11 @@ export async function PATCH(
     const { sub } = getMainCategoryForSubcategory(nextCategory);
     const isFragrance = sub.fieldGroup === "fragrance";
 
+    let nextAudience = isFragrance ? (updates.audience ?? current.audience ?? "") : "";
+    if (sub.slug === "mens-perfumes") nextAudience = "men";
+    else if (sub.slug === "womens-perfumes") nextAudience = "women";
+    else if (sub.slug === "unisex-perfumes") nextAudience = "unisex";
+
     const updated: Product = {
       ...current,
       ...updates,
@@ -38,7 +43,7 @@ export async function PATCH(
       category: sub.slug,
       name: (updates.name ?? current.name).trim(),
       urduName: (updates.urduName ?? current.urduName ?? "").trim(),
-      audience: isFragrance ? (updates.audience ?? current.audience ?? "") : "",
+      audience: nextAudience,
       size: (updates.size ?? current.size ?? "").trim(),
       longevity: isFragrance ? (updates.longevity ?? current.longevity ?? "").trim() : "",
       scentFamily: isFragrance ? (updates.scentFamily ?? current.scentFamily ?? "") : "",

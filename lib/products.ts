@@ -137,13 +137,28 @@ export function getAllProducts(): Product[] {
 export function matchesCategory(product: Product, category: string): boolean {
   if (category === "all") return true;
   if (category === "men" || category === "mens-perfumes") {
-    return product.category === "mens-perfumes" || product.audience === "men";
+    return (
+      product.category === "mens-perfumes" ||
+      (product.audience === "men" &&
+        product.category !== "womens-perfumes" &&
+        product.category !== "unisex-perfumes")
+    );
   }
   if (category === "women" || category === "womens-perfumes") {
-    return product.category === "womens-perfumes" || product.audience === "women";
+    return (
+      product.category === "womens-perfumes" ||
+      (product.audience === "women" &&
+        product.category !== "mens-perfumes" &&
+        product.category !== "unisex-perfumes")
+    );
   }
   if (category === "unisex" || category === "unisex-perfumes") {
-    return product.category === "unisex-perfumes" || product.audience === "unisex";
+    return (
+      product.category === "unisex-perfumes" ||
+      (product.audience === "unisex" &&
+        product.category !== "mens-perfumes" &&
+        product.category !== "womens-perfumes")
+    );
   }
   if (category === "oud") {
     return (

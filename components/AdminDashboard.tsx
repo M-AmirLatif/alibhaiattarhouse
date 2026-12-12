@@ -266,11 +266,23 @@ export function AdminDashboard({
 
   const handleMainCategoryChange = (mainKey: MainCategoryKey) => {
     const subs = getSubcategoriesForMain(mainKey);
+    const nextSub = subs[0]?.slug || "attars";
     setForm((prev) => ({
       ...prev,
       mainCategory: mainKey,
-      category: subs[0]?.slug || "attars",
+      category: nextSub,
+      audience: mainKey === "accessories" ? "" : prev.audience,
     }));
+  };
+
+  const handleSubcategoryChange = (subSlug: CategorySlug) => {
+    setForm((prev) => {
+      let nextAudience = prev.audience;
+      if (subSlug === "mens-perfumes") nextAudience = "men";
+      else if (subSlug === "womens-perfumes") nextAudience = "women";
+      else if (subSlug === "unisex-perfumes") nextAudience = "unisex";
+      return { ...prev, category: subSlug, audience: nextAudience };
+    });
   };
 
   const handleImageUpload = async (files: FileList | null) => {
@@ -679,9 +691,7 @@ export function AdminDashboard({
                   </span>
                   <CustomSelect
                     value={form.category}
-                    onChange={(val) =>
-                      setForm((prev) => ({ ...prev, category: val as CategorySlug }))
-                    }
+                    onChange={(val) => handleSubcategoryChange(val as CategorySlug)}
                     options={dependentSubcategories.map((sub) => ({
                       value: sub.slug,
                       label: sub.name,
