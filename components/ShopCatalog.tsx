@@ -23,7 +23,7 @@ export function ShopCatalog({ products, fixedCategory }: ShopCatalogProps) {
   const [sortBy, setSortBy] = useState<SortOption>("featured");
 
   const shopFilterCategories = CATEGORIES.filter(
-    (c) => !["men", "women", "unisex", "oud", "janan-perfumes"].includes(c.slug)
+    (c) => !["men", "women", "unisex", "oud"].includes(c.slug)
   );
 
   const filtered = useMemo(() => {

@@ -136,29 +136,23 @@ export function getAllProducts(): Product[] {
 
 export function matchesCategory(product: Product, category: string): boolean {
   if (category === "all") return true;
-  if (category === "men" || category === "mens-perfumes") {
+  if (category === "branded-perfumes") {
     return (
+      product.category === "branded-perfumes" ||
       product.category === "mens-perfumes" ||
-      (product.audience === "men" &&
-        product.category !== "womens-perfumes" &&
-        product.category !== "unisex-perfumes")
+      product.category === "womens-perfumes" ||
+      product.category === "unisex-perfumes" ||
+      product.category === "janan-perfumes"
     );
+  }
+  if (category === "men" || category === "mens-perfumes") {
+    return product.category === "mens-perfumes";
   }
   if (category === "women" || category === "womens-perfumes") {
-    return (
-      product.category === "womens-perfumes" ||
-      (product.audience === "women" &&
-        product.category !== "mens-perfumes" &&
-        product.category !== "unisex-perfumes")
-    );
+    return product.category === "womens-perfumes";
   }
   if (category === "unisex" || category === "unisex-perfumes") {
-    return (
-      product.category === "unisex-perfumes" ||
-      (product.audience === "unisex" &&
-        product.category !== "mens-perfumes" &&
-        product.category !== "womens-perfumes")
-    );
+    return product.category === "unisex-perfumes";
   }
   if (category === "oud") {
     return (
@@ -167,9 +161,6 @@ export function matchesCategory(product: Product, category: string): boolean {
       product.category === "traditional-oud" ||
       product.category === "premium-oud-oil"
     );
-  }
-  if (category === "traditional-oud") {
-    return product.category === "traditional-oud" || product.category === "oud";
   }
   return product.category === category;
 }

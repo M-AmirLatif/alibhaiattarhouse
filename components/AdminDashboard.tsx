@@ -103,7 +103,7 @@ function emptyForm(): FormState {
   return {
     name: "",
     urduName: "",
-    mainCategory: "fragrances",
+    mainCategory: "attars",
     category: "attars",
     price: "",
     oldPrice: "",
@@ -910,28 +910,6 @@ export function AdminDashboard({
                     Fragrance Specifications
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {!["mens-perfumes", "womens-perfumes", "unisex-perfumes"].includes(
-                      form.category
-                    ) && (
-                      <div className="space-y-1 text-xs">
-                        <span className="block uppercase tracking-wider text-espresso">
-                          Target Collection
-                        </span>
-                        <CustomSelect
-                          value={form.audience}
-                          onChange={(val) =>
-                            setForm((p) => ({ ...p, audience: val as Audience }))
-                          }
-                          options={[
-                            { value: "", label: "None / General" },
-                            { value: "men", label: "Men's Perfumes" },
-                            { value: "women", label: "Women's Perfumes" },
-                            { value: "unisex", label: "Unisex Perfumes" },
-                          ]}
-                        />
-                      </div>
-                    )}
-
                     <div className="space-y-1 text-xs">
                       <span className="block uppercase tracking-wider text-espresso">
                         Scent Family

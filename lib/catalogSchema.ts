@@ -1,6 +1,6 @@
 import type { CategorySlug } from "@/lib/brand";
 
-export type MainCategoryKey = "fragrances" | "oud" | "accessories";
+export type MainCategoryKey = "attars" | "branded-perfumes" | "oud" | "accessories";
 
 export type FieldGroup = "fragrance" | "tasbeeh" | "bottle";
 
@@ -21,14 +21,28 @@ export interface MainCategoryDef {
 
 export const CATALOG_HIERARCHY: MainCategoryDef[] = [
   {
-    key: "fragrances",
-    name: "Fragrances",
-    urduName: "خوشبوئیں",
+    key: "attars",
+    name: "Attars / Ittar",
+    urduName: "عطر",
     subcategories: [
       {
         slug: "attars",
         name: "Pure Attars",
-        urduName: "عطر",
+        urduName: "خالص عطر",
+        fieldGroup: "fragrance",
+        assetFolder: "attars",
+      },
+    ],
+  },
+  {
+    key: "branded-perfumes",
+    name: "Branded Perfumes",
+    urduName: "برانڈڈ پرفیومز",
+    subcategories: [
+      {
+        slug: "branded-perfumes",
+        name: "All Branded Perfumes",
+        urduName: "برانڈڈ پرفیومز",
         fieldGroup: "fragrance",
         assetFolder: "attars",
       },
@@ -50,6 +64,13 @@ export const CATALOG_HIERARCHY: MainCategoryDef[] = [
         slug: "unisex-perfumes",
         name: "Unisex Perfumes",
         urduName: "یونیسیکس پرفیومز",
+        fieldGroup: "fragrance",
+        assetFolder: "attars",
+      },
+      {
+        slug: "janan-perfumes",
+        name: "Janan Perfumes",
+        urduName: "جانان پرفیومز",
         fieldGroup: "fragrance",
         assetFolder: "attars",
       },
@@ -121,7 +142,7 @@ export function getMainCategoryForSubcategory(
     if (found) return { mainKey: main.key, sub: found };
   }
   return {
-    mainKey: "fragrances",
+    mainKey: "attars",
     sub: CATALOG_HIERARCHY[0].subcategories[0],
   };
 }

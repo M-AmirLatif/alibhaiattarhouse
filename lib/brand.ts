@@ -131,6 +131,12 @@ export const CATEGORIES = [
     urduName: "جانان پرفیومز",
     description: "Janan perfume collection.",
   },
+  {
+    slug: "branded-perfumes",
+    name: "Branded Perfumes",
+    urduName: "برانڈڈ پرفیومز",
+    description: "Branded perfumes including J., Ajmal, Janan & signature scents.",
+  },
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]["slug"];
