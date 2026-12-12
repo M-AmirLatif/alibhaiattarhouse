@@ -31,9 +31,9 @@ export async function PATCH(
     const isFragrance = sub.fieldGroup === "fragrance";
 
     let nextAudience = isFragrance ? (updates.audience ?? current.audience ?? "") : "";
-    if (sub.slug === "mens-perfumes") nextAudience = "men";
-    else if (sub.slug === "womens-perfumes") nextAudience = "women";
-    else if (sub.slug === "unisex-perfumes") nextAudience = "unisex";
+    if (sub.slug === "mens-perfumes" || sub.slug === "mens-attars") nextAudience = "men";
+    else if (sub.slug === "womens-perfumes" || sub.slug === "womens-attars") nextAudience = "women";
+    else if (sub.slug === "unisex-perfumes" || sub.slug === "unisex-attars") nextAudience = "unisex";
 
     const nextName = (updates.name ?? current.name).trim();
     const nextPrice = updates.price !== undefined ? updates.price : current.price;

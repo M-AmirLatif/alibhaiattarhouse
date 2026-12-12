@@ -33,6 +33,27 @@ export const CATALOG_HIERARCHY: MainCategoryDef[] = [
         assetFolder: "attars",
       },
       {
+        slug: "mens-attars",
+        name: "Men's Attars",
+        urduName: "مردانہ عطر",
+        fieldGroup: "fragrance",
+        assetFolder: "attars",
+      },
+      {
+        slug: "womens-attars",
+        name: "Women's Attars",
+        urduName: "زنانہ عطر",
+        fieldGroup: "fragrance",
+        assetFolder: "attars",
+      },
+      {
+        slug: "unisex-attars",
+        name: "Unisex Attars",
+        urduName: "یونیسیکس عطر",
+        fieldGroup: "fragrance",
+        assetFolder: "attars",
+      },
+      {
         slug: "top-selling-ittars",
         name: "Top Selling Ittars",
         urduName: "ٹاپ سیلنگ عطر",

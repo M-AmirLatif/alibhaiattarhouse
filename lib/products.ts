@@ -155,12 +155,22 @@ export function matchesCategory(product: Product, category: string): boolean {
     return product.category === "unisex-perfumes";
   }
   if (category === "attars") {
-    return product.category === "attars" || product.category === "top-selling-ittars";
+    return (
+      product.category === "attars" ||
+      product.category === "mens-attars" ||
+      product.category === "womens-attars" ||
+      product.category === "unisex-attars" ||
+      product.category === "top-selling-ittars"
+    );
   }
   if (category === "top-selling-ittars") {
     return (
       product.category === "top-selling-ittars" ||
-      (product.category === "attars" && Boolean(product.bestSeller))
+      ((product.category === "attars" ||
+        product.category === "mens-attars" ||
+        product.category === "womens-attars" ||
+        product.category === "unisex-attars") &&
+        Boolean(product.bestSeller))
     );
   }
   if (category === "oud") {

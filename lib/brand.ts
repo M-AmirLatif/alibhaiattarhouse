@@ -90,6 +90,24 @@ export const CATEGORIES = [
     description: "Concentrated traditional perfume oils.",
   },
   {
+    slug: "mens-attars",
+    name: "Men's Attars",
+    urduName: "مردانہ عطر",
+    description: "Concentrated pure attars crafted for men.",
+  },
+  {
+    slug: "womens-attars",
+    name: "Women's Attars",
+    urduName: "زنانہ عطر",
+    description: "Concentrated pure attars crafted for women.",
+  },
+  {
+    slug: "unisex-attars",
+    name: "Unisex Attars",
+    urduName: "یونیسیکس عطر",
+    description: "Concentrated pure attars for both men and women.",
+  },
+  {
     slug: "top-selling-ittars",
     name: "Top Selling Ittars",
     urduName: "ٹاپ سیلنگ عطر",

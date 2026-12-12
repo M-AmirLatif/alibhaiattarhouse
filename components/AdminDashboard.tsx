@@ -329,9 +329,9 @@ export function AdminDashboard({
   const handleSubcategoryChange = (subSlug: CategorySlug) => {
     setForm((prev) => {
       let nextAudience = prev.audience;
-      if (subSlug === "mens-perfumes") nextAudience = "men";
-      else if (subSlug === "womens-perfumes") nextAudience = "women";
-      else if (subSlug === "unisex-perfumes") nextAudience = "unisex";
+      if (subSlug === "mens-perfumes" || subSlug === "mens-attars") nextAudience = "men";
+      else if (subSlug === "womens-perfumes" || subSlug === "womens-attars") nextAudience = "women";
+      else if (subSlug === "unisex-perfumes" || subSlug === "unisex-attars") nextAudience = "unisex";
       return {
         ...prev,
         category: subSlug,
