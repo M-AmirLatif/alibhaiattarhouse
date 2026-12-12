@@ -91,14 +91,19 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
   const { isAdmin, isAdminRoute } = useAdminMode();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDesktopGroup, setOpenDesktopGroup] = useState<string | null>(null);
+  const [openDesktopSection, setOpenDesktopSection] = useState<string | null>(null);
   const [openMobileGroups, setOpenMobileGroups] = useState<string[]>(["fragrances"]);
+  const [openMobileSections, setOpenMobileSections] = useState<string[]>([]);
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
     };
   }, [mobileOpen]);
 
@@ -243,12 +248,20 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                 <div
                   key={group.key}
                   className="relative"
-                  onMouseEnter={() => setOpenDesktopGroup(group.key)}
-                  onMouseLeave={() => setOpenDesktopGroup(null)}
+                  onMouseEnter={() => {
+                    setOpenDesktopGroup(group.key);
+                  }}
+                  onMouseLeave={() => {
+                    setOpenDesktopGroup(null);
+                    setOpenDesktopSection(null);
+                  }}
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenDesktopGroup(isOpen ? null : group.key)}
+                    onClick={() => {
+                      setOpenDesktopGroup(isOpen ? null : group.key);
+                      if (isOpen) setOpenDesktopSection(null);
+                    }}
                     aria-expanded={isOpen}
                     className="inline-flex items-center gap-1 hover:text-gold-deep transition-colors py-1 uppercase"
                   >
@@ -257,34 +270,56 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                   </button>
                   {isOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-64 z-50">
-                      <div className="bg-ivory border border-warm-border shadow-xl py-2">
+                      <div className="bg-ivory border border-warm-border shadow-xl py-2 max-h-[75vh] overflow-y-auto overscroll-contain">
                         {group.sections ? (
-                          group.sections.map((sec, sIdx) => (
-                            <div
-                              key={sec.titleEn}
-                              className={sIdx > 0 ? "mt-1.5 pt-2 border-t border-warm-border" : ""}
-                            >
-                              <div className="flex items-center justify-between px-4 py-1 text-[10px] tracking-[0.18em] text-gold-deep font-semibold uppercase">
-                                <span>{sec.titleEn}</span>
-                                <span className="font-urdu text-xs normal-case" dir="rtl">
-                                  {sec.titleUr}
-                                </span>
-                              </div>
-                              {sec.items.map((item) => (
-                                <Link
-                                  key={item.slug}
-                                  href={`/collections/${item.slug}`}
-                                  onClick={() => setOpenDesktopGroup(null)}
-                                  className="flex items-center justify-between px-4 py-2 text-[11px] tracking-[0.14em] text-espresso hover:bg-sand hover:text-gold-deep transition-colors"
+                          group.sections.map((sec, sIdx) => {
+                            const secOpen = openDesktopSection === sec.titleEn;
+                            return (
+                              <div
+                                key={sec.titleEn}
+                                className={sIdx > 0 ? "border-t border-warm-border" : ""}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setOpenDesktopSection(secOpen ? null : sec.titleEn)
+                                  }
+                                  aria-expanded={secOpen}
+                                  className="w-full flex items-center justify-between px-4 py-2.5 text-[11px] tracking-[0.16em] text-espresso hover:bg-sand hover:text-gold-deep font-semibold uppercase transition-colors"
                                 >
-                                  <span>{item.name}</span>
-                                  <span className="font-urdu text-xs text-umber" dir="rtl">
-                                    {item.urduName}
+                                  <span className="flex items-center gap-2">
+                                    <span>{sec.titleEn}</span>
+                                    <ChevronDown
+                                      className={`w-3.5 h-3.5 text-gold-deep transition-transform ${secOpen ? "rotate-180" : ""}`}
+                                    />
                                   </span>
-                                </Link>
-                              ))}
-                            </div>
-                          ))
+                                  <span className="font-urdu text-xs normal-case text-gold-deep" dir="rtl">
+                                    {sec.titleUr}
+                                  </span>
+                                </button>
+                                {secOpen && (
+                                  <div className="bg-alabaster/70 border-t border-warm-border/60 py-1">
+                                    {sec.items.map((item) => (
+                                      <Link
+                                        key={item.slug}
+                                        href={`/collections/${item.slug}`}
+                                        onClick={() => {
+                                          setOpenDesktopGroup(null);
+                                          setOpenDesktopSection(null);
+                                        }}
+                                        className="flex items-center justify-between pl-6 pr-4 py-2 text-[11px] tracking-[0.13em] text-espresso hover:bg-sand hover:text-gold-deep transition-colors"
+                                      >
+                                        <span>{item.name}</span>
+                                        <span className="font-urdu text-xs text-umber" dir="rtl">
+                                          {item.urduName}
+                                        </span>
+                                      </Link>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })
                         ) : (
                           (group.items || []).map((item) => (
                             <Link
@@ -382,34 +417,54 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                       {isOpen && (
                         <div className="mt-1.5 flex flex-col gap-2 pl-3 pb-1">
                           {group.sections ? (
-                            group.sections.map((sec, sIdx) => (
-                              <div
-                                key={sec.titleEn}
-                                className={sIdx > 0 ? "pt-2 border-t border-warm-border/70" : ""}
-                              >
-                                <div className="flex items-center justify-between py-1 text-[10px] tracking-[0.16em] text-gold-deep font-semibold uppercase">
-                                  <span>{sec.titleEn}</span>
-                                  <span className="font-urdu text-xs normal-case" dir="rtl">
-                                    {sec.titleUr}
-                                  </span>
+                            group.sections.map((sec, sIdx) => {
+                              const secOpen = openMobileSections.includes(sec.titleEn);
+                              return (
+                                <div
+                                  key={sec.titleEn}
+                                  className={sIdx > 0 ? "pt-2 border-t border-warm-border/70" : ""}
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setOpenMobileSections((prev) =>
+                                        prev.includes(sec.titleEn)
+                                          ? prev.filter((k) => k !== sec.titleEn)
+                                          : [...prev, sec.titleEn]
+                                      )
+                                    }
+                                    className="w-full flex items-center justify-between py-1.5 text-[11px] tracking-[0.14em] text-gold-deep font-semibold uppercase"
+                                  >
+                                    <span className="flex items-center gap-1.5">
+                                      <span>{sec.titleEn}</span>
+                                      <ChevronDown
+                                        className={`w-3.5 h-3.5 transition-transform ${secOpen ? "rotate-180" : ""}`}
+                                      />
+                                    </span>
+                                    <span className="font-urdu text-xs normal-case" dir="rtl">
+                                      {sec.titleUr}
+                                    </span>
+                                  </button>
+                                  {secOpen && (
+                                    <div className="flex flex-col gap-1.5 pl-3 pt-1">
+                                      {sec.items.map((item) => (
+                                        <Link
+                                          key={item.slug}
+                                          href={`/collections/${item.slug}`}
+                                          onClick={() => setMobileOpen(false)}
+                                          className="flex items-center justify-between py-1 text-[11px] text-umber hover:text-espresso"
+                                        >
+                                          <span>{item.name}</span>
+                                          <span className="font-urdu text-xs" dir="rtl">
+                                            {item.urduName}
+                                          </span>
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  )}
                                 </div>
-                                <div className="flex flex-col gap-1.5 pl-2">
-                                  {sec.items.map((item) => (
-                                    <Link
-                                      key={item.slug}
-                                      href={`/collections/${item.slug}`}
-                                      onClick={() => setMobileOpen(false)}
-                                      className="flex items-center justify-between py-1 text-[11px] text-umber hover:text-espresso"
-                                    >
-                                      <span>{item.name}</span>
-                                      <span className="font-urdu text-xs" dir="rtl">
-                                        {item.urduName}
-                                      </span>
-                                    </Link>
-                                  ))}
-                                </div>
-                              </div>
-                            ))
+                              );
+                            })
                           ) : (
                             (group.items || []).map((item) => (
                               <Link
