@@ -10,6 +10,7 @@ import { formatPKR, getDiscountPercent, type Product } from "@/lib/products";
 import { useCart } from "@/components/CartContext";
 import { useLanguage } from "@/components/LanguageContext";
 import { useAdminMode } from "@/components/AdminModeContext";
+import { ConfirmModal } from "@/components/ConfirmModal";
 
 interface ProductCardProps {
   product: Product;
@@ -21,6 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const { isAdmin } = useAdminMode();
   const router = useRouter();
   const [deleting, setDeleting] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const primaryImage = product.images[0] || BRAND.logoPath;
   const defaultSize = product.sizes && product.sizes.length > 0 ? product.sizes[0] : null;
   const activePrice = defaultSize ? defaultSize.price : product.price;
@@ -42,11 +44,11 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   const handleAdminDelete = async () => {
-    if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
     setDeleting(true);
     try {
       const res = await fetch(`/api/admin/products/${product.id}`, { method: "DELETE" });
       if (res.ok) {
+        setConfirmOpen(false);
         router.refresh();
       }
     } finally {
@@ -139,7 +141,7 @@ export function ProductCard({ product }: ProductCardProps) {
               <button
                 type="button"
                 disabled={deleting}
-                onClick={handleAdminDelete}
+                onClick={() => setConfirmOpen(true)}
                 className="w-full py-2 px-3 border border-sale text-sale hover:bg-sale hover:text-white text-[10px] uppercase tracking-[0.14em] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60"
               >
                 <Trash2 className="w-3 h-3" />
@@ -169,6 +171,15 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
         </div>
       </div>
+      <ConfirmModal
+        open={confirmOpen}
+        title="Delete Product"
+        message={`Are you sure you want to permanently delete "${product.name}"? This will remove it from your live storefront.`}
+        confirmLabel="Yes, Delete Product"
+        loading={deleting}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={handleAdminDelete}
+      />
     </article>
   );
 }

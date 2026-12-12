@@ -20,6 +20,7 @@ import { formatPKR, getDiscountPercent, type Product } from "@/lib/products";
 import { useCart } from "@/components/CartContext";
 import { useLanguage } from "@/components/LanguageContext";
 import { useAdminMode } from "@/components/AdminModeContext";
+import { ConfirmModal } from "@/components/ConfirmModal";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -33,6 +34,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedSizeIdx, setSelectedSizeIdx] = useState(0);
   const [deleting, setDeleting] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const hasSizes = product.sizes && product.sizes.length > 0;
   const activeSize = hasSizes ? product.sizes[selectedSizeIdx] : null;
@@ -205,21 +207,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               <button
                 type="button"
                 disabled={deleting}
-                onClick={async () => {
-                  if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
-                  setDeleting(true);
-                  try {
-                    const res = await fetch(`/api/admin/products/${product.id}`, {
-                      method: "DELETE",
-                    });
-                    if (res.ok) {
-                      router.push("/shop");
-                      router.refresh();
-                    }
-                  } finally {
-                    setDeleting(false);
-                  }
-                }}
+                onClick={() => setConfirmOpen(true)}
                 className="w-full py-3.5 border border-sale text-sale hover:bg-sale hover:text-white text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
               >
                 <Trash2 className="w-4 h-4" />
@@ -267,6 +255,29 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           </div>
         </div>
       </div>
+      <ConfirmModal
+        open={confirmOpen}
+        title="Delete Product"
+        message={`Are you sure you want to permanently delete "${product.name}"? This will remove it from your live storefront.`}
+        confirmLabel="Yes, Delete Product"
+        loading={deleting}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={async () => {
+          setDeleting(true);
+          try {
+            const res = await fetch(`/api/admin/products/${product.id}`, {
+              method: "DELETE",
+            });
+            if (res.ok) {
+              setConfirmOpen(false);
+              router.push("/shop");
+              router.refresh();
+            }
+          } finally {
+            setDeleting(false);
+          }
+        }}
+      />
     </div>
   );
 }

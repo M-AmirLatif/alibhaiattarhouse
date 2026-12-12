@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useAdminMode } from "@/components/AdminModeContext";
 import {
+  ChevronDown,
   ChevronRight,
   Edit3,
   FolderTree,
@@ -17,6 +18,7 @@ import {
   X,
   ExternalLink,
 } from "lucide-react";
+import { ConfirmModal } from "@/components/ConfirmModal";
 import {
   CATALOG_HIERARCHY,
   getMainCategoryForSubcategory,
@@ -99,6 +101,64 @@ function productToForm(p: Product): FormState {
   };
 }
 
+function CustomSelect({
+  value,
+  onChange,
+  options,
+}: {
+  value: string;
+  onChange: (val: string) => void;
+  options: { value: string; label: string; urdu?: string }[];
+}) {
+  const [open, setOpen] = useState(false);
+  const selected = options.find((o) => o.value === value) || options[0];
+
+  return (
+    <div className="relative w-full">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="w-full px-3 py-2.5 bg-ivory border border-warm-border text-xs text-espresso flex items-center justify-between gap-2 text-left focus:outline-none focus:border-gold-deep"
+      >
+        <span className="truncate">{selected?.label}</span>
+        <ChevronDown
+          className={`w-4 h-4 text-umber shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-20" onClick={() => setOpen(false)} aria-hidden="true" />
+          <div className="absolute left-0 right-0 top-full mt-1 z-30 bg-ivory border border-warm-border shadow-xl max-h-56 overflow-y-auto">
+            {options.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                className={`w-full px-3 py-2 text-xs flex items-center justify-between gap-2 text-left transition-colors ${
+                  opt.value === value
+                    ? "bg-espresso text-gold-light font-semibold"
+                    : "text-espresso hover:bg-sand"
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {opt.urdu && (
+                  <span className="font-urdu text-xs opacity-85 shrink-0" dir="rtl">
+                    {opt.urdu}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function AdminDashboard({
   initialAuthenticated,
   initialProducts,
@@ -125,6 +185,9 @@ export function AdminDashboard({
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [pendingDeleteProduct, setPendingDeleteProduct] = useState<Product | null>(null);
+  const [deletingProduct, setDeletingProduct] = useState(false);
+  const [pendingDeleteImageIdx, setPendingDeleteImageIdx] = useState<number | null>(null);
 
   useEffect(() => {
     setIsAdmin(authenticated);
@@ -287,23 +350,29 @@ export function AdminDashboard({
     }
   };
 
-  const handleDelete = async (p: Product) => {
-    if (!window.confirm(`Delete "${p.name}"? This cannot be undone.`)) return;
+  const confirmDeleteProduct = async () => {
+    if (!pendingDeleteProduct) return;
+    setDeletingProduct(true);
     setStatusMsg(null);
     try {
-      const res = await fetch(`/api/admin/products/${p.id}`, { method: "DELETE" });
+      const res = await fetch(`/api/admin/products/${pendingDeleteProduct.id}`, {
+        method: "DELETE",
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Delete failed.");
       if (Array.isArray(data.products)) setProducts(data.products);
       setStatusMsg({
         type: "ok",
-        text: data.persist?.message || `Deleted "${p.name}".`,
+        text: data.persist?.message || `Deleted "${pendingDeleteProduct.name}".`,
       });
+      setPendingDeleteProduct(null);
     } catch (err) {
       setStatusMsg({
         type: "err",
         text: err instanceof Error ? err.message : "Delete failed.",
       });
+    } finally {
+      setDeletingProduct(false);
     }
   };
 
@@ -552,7 +621,7 @@ export function AdminDashboard({
                   </Link>
                   <button
                     type="button"
-                    onClick={() => handleDelete(p)}
+                    onClick={() => setPendingDeleteProduct(p)}
                     className="p-2 border border-warm-border bg-ivory text-sale hover:bg-sale hover:text-white transition-colors"
                     title="Delete product"
                   >
@@ -589,41 +658,37 @@ export function AdminDashboard({
             <form onSubmit={handleSave} className="space-y-5">
               {/* 1. Dependent Main Category & Subcategory */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-alabaster border border-warm-border p-4">
-                <label className="space-y-1.5 text-xs">
+                <div className="space-y-1.5 text-xs">
                   <span className="block uppercase tracking-[0.14em] font-semibold text-espresso">
                     1. Main Category *
                   </span>
-                  <select
+                  <CustomSelect
                     value={form.mainCategory}
-                    onChange={(e) => handleMainCategoryChange(e.target.value as MainCategoryKey)}
-                    className="w-full px-3 py-2.5 bg-ivory border border-warm-border text-xs text-espresso focus:outline-none focus:border-gold-deep"
-                  >
-                    {CATALOG_HIERARCHY.map((m) => (
-                      <option key={m.key} value={m.key}>
-                        {m.name} ({m.urduName})
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                    onChange={(val) => handleMainCategoryChange(val as MainCategoryKey)}
+                    options={CATALOG_HIERARCHY.map((m) => ({
+                      value: m.key,
+                      label: m.name,
+                      urdu: m.urduName,
+                    }))}
+                  />
+                </div>
 
-                <label className="space-y-1.5 text-xs">
+                <div className="space-y-1.5 text-xs">
                   <span className="block uppercase tracking-[0.14em] font-semibold text-espresso">
                     2. Subcategory *
                   </span>
-                  <select
+                  <CustomSelect
                     value={form.category}
-                    onChange={(e) =>
-                      setForm((prev) => ({ ...prev, category: e.target.value as CategorySlug }))
+                    onChange={(val) =>
+                      setForm((prev) => ({ ...prev, category: val as CategorySlug }))
                     }
-                    className="w-full px-3 py-2.5 bg-ivory border border-warm-border text-xs text-espresso focus:outline-none focus:border-gold-deep"
-                  >
-                    {dependentSubcategories.map((sub) => (
-                      <option key={sub.slug} value={sub.slug}>
-                        {sub.name} ({sub.urduName})
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                    options={dependentSubcategories.map((sub) => ({
+                      value: sub.slug,
+                      label: sub.name,
+                      urdu: sub.urduName,
+                    }))}
+                  />
+                </div>
               </div>
 
               {/* 2. Core Product Identity & Pricing */}
@@ -690,43 +755,43 @@ export function AdminDashboard({
                     Fragrance Specifications
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="space-y-1 text-xs">
+                    <div className="space-y-1 text-xs">
                       <span className="block uppercase tracking-wider text-espresso">
                         Target Collection
                       </span>
-                      <select
+                      <CustomSelect
                         value={form.audience}
-                        onChange={(e) =>
-                          setForm((p) => ({ ...p, audience: e.target.value as Audience }))
+                        onChange={(val) =>
+                          setForm((p) => ({ ...p, audience: val as Audience }))
                         }
-                        className="w-full px-3 py-2 bg-ivory border border-warm-border text-xs"
-                      >
-                        <option value="">None / General</option>
-                        <option value="men">Men&apos;s Perfumes</option>
-                        <option value="women">Women&apos;s Perfumes</option>
-                        <option value="unisex">Unisex Perfumes</option>
-                      </select>
-                    </label>
+                        options={[
+                          { value: "", label: "None / General" },
+                          { value: "men", label: "Men's Perfumes" },
+                          { value: "women", label: "Women's Perfumes" },
+                          { value: "unisex", label: "Unisex Perfumes" },
+                        ]}
+                      />
+                    </div>
 
-                    <label className="space-y-1 text-xs">
+                    <div className="space-y-1 text-xs">
                       <span className="block uppercase tracking-wider text-espresso">
                         Scent Family
                       </span>
-                      <select
+                      <CustomSelect
                         value={form.scentFamily}
-                        onChange={(e) =>
-                          setForm((p) => ({ ...p, scentFamily: e.target.value as ScentFamily }))
+                        onChange={(val) =>
+                          setForm((p) => ({ ...p, scentFamily: val as ScentFamily }))
                         }
-                        className="w-full px-3 py-2 bg-ivory border border-warm-border text-xs"
-                      >
-                        <option value="">None</option>
-                        <option value="floral">Floral</option>
-                        <option value="woody">Woody</option>
-                        <option value="musky">Musky</option>
-                        <option value="oud">Oud</option>
-                        <option value="sweet">Sweet</option>
-                      </select>
-                    </label>
+                        options={[
+                          { value: "", label: "None" },
+                          { value: "floral", label: "Floral" },
+                          { value: "woody", label: "Woody" },
+                          { value: "musky", label: "Musky" },
+                          { value: "oud", label: "Oud" },
+                          { value: "sweet", label: "Sweet" },
+                        ]}
+                      />
+                    </div>
 
                     <label className="space-y-1 text-xs">
                       <span className="block uppercase tracking-wider text-espresso">
@@ -882,13 +947,9 @@ export function AdminDashboard({
                       <Image src={img} alt="" fill sizes="64px" className="object-cover" />
                       <button
                         type="button"
-                        onClick={() =>
-                          setForm((p) => ({
-                            ...p,
-                            images: p.images.filter((_, i) => i !== idx),
-                          }))
-                        }
-                        className="absolute top-0.5 right-0.5 bg-espresso/80 text-white p-0.5"
+                        onClick={() => setPendingDeleteImageIdx(idx)}
+                        aria-label="Remove product image"
+                        className="absolute top-0.5 right-0.5 bg-espresso/80 text-white p-0.5 hover:bg-sale"
                       >
                         <X className="w-3 h-3" />
                       </button>
@@ -950,6 +1011,33 @@ export function AdminDashboard({
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(pendingDeleteProduct)}
+        title="Delete Product"
+        message={`Are you sure you want to permanently delete "${pendingDeleteProduct?.name || ""}"? This will remove it from your live storefront.`}
+        confirmLabel="Yes, Delete Product"
+        loading={deletingProduct}
+        onCancel={() => setPendingDeleteProduct(null)}
+        onConfirm={confirmDeleteProduct}
+      />
+
+      <ConfirmModal
+        open={pendingDeleteImageIdx !== null}
+        title="Remove Image"
+        message="Are you sure you want to remove this product image?"
+        confirmLabel="Yes, Remove Image"
+        onCancel={() => setPendingDeleteImageIdx(null)}
+        onConfirm={() => {
+          if (pendingDeleteImageIdx !== null) {
+            setForm((p) => ({
+              ...p,
+              images: p.images.filter((_, i) => i !== pendingDeleteImageIdx),
+            }));
+            setPendingDeleteImageIdx(null);
+          }
+        }}
+      />
     </div>
   );
 }
