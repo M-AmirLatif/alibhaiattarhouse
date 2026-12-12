@@ -4,9 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { BRAND, CATEGORIES } from "@/lib/brand";
 import { useLanguage } from "@/components/LanguageContext";
+import { useAdminMode } from "@/components/AdminModeContext";
 
 export function Footer() {
   const { t } = useLanguage();
+  const { isAdminRoute } = useAdminMode();
+  if (isAdminRoute) return null;
 
   return (
     <footer className="bg-espresso text-ivory border-t border-gold/40">

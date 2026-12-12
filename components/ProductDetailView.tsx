@@ -3,11 +3,23 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Gift, MessageCircle, Ruler, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  Clock,
+  Edit3,
+  Gift,
+  MessageCircle,
+  Ruler,
+  ShieldCheck,
+  ShoppingBag,
+  Trash2,
+  Truck,
+} from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { formatPKR, getDiscountPercent, type Product } from "@/lib/products";
 import { useCart } from "@/components/CartContext";
 import { useLanguage } from "@/components/LanguageContext";
+import { useAdminMode } from "@/components/AdminModeContext";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -16,8 +28,11 @@ interface ProductDetailViewProps {
 export function ProductDetailView({ product }: ProductDetailViewProps) {
   const { addItem } = useCart();
   const { t } = useLanguage();
+  const { isAdmin } = useAdminMode();
+  const router = useRouter();
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedSizeIdx, setSelectedSizeIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
 
   const hasSizes = product.sizes && product.sizes.length > 0;
   const activeSize = hasSizes ? product.sizes[selectedSizeIdx] : null;
@@ -178,24 +193,61 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         )}
 
         <div className="space-y-3 pt-2">
-          <a
-            href={whatsappDirect}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full py-4 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>{t("orderOnWhatsapp")}</span>
-          </a>
+          {isAdmin ? (
+            <>
+              <Link
+                href={`/admin?edit=${encodeURIComponent(product.id)}`}
+                className="w-full py-4 bg-espresso hover:bg-gold-deep text-gold-light hover:text-ivory text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <Edit3 className="w-4 h-4" />
+                <span>Edit Product in Admin</span>
+              </Link>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={async () => {
+                  if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
+                  setDeleting(true);
+                  try {
+                    const res = await fetch(`/api/admin/products/${product.id}`, {
+                      method: "DELETE",
+                    });
+                    if (res.ok) {
+                      router.push("/shop");
+                      router.refresh();
+                    }
+                  } finally {
+                    setDeleting(false);
+                  }
+                }}
+                className="w-full py-3.5 border border-sale text-sale hover:bg-sale hover:text-white text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>{deleting ? "Deleting..." : "Delete Product"}</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <a
+                href={whatsappDirect}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-4 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{t("orderOnWhatsapp")}</span>
+              </a>
 
-          <button
-            type="button"
-            onClick={handleAdd}
-            className="w-full py-3.5 bg-espresso hover:bg-gold-deep text-ivory text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>{t("addToCart")}</span>
-          </button>
+              <button
+                type="button"
+                onClick={handleAdd}
+                className="w-full py-3.5 bg-espresso hover:bg-gold-deep text-ivory text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>{t("addToCart")}</span>
+              </button>
+            </>
+          )}
         </div>
 
         <div className="pt-4 border-t border-warm-border space-y-2.5 text-xs text-umber">

@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans, Noto_Nastaliq_Urdu } from "next/
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
 import { hasScentQuizProducts } from "@/lib/products";
+import { isAdminAuthenticated } from "@/lib/adminAuth";
+import { AdminModeProvider } from "@/components/AdminModeContext";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { CartProvider } from "@/components/CartContext";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -60,12 +62,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const showScentQuiz = hasScentQuizProducts();
+  const isAdmin = await isAdminAuthenticated();
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ali-bhai-attar-house.vercel.app";
 
   const localBusinessSchema = {
@@ -99,18 +102,20 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
-        <LanguageProvider>
-          <CartProvider>
-            <ScrollToTop />
-            <AnnouncementBar />
-            <Header showScentQuiz={showScentQuiz} />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <CartDrawer />
-            <QuickViewModal />
-            <FloatingWhatsApp />
-          </CartProvider>
-        </LanguageProvider>
+        <AdminModeProvider initialIsAdmin={isAdmin}>
+          <LanguageProvider>
+            <CartProvider>
+              <ScrollToTop />
+              <AnnouncementBar />
+              <Header showScentQuiz={showScentQuiz} />
+              <main className="flex-1">{children}</main>
+              <Footer />
+              <CartDrawer />
+              <QuickViewModal />
+              <FloatingWhatsApp />
+            </CartProvider>
+          </LanguageProvider>
+        </AdminModeProvider>
       </body>
     </html>
   );

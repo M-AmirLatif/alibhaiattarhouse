@@ -3,13 +3,15 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { X, ShoppingBag, Gift, ArrowLeft } from "lucide-react";
+import { X, ShoppingBag, Gift, ArrowLeft, Edit3 } from "lucide-react";
 import { useCart } from "@/components/CartContext";
+import { useAdminMode } from "@/components/AdminModeContext";
 import { formatPKR, getDiscountPercent } from "@/lib/products";
 import { BRAND } from "@/lib/brand";
 
 export function QuickViewModal() {
   const { quickViewProduct, closeQuickView, addItem } = useCart();
+  const { isAdmin } = useAdminMode();
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedSizeIdx, setSelectedSizeIdx] = useState(0);
 
@@ -180,14 +182,25 @@ export function QuickViewModal() {
           </div>
 
           <div className="space-y-2.5 pt-2">
-            <button
-              type="button"
-              onClick={handleAdd}
-              className="w-full py-3 bg-espresso text-ivory hover:bg-gold-deep text-xs uppercase tracking-[0.18em] font-medium flex items-center justify-center gap-2 transition-colors"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Add to Cart</span>
-            </button>
+            {isAdmin ? (
+              <Link
+                href={`/admin?edit=${encodeURIComponent(quickViewProduct.id)}`}
+                onClick={closeQuickView}
+                className="w-full py-3 bg-espresso text-gold-light hover:bg-gold-deep hover:text-ivory text-xs uppercase tracking-[0.18em] font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <Edit3 className="w-4 h-4" />
+                <span>Edit Product in Admin</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={handleAdd}
+                className="w-full py-3 bg-espresso text-ivory hover:bg-gold-deep text-xs uppercase tracking-[0.18em] font-medium flex items-center justify-center gap-2 transition-colors"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>Add to Cart</span>
+              </button>
+            )}
             <Link
               href={`/products/${quickViewProduct.slug}`}
               onClick={closeQuickView}

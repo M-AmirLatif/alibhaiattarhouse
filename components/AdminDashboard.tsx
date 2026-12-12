@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useAdminMode } from "@/components/AdminModeContext";
 import {
   ChevronRight,
   Edit3,
@@ -28,6 +29,7 @@ import type { CategorySlug } from "@/lib/brand";
 interface AdminDashboardProps {
   initialAuthenticated: boolean;
   initialProducts: Product[];
+  initialEditId?: string;
 }
 
 interface FormState {
@@ -100,7 +102,9 @@ function productToForm(p: Product): FormState {
 export function AdminDashboard({
   initialAuthenticated,
   initialProducts,
+  initialEditId,
 }: AdminDashboardProps) {
+  const { setIsAdmin } = useAdminMode();
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
@@ -111,11 +115,20 @@ export function AdminDashboard({
   const [selectedSub, setSelectedSub] = useState<string>("all");
   const [search, setSearch] = useState("");
 
-  const [formOpen, setFormOpen] = useState(false);
-  const [form, setForm] = useState<FormState>(emptyForm());
+  const [formOpen, setFormOpen] = useState(() =>
+    Boolean(initialEditId && initialProducts.some((p) => p.id === initialEditId))
+  );
+  const [form, setForm] = useState<FormState>(() => {
+    const match = initialEditId ? initialProducts.find((p) => p.id === initialEditId) : undefined;
+    return match ? productToForm(match) : emptyForm();
+  });
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+
+  useEffect(() => {
+    setIsAdmin(authenticated);
+  }, [authenticated, setIsAdmin]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();

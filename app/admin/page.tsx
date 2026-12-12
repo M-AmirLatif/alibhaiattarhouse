@@ -10,9 +10,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ edit?: string }>;
+}) {
   const authenticated = await isAdminAuthenticated();
   const products = authenticated ? await fetchAdminProducts() : [];
+  const { edit } = await searchParams;
 
-  return <AdminDashboard initialAuthenticated={authenticated} initialProducts={products} />;
+  return (
+    <AdminDashboard
+      initialAuthenticated={authenticated}
+      initialProducts={products}
+      initialEditId={edit}
+    />
+  );
 }

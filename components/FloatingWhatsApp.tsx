@@ -1,7 +1,14 @@
+"use client";
+
 import { MessageCircle } from "lucide-react";
 import { BRAND } from "@/lib/brand";
+import { useAdminMode } from "@/components/AdminModeContext";
 
 export function FloatingWhatsApp() {
+  const { isAdmin, isAdminRoute } = useAdminMode();
+
+  if (isAdmin || isAdminRoute) return null;
+
   const href = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
     "Assalam-o-Alaikum Ali Bhai Attar House, I have a question about your products."
   )}`;

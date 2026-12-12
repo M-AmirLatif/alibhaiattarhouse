@@ -7,6 +7,7 @@ import { ChevronDown, Globe, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { useCart } from "@/components/CartContext";
 import { useLanguage } from "@/components/LanguageContext";
+import { useAdminMode } from "@/components/AdminModeContext";
 
 interface HeaderProps {
   showScentQuiz?: boolean;
@@ -49,6 +50,7 @@ const NAV_GROUPS = [
 export function Header({ showScentQuiz = false }: HeaderProps) {
   const { itemCount, openCart } = useCart();
   const { lang, toggleLang, t } = useLanguage();
+  const { isAdmin, isAdminRoute } = useAdminMode();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDesktopGroup, setOpenDesktopGroup] = useState<string | null>(null);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>("fragrances");
@@ -61,6 +63,37 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
       document.body.style.overflow = prevOverflow;
     };
   }, [mobileOpen]);
+
+  if (isAdminRoute) {
+    return (
+      <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <Link href="/admin" className="flex items-center gap-2.5">
+            <div className="w-9 h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-ivory">
+              <Image
+                src={BRAND.logoPath}
+                alt={BRAND.name}
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <span className="block font-serif-display text-sm sm:text-base tracking-[0.16em] uppercase font-semibold text-gold-light">
+                {BRAND.name} — Admin
+              </span>
+            </div>
+          </Link>
+          <Link
+            href="/"
+            className="px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors"
+          >
+            View Storefront
+          </Link>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <>
@@ -133,20 +166,22 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
               >
                 <span>{lang === "en" ? "اردو" : "EN"}</span>
               </button>
-              <button
-                type="button"
-                onClick={openCart}
-                aria-label={`Open cart with ${itemCount} items`}
-                className="relative inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-espresso hover:text-gold-deep transition-colors p-1.5 sm:p-2 -mr-1.5 sm:-mr-2"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                <span className="hidden sm:inline">{t("cart")}</span>
-                {itemCount > 0 && (
-                  <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-espresso text-gold-light text-[10px] font-semibold">
-                    {itemCount}
-                  </span>
-                )}
-              </button>
+              {!isAdmin && (
+                <button
+                  type="button"
+                  onClick={openCart}
+                  aria-label={`Open cart with ${itemCount} items`}
+                  className="relative inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-espresso hover:text-gold-deep transition-colors p-1.5 sm:p-2 -mr-1.5 sm:-mr-2"
+                >
+                  <ShoppingBag className="w-5 h-5" />
+                  <span className="hidden sm:inline">{t("cart")}</span>
+                  {itemCount > 0 && (
+                    <span className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-espresso text-gold-light text-[10px] font-semibold">
+                      {itemCount}
+                    </span>
+                  )}
+                </button>
+              )}
             </div>
           </div>
 
@@ -164,7 +199,38 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
 
             {NAV_GROUPS.map((group) => {
               const isOpen = openDesktopGroup === group.key;
-              return (
+              if (isAdminRoute) {
+    return (
+      <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <Link href="/admin" className="flex items-center gap-2.5">
+            <div className="w-9 h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-ivory">
+              <Image
+                src={BRAND.logoPath}
+                alt={BRAND.name}
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <span className="block font-serif-display text-sm sm:text-base tracking-[0.16em] uppercase font-semibold text-gold-light">
+                {BRAND.name} — Admin
+              </span>
+            </div>
+          </Link>
+          <Link
+            href="/"
+            className="px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors"
+          >
+            View Storefront
+          </Link>
+        </div>
+      </header>
+    );
+  }
+
+  return (
                 <div
                   key={group.key}
                   className="relative"
@@ -257,7 +323,38 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
 
                 {NAV_GROUPS.map((group) => {
                   const isOpen = openMobileGroup === group.key;
-                  return (
+                  if (isAdminRoute) {
+    return (
+      <header className="sticky top-0 z-40 bg-espresso text-ivory border-b border-gold/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <Link href="/admin" className="flex items-center gap-2.5">
+            <div className="w-9 h-9 relative shrink-0 overflow-hidden rounded-full border border-gold bg-ivory">
+              <Image
+                src={BRAND.logoPath}
+                alt={BRAND.name}
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <span className="block font-serif-display text-sm sm:text-base tracking-[0.16em] uppercase font-semibold text-gold-light">
+                {BRAND.name} — Admin
+              </span>
+            </div>
+          </Link>
+          <Link
+            href="/"
+            className="px-3.5 py-1.5 border border-gold/60 text-gold-light hover:bg-gold hover:text-espresso text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors"
+          >
+            View Storefront
+          </Link>
+        </div>
+      </header>
+    );
+  }
+
+  return (
                     <div key={group.key} className="border-t border-warm-border pt-2.5">
                       <button
                         type="button"

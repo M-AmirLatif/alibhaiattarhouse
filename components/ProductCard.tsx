@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Eye, MessageCircle, ShoppingBag } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Edit3, Eye, MessageCircle, ShoppingBag, Trash2 } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { formatPKR, getDiscountPercent, type Product } from "@/lib/products";
 import { useCart } from "@/components/CartContext";
 import { useLanguage } from "@/components/LanguageContext";
+import { useAdminMode } from "@/components/AdminModeContext";
 
 interface ProductCardProps {
   product: Product;
@@ -15,6 +18,9 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   const { openQuickView, addItem } = useCart();
   const { t } = useLanguage();
+  const { isAdmin } = useAdminMode();
+  const router = useRouter();
+  const [deleting, setDeleting] = useState(false);
   const primaryImage = product.images[0] || BRAND.logoPath;
   const defaultSize = product.sizes && product.sizes.length > 0 ? product.sizes[0] : null;
   const activePrice = defaultSize ? defaultSize.price : product.price;
@@ -33,6 +39,19 @@ export function ProductCard({ product }: ProductCardProps) {
       sizeLabel: displaySize || undefined,
       price: activePrice,
     });
+  };
+
+  const handleAdminDelete = async () => {
+    if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/admin/products/${product.id}`, { method: "DELETE" });
+      if (res.ok) {
+        router.refresh();
+      }
+    } finally {
+      setDeleting(false);
+    }
   };
 
   const whatsappUrl = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(
@@ -108,23 +127,46 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="pt-2.5 mt-auto space-y-1.5">
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            className="w-full py-2.5 px-3 bg-espresso text-ivory hover:bg-gold-deep text-[11px] uppercase tracking-[0.16em] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
-          >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            <span>{t("addToCart")}</span>
-          </button>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full py-2 px-3 border border-[#1e7e48] text-[#1e7e48] hover:bg-[#1e7e48] hover:text-white text-[10px] uppercase tracking-[0.14em] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
-          >
-            <MessageCircle className="w-3 h-3" />
-            <span>{t("orderOnWhatsapp")}</span>
-          </a>
+          {isAdmin ? (
+            <>
+              <Link
+                href={`/admin?edit=${encodeURIComponent(product.id)}`}
+                className="w-full py-2.5 px-3 bg-espresso text-gold-light hover:bg-gold-deep hover:text-ivory text-[11px] uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <Edit3 className="w-3.5 h-3.5" />
+                <span>Edit Product</span>
+              </Link>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={handleAdminDelete}
+                className="w-full py-2 px-3 border border-sale text-sale hover:bg-sale hover:text-white text-[10px] uppercase tracking-[0.14em] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-60"
+              >
+                <Trash2 className="w-3 h-3" />
+                <span>{deleting ? "Deleting..." : "Delete"}</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={handleAddToCart}
+                className="w-full py-2.5 px-3 bg-espresso text-ivory hover:bg-gold-deep text-[11px] uppercase tracking-[0.16em] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>{t("addToCart")}</span>
+              </button>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2 px-3 border border-[#1e7e48] text-[#1e7e48] hover:bg-[#1e7e48] hover:text-white text-[10px] uppercase tracking-[0.14em] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <MessageCircle className="w-3 h-3" />
+                <span>{t("orderOnWhatsapp")}</span>
+              </a>
+            </>
+          )}
         </div>
       </div>
     </article>

@@ -1,12 +1,57 @@
 "use client";
 
 import { useState } from "react";
-import { X } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { LogOut, Shield, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
+import { useAdminMode } from "@/components/AdminModeContext";
 
 export function AnnouncementBar() {
   const [visible, setVisible] = useState(true);
   const { t } = useLanguage();
+  const { isAdmin, setIsAdmin, isAdminRoute } = useAdminMode();
+  const router = useRouter();
+
+  // On /admin itself, hide the customer announcement bar
+  if (isAdminRoute) return null;
+
+  // When signed in as Admin browsing the storefront, show Admin Mode control bar
+  if (isAdmin) {
+    const handleExitAdmin = async () => {
+      await fetch("/api/admin/logout", { method: "POST" });
+      setIsAdmin(false);
+      router.refresh();
+    };
+
+    return (
+      <div className="bg-espresso text-ivory text-xs py-2.5 px-4 border-b border-gold/50">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-gold-light font-medium">
+            <Shield className="w-4 h-4 shrink-0" />
+            <span>Admin Mode Active — Edit or Delete any product directly on the site</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/admin"
+              className="px-3 py-1 bg-gold text-espresso hover:bg-gold-light text-[11px] uppercase tracking-wider font-semibold transition-colors"
+            >
+              Admin Dashboard
+            </Link>
+            <button
+              type="button"
+              onClick={handleExitAdmin}
+              className="inline-flex items-center gap-1 px-2.5 py-1 border border-ivory/30 text-ivory hover:border-gold-light text-[11px] uppercase tracking-wider transition-colors"
+            >
+              <LogOut className="w-3 h-3" />
+              <span>Exit Admin</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!visible) return null;
 
   return (
