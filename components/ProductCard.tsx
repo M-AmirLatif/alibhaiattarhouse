@@ -84,12 +84,12 @@ export function ProductCard({ product }: ProductCardProps) {
         )}
 
         {displaySize && (
-          <span className="absolute top-2.5 left-2.5 bg-espresso/90 text-gold-light text-[10px] uppercase tracking-[0.12em] px-2 py-1 font-medium">
+          <span className="absolute bottom-2.5 left-2.5 bg-espresso/90 text-gold-light text-[10px] uppercase tracking-[0.12em] px-2 py-1 font-medium transition-opacity duration-200 group-hover:opacity-0">
             {displaySize}
           </span>
         )}
 
-        <ProductCornerLogo size="sm" hideOnHover />
+        <ProductCornerLogo size="sm" />
 
         <button
           type="button"

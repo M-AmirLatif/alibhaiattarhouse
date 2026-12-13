@@ -16,8 +16,8 @@ export function ProductCornerLogo({
 }: ProductCornerLogoProps) {
   const boxClass =
     size === "lg"
-      ? "bottom-3 right-3 w-10 h-10 sm:w-12 sm:h-12 p-1.5"
-      : "bottom-2.5 right-2.5 w-7 h-7 sm:w-8 sm:h-8 p-1";
+      ? "top-3 left-3 w-10 h-10 sm:w-12 sm:h-12 p-1.5"
+      : "top-2.5 left-2.5 w-7 h-7 sm:w-8 sm:h-8 p-1";
 
   return (
     <div
