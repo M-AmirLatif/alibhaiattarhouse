@@ -9,6 +9,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { ScentQuiz } from "@/components/ScentQuiz";
 import { useLanguage } from "@/components/LanguageContext";
 import { useAdminMode } from "@/components/AdminModeContext";
+import { ProductCornerLogo } from "@/components/ProductCornerLogo";
 
 interface HomeContentProps {
   allProducts: Product[];
@@ -206,6 +207,7 @@ export function HomeContent({
                       card.contain ? "object-contain scale-105" : "object-cover"
                     } transition-transform duration-500 group-hover:scale-110`}
                   />
+                  <ProductCornerLogo size="sm" />
                 </div>
                 <div className="p-4 sm:p-5 text-center space-y-1 border-t border-warm-border bg-ivory">
                   <p className="font-urdu text-sm sm:text-base text-gold-deep leading-snug" dir="rtl">
