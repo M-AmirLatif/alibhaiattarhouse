@@ -219,6 +219,9 @@ export function AdminDashboard({
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [selectedMain, setSelectedMain] = useState<MainCategoryKey | "all">("all");
   const [selectedSub, setSelectedSub] = useState<string>("all");
+  const [selectedHomeSection, setSelectedHomeSection] = useState<
+    "bestSeller" | "newArrival" | "featured" | null
+  >(null);
   const [search, setSearch] = useState("");
 
   const [formOpen, setFormOpen] = useState(() =>
@@ -288,9 +291,43 @@ export function AdminDashboard({
     setAuthenticated(false);
   };
 
+  const handleRemoveFromHomeSection = async (
+    product: Product,
+    section: "bestSeller" | "newArrival" | "featured"
+  ) => {
+    const labelMap = {
+      bestSeller: "Best Sellers",
+      newArrival: "New Arrivals",
+      featured: "Shop Collection",
+    } as const;
+    setStatusMsg(null);
+    try {
+      const res = await fetch(`/api/admin/products/${product.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [section]: false }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update section.");
+      if (Array.isArray(data.products)) setProducts(data.products);
+      setSuccessPopup({
+        title: `Removed from ${labelMap[section]}`,
+        message: `"${product.name}" has been removed from the homepage ${labelMap[section]} section. It remains in its category & subcategory.`,
+        detail: data.persist?.message,
+      });
+    } catch (err) {
+      setStatusMsg({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to update homepage section.",
+      });
+    }
+  };
+
   const filteredProducts = useMemo(() => {
     let list = [...products];
-    if (selectedSub !== "all") {
+    if (selectedHomeSection) {
+      list = list.filter((p) => Boolean(p[selectedHomeSection]));
+    } else if (selectedSub !== "all") {
       list = list.filter((p) => matchesCategory(p, selectedSub));
     } else if (selectedMain !== "all") {
       const subs = getSubcategoriesForMain(selectedMain).map((s) => s.slug);
@@ -306,7 +343,7 @@ export function AdminDashboard({
       );
     }
     return list;
-  }, [products, selectedMain, selectedSub, search]);
+  }, [products, selectedMain, selectedSub, selectedHomeSection, search]);
 
   const activeSubDef = useMemo(() => {
     return getMainCategoryForSubcategory(form.category).sub;
@@ -599,7 +636,11 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={() => {
-              setForm(emptyForm());
+              const base = emptyForm();
+              if (selectedHomeSection === "bestSeller") base.bestSeller = true;
+              if (selectedHomeSection === "newArrival") base.newArrival = true;
+              if (selectedHomeSection === "featured") base.featured = true;
+              setForm(base);
               setFormError(null);
               setFormOpen(true);
             }}
@@ -645,11 +686,12 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={() => {
+              setSelectedHomeSection(null);
               setSelectedMain("all");
               setSelectedSub("all");
             }}
             className={`w-full text-left px-3 py-2 text-xs uppercase tracking-wider border transition-colors ${
-              selectedMain === "all" && selectedSub === "all"
+              !selectedHomeSection && selectedMain === "all" && selectedSub === "all"
                 ? "bg-espresso text-gold-light border-espresso"
                 : "bg-ivory text-espresso border-warm-border hover:border-gold-deep"
             }`}
@@ -657,17 +699,54 @@ export function AdminDashboard({
             All Products ({products.length})
           </button>
 
-          <div className="space-y-4">
+          {/* Home Page Sections */}
+          <div className="space-y-1.5 pt-2 border-t border-warm-border">
+            <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-gold-deep px-1">
+              Home Page Sections
+            </p>
+            {(
+              [
+                ["bestSeller", "Best Sellers"],
+                ["newArrival", "New Arrivals"],
+                ["featured", "Shop Collection"],
+              ] as const
+            ).map(([key, label]) => {
+              const count = products.filter((p) => Boolean(p[key])).length;
+              const active = selectedHomeSection === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setSelectedHomeSection(key);
+                    setSelectedMain("all");
+                    setSelectedSub("all");
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2 text-[11px] uppercase tracking-wider border transition-colors ${
+                    active
+                      ? "bg-espresso text-gold-light border-espresso"
+                      : "bg-ivory text-espresso border-warm-border hover:border-gold-deep"
+                  }`}
+                >
+                  <span>{label}</span>
+                  <span className="text-[10px] opacity-80">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-4 pt-2 border-t border-warm-border">
             {CATALOG_HIERARCHY.map((main) => (
               <div key={main.key} className="space-y-1.5">
                 <button
                   type="button"
                   onClick={() => {
+                    setSelectedHomeSection(null);
                     setSelectedMain(main.key);
                     setSelectedSub("all");
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2 text-xs uppercase tracking-[0.14em] font-semibold border transition-colors ${
-                    selectedMain === main.key && selectedSub === "all"
+                    !selectedHomeSection && selectedMain === main.key && selectedSub === "all"
                       ? "bg-espresso text-gold-light border-espresso"
                       : "bg-sand/60 text-espresso border-warm-border hover:border-gold"
                   }`}
@@ -681,12 +760,13 @@ export function AdminDashboard({
                 <div className="pl-3 space-y-1">
                   {main.subcategories.map((sub) => {
                     const count = products.filter((p) => matchesCategory(p, sub.slug)).length;
-                    const active = selectedSub === sub.slug;
+                    const active = !selectedHomeSection && selectedSub === sub.slug;
                     return (
                       <button
                         key={sub.slug}
                         type="button"
                         onClick={() => {
+                          setSelectedHomeSection(null);
                           setSelectedMain(main.key);
                           setSelectedSub(sub.slug);
                         }}
@@ -752,8 +832,42 @@ export function AdminDashboard({
                       </p>
                     )}
                     <p className="text-xs font-semibold text-espresso">{formatPKR(p.price)}</p>
+                    {(p.bestSeller || p.newArrival || p.featured) && (
+                      <div className="flex flex-wrap gap-1 pt-0.5">
+                        {p.bestSeller && (
+                          <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-espresso text-gold-light">
+                            Best Seller
+                          </span>
+                        )}
+                        {p.newArrival && (
+                          <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-gold/20 text-espresso border border-gold/40">
+                            New Arrival
+                          </span>
+                        )}
+                        {p.featured && (
+                          <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-sand text-espresso border border-warm-border">
+                            Shop Collection
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
+
+                {selectedHomeSection && (
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveFromHomeSection(p, selectedHomeSection)}
+                    className="w-full py-1.5 px-2.5 border border-sale/40 bg-ivory text-sale hover:bg-sale hover:text-white text-[10px] uppercase tracking-wider font-medium transition-colors"
+                  >
+                    Remove from{" "}
+                    {selectedHomeSection === "bestSeller"
+                      ? "Best Sellers"
+                      : selectedHomeSection === "newArrival"
+                        ? "New Arrivals"
+                        : "Shop Collection"}
+                  </button>
+                )}
 
                 <div className="flex items-center gap-2 pt-2 border-t border-warm-border">
                   <button
@@ -1119,29 +1233,35 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              {/* Merchandising Flags */}
-              <div className="flex flex-wrap gap-4 text-xs pt-1">
-                {(
-                  [
+              {/* Home Page Sections & Availability */}
+              <div className="space-y-2 bg-alabaster border border-warm-border p-3.5">
+                <p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-gold-deep">
+                  Home Page Sections &amp; Availability
+                </p>
+                <div className="flex flex-wrap gap-4 text-xs">
+                  {(
                     [
-                      "bestSeller",
-                      form.mainCategory === "attars"
-                        ? "Top Selling Ittar (Best Seller)"
-                        : "Best Seller",
-                    ],
-                    ["newArrival", "New Arrival"],
-                    ["inStock", "In Stock"],
-                  ] as const
-                ).map(([key, label]) => (
-                  <label key={key} className="inline-flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={form[key]}
-                      onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.checked }))}
-                    />
-                    <span>{label}</span>
-                  </label>
-                ))}
+                      [
+                        "bestSeller",
+                        form.mainCategory === "attars"
+                          ? "Best Seller (also Top Selling Ittar)"
+                          : "Best Seller",
+                      ],
+                      ["newArrival", "New Arrival"],
+                      ["featured", "Shop Collection"],
+                      ["inStock", "In Stock"],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <label key={key} className="inline-flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={form[key]}
+                        onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.checked }))}
+                      />
+                      <span>{label}</span>
+                    </label>
+                  ))}
+                </div>
               </div>
 
               {formError && (

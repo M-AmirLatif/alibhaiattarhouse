@@ -14,6 +14,7 @@ interface HomeContentProps {
   allProducts: Product[];
   bestSellers: Product[];
   newArrivals: Product[];
+  featuredProducts?: Product[];
   attars: Product[];
   oud: Product[];
   tasbeeh: Product[];
@@ -59,6 +60,7 @@ export function HomeContent({
   allProducts,
   bestSellers,
   newArrivals,
+  featuredProducts = [],
   attars,
   oud,
   tasbeeh,
@@ -240,7 +242,7 @@ export function HomeContent({
               </div>
             </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              {bestSellers.slice(0, 4).map((product) => (
+              {bestSellers.slice(0, 8).map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
@@ -266,7 +268,36 @@ export function HomeContent({
               </div>
             </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              {newArrivals.slice(0, 4).map((product) => (
+              {newArrivals.slice(0, 8).map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Featured / Shop Collection */}
+      {featuredProducts.length > 0 && (
+        <section className="py-16 sm:py-20 bg-alabaster border-t border-warm-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center space-y-3 mb-10">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-gold-deep font-semibold">
+                Curated Highlights
+              </p>
+              <h2 className="font-serif-display text-3xl sm:text-4xl uppercase tracking-[0.14em] text-espresso font-semibold">
+                Shop Collection
+              </h2>
+              <div>
+                <Link
+                  href="/shop"
+                  className="inline-block px-5 py-2 border border-warm-border bg-ivory hover:border-espresso text-[11px] uppercase tracking-[0.2em] text-espresso transition-colors"
+                >
+                  {t("viewAll")}
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {featuredProducts.slice(0, 8).map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
