@@ -11,6 +11,7 @@ import { useCart } from "@/components/CartContext";
 import { useLanguage } from "@/components/LanguageContext";
 import { useAdminMode } from "@/components/AdminModeContext";
 import { ConfirmModal } from "@/components/ConfirmModal";
+import { ProductCornerLogo } from "@/components/ProductCornerLogo";
 
 interface ProductCardProps {
   product: Product;
@@ -87,6 +88,8 @@ export function ProductCard({ product }: ProductCardProps) {
             {displaySize}
           </span>
         )}
+
+        <ProductCornerLogo size="sm" hideOnHover />
 
         <button
           type="button"

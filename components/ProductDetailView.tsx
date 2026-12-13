@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ProductCornerLogo } from "@/components/ProductCornerLogo";
 import {
   Clock,
   Edit3,
@@ -81,6 +82,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               Sale
             </span>
           )}
+          <ProductCornerLogo size="lg" />
         </div>
 
         {product.images.length > 1 && (

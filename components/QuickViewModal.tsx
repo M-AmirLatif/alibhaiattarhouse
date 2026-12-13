@@ -8,6 +8,7 @@ import { useCart } from "@/components/CartContext";
 import { useAdminMode } from "@/components/AdminModeContext";
 import { formatPKR, getDiscountPercent } from "@/lib/products";
 import { BRAND } from "@/lib/brand";
+import { ProductCornerLogo } from "@/components/ProductCornerLogo";
 
 export function QuickViewModal() {
   const { quickViewProduct, closeQuickView, addItem } = useCart();
@@ -94,6 +95,7 @@ export function QuickViewModal() {
               sizes="(max-width: 768px) 95vw, 600px"
               className="object-cover"
             />
+            <ProductCornerLogo size="lg" />
           </div>
           {quickViewProduct.images.length > 1 && (
             <div className="flex gap-2 overflow-x-auto pb-1">
