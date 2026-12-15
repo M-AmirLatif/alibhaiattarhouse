@@ -17,7 +17,13 @@ import {
   Truck,
 } from "lucide-react";
 import { BRAND } from "@/lib/brand";
-import { formatPKR, getDiscountPercent, type Product } from "@/lib/products";
+import {
+  formatPKR,
+  formatScentFamilyLabels,
+  getDiscountPercent,
+  parseFragranceDescription,
+  type Product,
+} from "@/lib/products";
 import { useCart } from "@/components/CartContext";
 import { useLanguage } from "@/components/LanguageContext";
 import { useAdminMode } from "@/components/AdminModeContext";
@@ -166,11 +172,66 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           </div>
         )}
 
-        {product.description && (
-          <p className="text-sm text-umber leading-relaxed whitespace-pre-line" dir="auto">
-            {product.description}
-          </p>
-        )}
+        {(() => {
+          const scentLabels = formatScentFamilyLabels(product.scentFamily);
+          const parsed = parseFragranceDescription(product.description);
+          const hasNotes =
+            parsed.topNotes || parsed.middleNotes || parsed.baseNotes || parsed.bestFor;
+          return (
+            <>
+              {scentLabels.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {scentLabels.map((label) => (
+                    <span
+                      key={label}
+                      className="text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 bg-ivory border border-gold/40 text-gold-deep font-medium"
+                    >
+                      {label}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {parsed.story && (
+                <p className="text-sm text-umber leading-relaxed whitespace-pre-line" dir="auto">
+                  {parsed.story}
+                </p>
+              )}
+
+              {hasNotes && (
+                <div className="border border-warm-border bg-ivory p-4 space-y-2.5 text-xs">
+                  <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-gold-deep">
+                    Fragrance Notes
+                  </p>
+                  {parsed.topNotes && (
+                    <div className="flex flex-col sm:flex-row sm:gap-2">
+                      <span className="font-semibold text-espresso shrink-0">Top Notes:</span>
+                      <span className="text-umber" dir="auto">{parsed.topNotes}</span>
+                    </div>
+                  )}
+                  {parsed.middleNotes && (
+                    <div className="flex flex-col sm:flex-row sm:gap-2">
+                      <span className="font-semibold text-espresso shrink-0">Middle Notes:</span>
+                      <span className="text-umber" dir="auto">{parsed.middleNotes}</span>
+                    </div>
+                  )}
+                  {parsed.baseNotes && (
+                    <div className="flex flex-col sm:flex-row sm:gap-2">
+                      <span className="font-semibold text-espresso shrink-0">Base Notes:</span>
+                      <span className="text-umber" dir="auto">{parsed.baseNotes}</span>
+                    </div>
+                  )}
+                  {parsed.bestFor && (
+                    <div className="flex flex-col sm:flex-row sm:gap-2 pt-1 border-t border-warm-border/70">
+                      <span className="font-semibold text-espresso shrink-0">Best For:</span>
+                      <span className="text-umber" dir="auto">{parsed.bestFor}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          );
+        })()}
 
         {hasSizes && (
           <div className="space-y-2.5">

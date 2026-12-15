@@ -26,7 +26,18 @@ import {
   getSubcategoriesForMain,
   type MainCategoryKey,
 } from "@/lib/catalogSchema";
-import { formatPKR, matchesCategory, type Product, type ProductSizeOption, type ScentFamily, type Audience } from "@/lib/products";
+import {
+  composeFragranceDescription,
+  formatPKR,
+  matchesCategory,
+  parseFragranceDescription,
+  parseScentFamilies,
+  SCENT_FAMILY_OPTIONS,
+  type Audience,
+  type Product,
+  type ProductSizeOption,
+  type ScentFamily,
+} from "@/lib/products";
 import type { CategorySlug } from "@/lib/brand";
 
 interface AdminDashboardProps {
@@ -91,6 +102,10 @@ interface FormState {
   audience: Audience;
   scentFamily: ScentFamily;
   longevity: string;
+  topNotes: string;
+  middleNotes: string;
+  baseNotes: string;
+  bestFor: string;
   description: string;
   images: string[];
   bestSeller: boolean;
@@ -112,6 +127,10 @@ function emptyForm(): FormState {
     audience: "",
     scentFamily: "",
     longevity: "",
+    topNotes: "",
+    middleNotes: "",
+    baseNotes: "",
+    bestFor: "",
     description: "",
     images: [],
     bestSeller: false,
@@ -124,6 +143,7 @@ function emptyForm(): FormState {
 function productToForm(p: Product): FormState {
   const { mainKey, sub } = getMainCategoryForSubcategory(p.category);
   const isTopSellingSlug = sub.slug === "top-selling-ittars";
+  const parsedNotes = parseFragranceDescription(p.description || "");
   return {
     id: p.id,
     name: p.name,
@@ -137,13 +157,84 @@ function productToForm(p: Product): FormState {
     audience: p.audience || "",
     scentFamily: p.scentFamily || "",
     longevity: p.longevity || "",
-    description: p.description || "",
+    topNotes: parsedNotes.topNotes,
+    middleNotes: parsedNotes.middleNotes,
+    baseNotes: parsedNotes.baseNotes,
+    bestFor: parsedNotes.bestFor,
+    description: parsedNotes.story || p.description || "",
     images: p.images || [],
     bestSeller: Boolean(p.bestSeller),
     newArrival: Boolean(p.newArrival),
     featured: Boolean(p.featured),
     inStock: p.inStock !== false,
   };
+}
+
+function MultiSelectScentDropdown({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (val: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const selected = parseScentFamilies(value);
+
+  const toggleOption = (optVal: string) => {
+    const next = selected.includes(optVal)
+      ? selected.filter((v) => v !== optVal)
+      : [...selected, optVal];
+    onChange(next.join(", "));
+  };
+
+  const displayLabel =
+    selected.length === 0
+      ? "Select scent families (multi-select)..."
+      : selected
+          .map((v) => SCENT_FAMILY_OPTIONS.find((o) => o.value === v)?.label || v)
+          .join(", ");
+
+  return (
+    <div className="relative w-full">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="w-full px-3 py-2.5 bg-ivory border border-warm-border text-xs text-espresso flex items-center justify-between gap-2 text-left focus:outline-none focus:border-gold-deep"
+      >
+        <span className="truncate">{displayLabel}</span>
+        <ChevronDown
+          className={`w-4 h-4 text-umber shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-20" onClick={() => setOpen(false)} aria-hidden="true" />
+          <div className="absolute left-0 right-0 top-full mt-1 z-30 bg-ivory border border-warm-border shadow-xl max-h-60 overflow-y-auto p-1">
+            {SCENT_FAMILY_OPTIONS.map((opt) => {
+              const checked = selected.includes(opt.value);
+              return (
+                <label
+                  key={opt.value}
+                  className={`flex items-center gap-2.5 px-2.5 py-2 text-xs cursor-pointer transition-colors ${
+                    checked ? "bg-espresso text-gold-light font-semibold" : "text-espresso hover:bg-sand"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => toggleOption(opt.value)}
+                    className="accent-gold-deep"
+                  />
+                  <span>{opt.label}</span>
+                </label>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 function CustomSelect({
@@ -463,6 +554,17 @@ export function AdminDashboard({
       const effectiveSize =
         normalizedSizes.length > 0 ? normalizedSizes[0].label || form.size : form.size;
 
+      const composedDescription =
+        activeSubDef.fieldGroup === "fragrance"
+          ? composeFragranceDescription({
+              story: form.description,
+              topNotes: form.topNotes,
+              middleNotes: form.middleNotes,
+              baseNotes: form.baseNotes,
+              bestFor: form.bestFor,
+            })
+          : form.description;
+
       const payload = {
         name: form.name,
         urduName: form.urduName,
@@ -474,7 +576,7 @@ export function AdminDashboard({
         audience: activeSubDef.fieldGroup === "fragrance" ? form.audience : "",
         scentFamily: activeSubDef.fieldGroup === "fragrance" ? form.scentFamily : "",
         longevity: activeSubDef.fieldGroup === "fragrance" ? form.longevity : "",
-        description: form.description,
+        description: composedDescription,
         images: form.images,
         bestSeller: form.bestSeller,
         newArrival: form.newArrival,
@@ -1034,21 +1136,11 @@ export function AdminDashboard({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1 text-xs">
                       <span className="block uppercase tracking-wider text-espresso">
-                        Scent Family
+                        Scent Family (Multi-Select)
                       </span>
-                      <CustomSelect
+                      <MultiSelectScentDropdown
                         value={form.scentFamily}
-                        onChange={(val) =>
-                          setForm((p) => ({ ...p, scentFamily: val as ScentFamily }))
-                        }
-                        options={[
-                          { value: "", label: "None" },
-                          { value: "floral", label: "Floral" },
-                          { value: "woody", label: "Woody" },
-                          { value: "musky", label: "Musky" },
-                          { value: "oud", label: "Oud" },
-                          { value: "sweet", label: "Sweet" },
-                        ]}
+                        onChange={(val) => setForm((p) => ({ ...p, scentFamily: val }))}
                       />
                     </div>
 
@@ -1076,6 +1168,62 @@ export function AdminDashboard({
                         value={form.longevity}
                         onChange={(e) => setForm((p) => ({ ...p, longevity: e.target.value }))}
                         placeholder="e.g. 8–12 hours"
+                        className="w-full px-3 py-2 bg-ivory border border-warm-border text-xs"
+                      />
+                    </label>
+
+                    <label className="space-y-1 text-xs">
+                      <span className="block uppercase tracking-wider text-espresso">
+                        Top Notes (ابتدائی نوٹس)
+                      </span>
+                      <input
+                        type="text"
+                        dir="auto"
+                        value={form.topNotes}
+                        onChange={(e) => setForm((p) => ({ ...p, topNotes: e.target.value }))}
+                        placeholder="e.g. Bergamot, Green Mandarin"
+                        className="w-full px-3 py-2 bg-ivory border border-warm-border text-xs"
+                      />
+                    </label>
+
+                    <label className="space-y-1 text-xs">
+                      <span className="block uppercase tracking-wider text-espresso">
+                        Middle Notes (درمیانی نوٹس)
+                      </span>
+                      <input
+                        type="text"
+                        dir="auto"
+                        value={form.middleNotes}
+                        onChange={(e) => setForm((p) => ({ ...p, middleNotes: e.target.value }))}
+                        placeholder="e.g. Rose, Jasmine, Lavender"
+                        className="w-full px-3 py-2 bg-ivory border border-warm-border text-xs"
+                      />
+                    </label>
+
+                    <label className="space-y-1 text-xs">
+                      <span className="block uppercase tracking-wider text-espresso">
+                        Base Notes (بنیادی نوٹس)
+                      </span>
+                      <input
+                        type="text"
+                        dir="auto"
+                        value={form.baseNotes}
+                        onChange={(e) => setForm((p) => ({ ...p, baseNotes: e.target.value }))}
+                        placeholder="e.g. Sandalwood, Amber, Musk"
+                        className="w-full px-3 py-2 bg-ivory border border-warm-border text-xs"
+                      />
+                    </label>
+
+                    <label className="space-y-1 text-xs sm:col-span-2">
+                      <span className="block uppercase tracking-wider text-espresso">
+                        Best For / Occasion
+                      </span>
+                      <input
+                        type="text"
+                        dir="auto"
+                        value={form.bestFor}
+                        onChange={(e) => setForm((p) => ({ ...p, bestFor: e.target.value }))}
+                        placeholder="e.g. Daily wear, office & evening occasions"
                         className="w-full px-3 py-2 bg-ivory border border-warm-border text-xs"
                       />
                     </label>

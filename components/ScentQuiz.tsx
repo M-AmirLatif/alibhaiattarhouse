@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
-import type { Product, ScentFamily } from "@/lib/products";
+import { parseScentFamilies, type Product, type ScentFamily } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 
 const SCENT_OPTIONS: { key: Exclude<ScentFamily, "">; label: string }[] = [
@@ -11,6 +11,11 @@ const SCENT_OPTIONS: { key: Exclude<ScentFamily, "">; label: string }[] = [
   { key: "musky", label: "Musky" },
   { key: "oud", label: "Oud" },
   { key: "sweet", label: "Sweet" },
+  { key: "fresh", label: "Fresh" },
+  { key: "citrus", label: "Citrus" },
+  { key: "spicy", label: "Spicy" },
+  { key: "oriental", label: "Oriental" },
+  { key: "aromatic", label: "Aromatic" },
 ];
 
 interface ScentQuizProps {
@@ -26,7 +31,9 @@ export function ScentQuiz({ products }: ScentQuizProps) {
     return null;
   }
 
-  const matches = taggedProducts.filter((p) => p.scentFamily === selected).slice(0, 4);
+  const matches = taggedProducts
+    .filter((p) => parseScentFamilies(p.scentFamily).includes(selected))
+    .slice(0, 4);
 
   return (
     <section

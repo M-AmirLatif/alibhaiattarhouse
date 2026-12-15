@@ -2,8 +2,97 @@ import rawProducts from "@/data/products.json";
 import { CATEGORIES, type CategorySlug } from "@/lib/brand";
 import { getSupabasePublic, isSupabaseConfigured } from "@/lib/supabase";
 
-export type ScentFamily = "floral" | "woody" | "musky" | "oud" | "sweet" | "";
+export const SCENT_FAMILY_OPTIONS = [
+  { value: "floral", label: "Floral" },
+  { value: "woody", label: "Woody" },
+  { value: "musky", label: "Musky" },
+  { value: "oud", label: "Oud" },
+  { value: "sweet", label: "Sweet" },
+  { value: "fresh", label: "Fresh / Aquatic" },
+  { value: "citrus", label: "Citrus" },
+  { value: "spicy", label: "Spicy" },
+  { value: "oriental", label: "Oriental" },
+  { value: "green", label: "Green" },
+  { value: "fruity", label: "Fruity" },
+  { value: "aromatic", label: "Aromatic / Fougere" },
+  { value: "powdery", label: "Powdery" },
+  { value: "earthy", label: "Earthy" },
+  { value: "sandalwood", label: "Sandalwood / Resins" },
+] as const;
+
+export type ScentFamily = string;
 export type Audience = "men" | "women" | "unisex" | "";
+
+export function parseScentFamilies(raw?: string): string[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+export function formatScentFamilyLabels(raw?: string): string[] {
+  const list = parseScentFamilies(raw);
+  return list.map(
+    (val) => SCENT_FAMILY_OPTIONS.find((opt) => opt.value === val)?.label || val
+  );
+}
+
+export interface FragranceNotesParsed {
+  story: string;
+  topNotes: string;
+  middleNotes: string;
+  baseNotes: string;
+  bestFor: string;
+}
+
+export function parseFragranceDescription(raw?: string): FragranceNotesParsed {
+  if (!raw) {
+    return { story: "", topNotes: "", middleNotes: "", baseNotes: "", bestFor: "" };
+  }
+  const lines = raw.split(/\r?\n/);
+  const storyLines: string[] = [];
+  let topNotes = "";
+  let middleNotes = "";
+  let baseNotes = "";
+  let bestFor = "";
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const topMatch = trimmed.match(/^(?:[-*]\s*)?Top Notes(?:\s*\([^)]+\))?:\s*(.+)$/i);
+    const midMatch = trimmed.match(/^(?:[-*]\s*)?Middle Notes(?:\s*\([^)]+\))?:\s*(.+)$/i);
+    const baseMatch = trimmed.match(/^(?:[-*]\s*)?Base Notes(?:\s*\([^)]+\))?:\s*(.+)$/i);
+    const bestMatch = trimmed.match(/^(?:[-*]\s*)?Best For(?:\s*\([^)]+\))?:\s*(.+)$/i);
+
+    if (topMatch) topNotes = topMatch[1].trim();
+    else if (midMatch) middleNotes = midMatch[1].trim();
+    else if (baseMatch) baseNotes = baseMatch[1].trim();
+    else if (bestMatch) bestFor = bestMatch[1].trim();
+    else if (!/^Fragrance Notes:?$/i.test(trimmed)) {
+      storyLines.push(line);
+    }
+  }
+
+  return {
+    story: storyLines.join("\n").replace(/\n{3,}/g, "\n\n").trim(),
+    topNotes,
+    middleNotes,
+    baseNotes,
+    bestFor,
+  };
+}
+
+export function composeFragranceDescription(parts: FragranceNotesParsed): string {
+  const blocks: string[] = [];
+  if (parts.story.trim()) blocks.push(parts.story.trim());
+  const noteLines: string[] = [];
+  if (parts.topNotes.trim()) noteLines.push(`Top Notes: ${parts.topNotes.trim()}`);
+  if (parts.middleNotes.trim()) noteLines.push(`Middle Notes: ${parts.middleNotes.trim()}`);
+  if (parts.baseNotes.trim()) noteLines.push(`Base Notes: ${parts.baseNotes.trim()}`);
+  if (parts.bestFor.trim()) noteLines.push(`Best For: ${parts.bestFor.trim()}`);
+  if (noteLines.length > 0) blocks.push(noteLines.join("\n"));
+  return blocks.join("\n\n");
+}
 
 export interface ProductSizeOption {
   label: string;
