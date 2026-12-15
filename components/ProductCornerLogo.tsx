@@ -16,13 +16,13 @@ export function ProductCornerLogo({
 }: ProductCornerLogoProps) {
   const boxClass =
     size === "lg"
-      ? "top-3 left-3 w-10 h-10 sm:w-12 sm:h-12 p-1.5"
-      : "top-2.5 left-2.5 w-7 h-7 sm:w-8 sm:h-8 p-1";
+      ? "top-3 left-3 w-11 h-11 sm:w-14 sm:h-14"
+      : "top-2.5 left-2.5 w-8 h-8 sm:w-9 sm:h-9";
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute z-10 ${boxClass} bg-ivory/85 backdrop-blur-[2px] border border-gold/35 rounded-sm shadow-sm transition-opacity duration-200 ${
+      className={`pointer-events-none absolute z-10 ${boxClass} transition-opacity duration-200 ${
         hideOnHover ? "group-hover:opacity-0" : ""
       }`}
     >
@@ -31,9 +31,9 @@ export function ProductCornerLogo({
           src={BRAND.logoPath}
           alt=""
           fill
-          sizes={size === "lg" ? "48px" : "32px"}
+          sizes={size === "lg" ? "56px" : "36px"}
           quality={100}
-          className="object-contain"
+          className="object-contain drop-shadow-[0_1px_4px_rgba(255,255,255,0.75)]"
         />
       </div>
     </div>
