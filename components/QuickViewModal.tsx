@@ -34,7 +34,11 @@ export function QuickViewModal() {
 
   const hasSizes = quickViewProduct.sizes && quickViewProduct.sizes.length > 0;
   const activeSize = hasSizes ? quickViewProduct.sizes[selectedSizeIdx] : null;
-  const displayPrice = activeSize ? activeSize.price : quickViewProduct.price;
+  const displayPrice = activeSize
+    ? activeSize.price > 0
+      ? activeSize.price
+      : null
+    : quickViewProduct.price;
   const displayOldPrice = activeSize ? (activeSize.oldPrice ?? null) : quickViewProduct.oldPrice;
   const discount = getDiscountPercent(displayPrice, displayOldPrice);
   const currentImg = quickViewProduct.images[selectedImage] || quickViewProduct.images[0] || BRAND.logoPath;

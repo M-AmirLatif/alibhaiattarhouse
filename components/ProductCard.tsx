@@ -26,7 +26,11 @@ export function ProductCard({ product }: ProductCardProps) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const primaryImage = product.images[0] || BRAND.logoPath;
   const defaultSize = product.sizes && product.sizes.length > 0 ? product.sizes[0] : null;
-  const activePrice = defaultSize ? defaultSize.price : product.price;
+  const activePrice = defaultSize
+    ? defaultSize.price > 0
+      ? defaultSize.price
+      : null
+    : product.price;
   const activeOldPrice = defaultSize ? (defaultSize.oldPrice ?? null) : product.oldPrice;
   const discount = getDiscountPercent(activePrice, activeOldPrice);
   const showSaleBadge = activeOldPrice !== null && activeOldPrice > 0;

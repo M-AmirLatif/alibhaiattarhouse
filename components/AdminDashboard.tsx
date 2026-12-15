@@ -1231,22 +1231,43 @@ export function AdminDashboard({
 
                   {/* Multi-size options */}
                   <div className="space-y-2 pt-2 border-t border-warm-border">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[11px] uppercase tracking-wider font-medium text-espresso">
                         Available Sizes (3ml, 6ml, 12ml, etc.)
                       </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setForm((p) => ({
-                            ...p,
-                            sizes: [...p.sizes, { label: "6ml", price: Number(p.price) || 0 }],
-                          }))
-                        }
-                        className="text-[11px] px-2.5 py-1 border border-espresso text-espresso hover:bg-espresso hover:text-ivory"
-                      >
-                        + Add Size
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {form.sizes.length === 0 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const tola = Number(form.price) || 0;
+                              setForm((p) => ({
+                                ...p,
+                                sizes: [
+                                  { label: "3ml", price: tola ? Math.round(tola / 4) : 0 },
+                                  { label: "6ml", price: tola ? Math.round(tola / 2) : 0 },
+                                  { label: "12ml (1 Tola)", price: tola },
+                                ],
+                              }));
+                            }}
+                            className="text-[11px] px-2.5 py-1 border border-gold-deep text-gold-deep hover:bg-gold-deep hover:text-ivory"
+                          >
+                            + 3ml / 6ml / 12ml (1 Tola)
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setForm((p) => ({
+                              ...p,
+                              sizes: [...p.sizes, { label: "6ml", price: Number(p.price) || 0 }],
+                            }))
+                          }
+                          className="text-[11px] px-2.5 py-1 border border-espresso text-espresso hover:bg-espresso hover:text-ivory"
+                        >
+                          + Add Size
+                        </button>
+                      </div>
                     </div>
                     {form.sizes.map((sz, idx) => (
                       <div key={idx} className="grid grid-cols-3 gap-2 items-center">

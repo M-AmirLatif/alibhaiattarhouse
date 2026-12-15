@@ -46,7 +46,11 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
   const hasSizes = product.sizes && product.sizes.length > 0;
   const activeSize = hasSizes ? product.sizes[selectedSizeIdx] : null;
   const displaySize = activeSize?.label || product.size || "";
-  const displayPrice = activeSize ? activeSize.price : product.price;
+  const displayPrice = activeSize
+    ? activeSize.price > 0
+      ? activeSize.price
+      : null
+    : product.price;
   const displayOldPrice = activeSize ? (activeSize.oldPrice ?? null) : product.oldPrice;
   const discount = getDiscountPercent(displayPrice, displayOldPrice);
   const currentImg = product.images[selectedImage] || product.images[0] || BRAND.logoPath;
