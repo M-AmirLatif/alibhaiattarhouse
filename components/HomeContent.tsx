@@ -108,11 +108,11 @@ export function HomeContent({
                 alt="Ali Bhai Attar House Pure Attars and Oud"
                 fill
                 priority
-                quality={95}
+                quality={100}
                 sizes="100vw"
-                className="object-cover opacity-35"
+                className="object-cover object-center opacity-65 brightness-110 contrast-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/85 to-espresso/45" />
+              <div className="absolute inset-0 bg-gradient-to-r from-espresso/92 via-espresso/55 to-espresso/15" />
             </div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
