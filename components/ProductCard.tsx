@@ -35,6 +35,13 @@ export function ProductCard({ product }: ProductCardProps) {
   const discount = getDiscountPercent(activePrice, activeOldPrice);
   const showSaleBadge = activeOldPrice !== null && activeOldPrice > 0;
   const displaySize = defaultSize?.label || product.size || "";
+  const badgeSizeLabel =
+    product.sizes && product.sizes.length > 1
+      ? product.sizes.map((s) => s.label).join(" • ")
+      : displaySize;
+  const pricedSizes = (product.sizes || []).filter((s) => s.price > 0).map((s) => s.price);
+  const minSizePrice = pricedSizes.length > 1 ? Math.min(...pricedSizes) : null;
+  const maxSizePrice = pricedSizes.length > 1 ? Math.max(...pricedSizes) : null;
 
   const handleAddToCart = () => {
     addItem({
@@ -87,9 +94,9 @@ export function ProductCard({ product }: ProductCardProps) {
           </span>
         )}
 
-        {displaySize && (
-          <span className="absolute bottom-2.5 left-2.5 bg-espresso/90 text-gold-light text-[10px] uppercase tracking-[0.12em] px-2 py-1 font-medium transition-opacity duration-200 group-hover:opacity-0">
-            {displaySize}
+        {badgeSizeLabel && (
+          <span className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] truncate bg-espresso/90 text-gold-light text-[9px] sm:text-[10px] uppercase tracking-[0.1em] px-2 py-1 font-medium transition-opacity duration-200 group-hover:opacity-0">
+            {badgeSizeLabel}
           </span>
         )}
 
@@ -129,7 +136,11 @@ export function ProductCard({ product }: ProductCardProps) {
           {activeOldPrice !== null && (
             <span className="line-through text-umber/65">{formatPKR(activeOldPrice)}</span>
           )}
-          <span className="font-semibold text-espresso">{formatPKR(activePrice)}</span>
+          <span className="font-semibold text-espresso">
+            {minSizePrice !== null && maxSizePrice !== null && maxSizePrice > minSizePrice
+              ? `PKR ${minSizePrice.toLocaleString("en-PK")} – ${maxSizePrice.toLocaleString("en-PK")}`
+              : formatPKR(activePrice)}
+          </span>
           {discount !== null && (
             <span className="text-sale font-medium">Save {discount}%</span>
           )}
