@@ -58,9 +58,7 @@ export function PageHero({
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="mb-6">
-          <div className="inline-block bg-ivory/95 px-2.5 py-1">
-            <BackButton fallbackHref={backHref} />
-          </div>
+          <BackButton fallbackHref={backHref} />
         </div>
         <div className="max-w-2xl space-y-3">
           {eyebrow && (
