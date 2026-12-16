@@ -92,7 +92,7 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDesktopGroup, setOpenDesktopGroup] = useState<string | null>(null);
   const [openDesktopSection, setOpenDesktopSection] = useState<string | null>(null);
-  const [openMobileGroups, setOpenMobileGroups] = useState<string[]>(["fragrances"]);
+  const [openMobileGroups, setOpenMobileGroups] = useState<string[]>([]);
   const [openMobileSections, setOpenMobileSections] = useState<string[]>([]);
 
   useEffect(() => {
