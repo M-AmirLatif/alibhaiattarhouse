@@ -21,7 +21,7 @@ export function AboutContent() {
             ? "لاہور روڈ، رائیونڈ میں واقع ایک روایتی عطر اور پرفیوم ہاؤس — مناسب قیمتوں، خالص خوشبوؤں اور بہترین کسٹمر سروس کے لیے معروف۔"
             : `A traditional attar and perfume house on ${BRAND.address}, built on honest pricing, original fragrances, and attentive customer care.`
         }
-        image="/images/products/attars/attar3.jpg"
+        image="/images/products/attars/4th.jpg"
         backHref="/"
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
@@ -30,7 +30,7 @@ export function AboutContent() {
         <div className="relative h-[380px] sm:h-[440px]">
           <div className="absolute left-0 bottom-0 w-[62%] h-[78%] border border-warm-border shadow-md overflow-hidden bg-sand">
             <Image
-              src="/images/products/attars/attar1.jpg"
+              src="/images/products/attars/2nd.jpg"
               alt="Pure attar bottle"
               fill
               quality={95}
@@ -104,7 +104,7 @@ export function ContactContent() {
             ? "رائیونڈ میں ہماری دکان پر تشریف لائیں یا واٹس ایپ پر ملک بھر سے آرڈر کریں۔"
             : "We welcome walk-in visitors in Raiwind and nationwide orders via WhatsApp."
         }
-        image="/images/products/attars/attar1.jpg"
+        image="/images/products/attars/6th.jpg"
         backHref="/"
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
@@ -318,7 +318,7 @@ export function PrivacyTermsContent() {
       <PageHero
         eyebrow={isUr ? "پالیسیاں" : "Policies"}
         title={isUr ? "پرائیویسی اور شرائط" : "Privacy & Terms"}
-        image="/images/products/attars/attar2.jpg"
+        image="/images/products/attars/3rd.jpg"
         backHref="/"
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">

@@ -11,15 +11,15 @@ interface PageHeroProps {
 }
 
 const CATEGORY_HERO_MAP: Record<string, string> = {
-  attars: "/images/products/attars/attar2.jpg",
+  attars: "/images/products/attars/6th.jpg",
   "mens-attars": "/images/products/attars/2nd.jpg",
   "womens-attars": "/images/products/attars/9th.jpg",
   "unisex-attars": "/images/products/attars/4th.jpg",
-  "top-selling-ittars": "/images/products/attars/attar1.jpg",
-  "branded-perfumes": "/images/products/attars/attar2.jpg",
-  "mens-perfumes": "/images/products/attars/attar2.jpg",
-  "womens-perfumes": "/images/products/attars/attar3.jpg",
-  "unisex-perfumes": "/images/products/attars/attar1.jpg",
+  "top-selling-ittars": "/images/products/attars/27th.jpg",
+  "branded-perfumes": "/images/products/attars/33rd.jpg",
+  "mens-perfumes": "/images/products/attars/21st.jpg",
+  "womens-perfumes": "/images/products/attars/24th.jpg",
+  "unisex-perfumes": "/images/products/attars/28th.jpg",
   "janan-perfumes": "/images/products/oud/oud4.1.jpg",
   oud: "/images/products/oud/oud1.1.jpg",
   "everyday-oud": "/images/products/oud/oud1.1.jpg",
@@ -30,7 +30,7 @@ const CATEGORY_HERO_MAP: Record<string, string> = {
 };
 
 export function getHeroImageForCategory(slug: string, firstItemImage?: string): string {
-  return firstItemImage || CATEGORY_HERO_MAP[slug] || "/images/products/attars/attar1.jpg";
+  return firstItemImage || CATEGORY_HERO_MAP[slug] || "/images/products/attars/2nd.jpg";
 }
 
 export function PageHero({

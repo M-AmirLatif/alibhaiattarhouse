@@ -20,7 +20,7 @@ export default async function ShopPage() {
         eyebrow="Complete Collection"
         title="Shop All"
         description="Pure attars, oud, perfumes, tasbeeh, and traditional bottles — with a free sample on every order."
-        image="/images/products/attars/attar2.jpg"
+        image="/images/products/attars/2nd.jpg"
         backHref="/"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">

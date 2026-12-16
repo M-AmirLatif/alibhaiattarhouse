@@ -28,7 +28,7 @@ const COLLECTION_CARDS = [
     title: "Pure Attars",
     urdu: "خالص عطر",
     subtitle: "Concentrated Perfume Oils",
-    image: "/images/products/attars/attar2.jpg",
+    image: "/images/products/attars/2nd.jpg",
     contain: false,
   },
   {
@@ -104,7 +104,7 @@ export function HomeContent({
           <section className="relative min-h-[76vh] sm:min-h-[84vh] bg-espresso text-ivory flex items-center overflow-hidden">
             <div className="absolute inset-0">
               <Image
-                src="/images/products/attars/attar1.jpg"
+                src="/images/products/attars/4th.jpg"
                 alt="Ali Bhai Attar House Pure Attars and Oud"
                 fill
                 priority
@@ -361,7 +361,7 @@ export function HomeContent({
       {!isAdmin && (
         <section className="relative bg-espresso text-ivory py-20 sm:py-24 overflow-hidden">
           <Image
-            src="/images/products/attars/attar1.jpg"
+            src="/images/products/attars/6th.jpg"
             alt="Free sample with every order"
             fill
             quality={95}
@@ -481,7 +481,7 @@ export function HomeContent({
               <div className="relative h-[380px] sm:h-[440px]">
                 <div className="absolute left-0 bottom-0 w-[62%] h-[78%] border border-warm-border shadow-md overflow-hidden bg-sand">
                   <Image
-                    src="/images/products/attars/attar2.jpg"
+                    src="/images/products/attars/3rd.jpg"
                     alt="Traditional attar bottle"
                     fill
                     loading="eager"

@@ -1,69 +1,143 @@
 [
   {
-    "id": "attar-1",
-    "slug": "attar-1",
-    "name": "Sahirat Al-Arab",
-    "urduName": "ساحرة العرب",
-    "category": "attars",
-    "price": 500,
-    "oldPrice": 600,
-    "images": [
-      "/images/products/attars/attar1.jpg"
-    ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": true,
-    "inStock": true,
-    "audience": "",
-    "size": "",
+    "id": "acqua-di-gio-giorgio-armani",
+    "slug": "acqua-di-gio-giorgio-armani",
+    "name": "Acqua di Giò – Giorgio Armani",
+    "urduName": "اکوہ ڈی جیو مین",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
-    "bestSeller": true,
-    "newArrival": false
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 800,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/2nd.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 225
+      },
+      {
+        "label": "6ml",
+        "price": 450
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 800
+      }
+    ],
+    "scentFamily": "fresh, citrus, floral, woody",
+    "description": "سمندر کی تازگی، قدرتی خوشبو اور نفاست کا ایک شاندار امتزاج۔ ایک ایسی خوشبو جو اپنی تازہ سمندری مہک، برگاموٹ کی دلکش تازگی، خوشبودار پھولوں اور نفیس لکڑی دار نوٹس کے ذریعے شخصیت میں وقار اور دلکشی پیدا کرتی ہے۔\n\nBest For: روزمرہ استعمال، آفس اور خاص مواقع کے لیے ایک بہترین انتخاب۔ ان حضرات کے لیے جو سادگی میں نفاست اور خوشبو میں اپنی الگ پہچان پسند کرتے ہیں۔",
+    "featured": false,
+    "inStock": true
   },
   {
-    "id": "attar-2",
-    "slug": "attar-2",
-    "name": "Madawi Arabian Oud",
-    "urduName": "مداوی اربین عود",
-    "category": "attars",
-    "price": 1200,
-    "oldPrice": 1300,
-    "images": [
-      "/images/products/attars/attar2.jpg"
-    ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": true,
-    "inStock": true,
-    "audience": "unisex",
-    "size": "",
+    "id": "animale-for-men",
+    "slug": "animale-for-men",
+    "name": "Animale for Men",
+    "urduName": "اینیمل",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
-    "bestSeller": true,
-    "newArrival": false
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 800,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/3rd.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 225
+      },
+      {
+        "label": "6ml",
+        "price": 450
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 800
+      }
+    ],
+    "scentFamily": "fresh, aromatic, woody",
+    "description": "یہ تینوں مراحل مل کر ایک ایسی خوشبو تخلیق کرتے ہیں جو تازگی سے شروع ہو کر نفاست اور گہرائی کا خوبصورت احساس چھوڑتی ہے۔\n\nTop Notes: لیموں، نیرولی اور فریزیا — جو خوشبو کو تازگی، شگفتگی اور دلکش آغاز فراہم کرتے ہیں۔\nMiddle Notes: لیونڈر، جونیپر بیریز اور جیرینیم — جو خوشبو میں نفاست، خوشگوار مہک اور ایک منفرد توازن پیدا کرتے ہیں۔\nBase Notes: لیدر، اوکموس اور ویٹیور — جو خوشبو کو گہرائی، مضبوط کردار اور پُرکشش مردانہ تاثر عطا کرتے ہیں۔",
+    "featured": false,
+    "inStock": true
   },
   {
-    "id": "attar-3",
-    "slug": "attar-3",
-    "name": "Carolina Herrera",
-    "urduName": "کرولینا ہراے",
-    "category": "attars",
-    "price": 600,
-    "oldPrice": 700,
-    "images": [
-      "/images/products/attars/attar3.jpg"
-    ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": true,
-    "inStock": true,
+    "id": "al-rubab-aala",
+    "slug": "al-rubab-aala",
+    "name": "Al Rubab Aala",
+    "urduName": "الرباب اعلیٰ",
+    "category": "unisex-attars",
     "audience": "unisex",
-    "size": "",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
-    "bestSeller": true,
-    "newArrival": false
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 4100,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/4th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 1025
+      },
+      {
+        "label": "6ml",
+        "price": 2050
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 4100
+      }
+    ],
+    "scentFamily": "sandalwood, woody, oriental, sweet",
+    "description": "قدرتی بھارتی صندل کی دلکش مہک، لکڑی کی نرم مٹھاس اور مشرقی خوشبو کا حسین امتزاج۔ ایک ایسی پُرسکون، باوقار اور کلاسک خوشبو جو اپنی نفاست اور دلکشی سے ایک منفرد پہچان بناتی ہے۔\n\nTop Notes: نرم اور نفیس صندل کی خوشبو\nMiddle Notes: خالص بھارتی صندل کی گہری مہک\nBase Notes: گرم، کریمی اور دیرپا صندل کی خوشبو\nBest For: ان لوگوں کے لیے ایک بہترین انتخاب جو قدرتی صندل کی اصل خوشبو اور کلاسک مشرقی مہک پسند کرتے ہیں۔",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "armani-code-giorgio-armani",
+    "slug": "armani-code-giorgio-armani",
+    "name": "Armani Code – Giorgio Armani",
+    "urduName": "ارمانی کوڈ",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 700,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/5th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 175
+      },
+      {
+        "label": "6ml",
+        "price": 350
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 700
+      }
+    ],
+    "scentFamily": "citrus, aromatic, woody, sweet",
+    "description": "ایک دلکش، پُرکشش اور نفیس مردانہ خوشبو، جس میں سٹرس کی تازگی، لیونڈر کی خوشگوار مہک اور ٹونکا بین کی گرم و میٹھی خوشبو کا حسین امتزاج شامل ہے۔ ایک ایسی خوشبو جو شخصیت میں اعتماد، وقار اور کشش پیدا کرتی ہے۔\n\nTop Notes: Green Mandarin\nMiddle Notes: Lavandin\nBase Notes: Tonka Bean, Cedarwood",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "oud-1",
@@ -71,6 +145,11 @@
     "name": "janan Gold Edition ⚜️",
     "urduName": "",
     "category": "oud",
+    "audience": "men",
+    "size": "100ml",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
     "price": 6200,
     "oldPrice": 6800,
     "images": [
@@ -88,12 +167,7 @@
     "scentFamily": "",
     "description": "J. brings to you a masterpiece by the name of Janan which has been composed by carefully handpicking the finest of ingredients from a wide range of striking medleys in order to meet your taste.\nIt is a perfect harmony of leather with a blend of chypre and musky inspiration which overall is revitalized by the fruity origins that make it an alluring choice for the genteel spirit.\nIt starts off with a provocative citrus splurge of bergamot, black currant, red apple, and pineapple. Once the citrus has played its part, the floral heart of jasmine, rose and birch takes over and showcases their gorgeous notes with a blend of patchouli. The final act of the theatre is played by the musky base of oakmoss and amber which is exquisitely laid on the creamy vanilla base. It assures you a performance to remember.\nCategory: Fresh, Woody\nMain Accords: Bergamot, Fruity (Red Apple, Pineapple), White Floral, Patchouli, Leather, Smokey, Oak Moss\nSize: 100ml",
     "featured": true,
-    "inStock": true,
-    "audience": "men",
-    "size": "100ml",
-    "longevity": "",
-    "bestSeller": false,
-    "newArrival": true
+    "inStock": true
   },
   {
     "id": "oud-2",
@@ -101,6 +175,11 @@
     "name": "Janan Oud",
     "urduName": "",
     "category": "oud",
+    "audience": "",
+    "size": "100ml",
+    "longevity": "",
+    "bestSeller": true,
+    "newArrival": false,
     "price": 6600,
     "oldPrice": 7300,
     "images": [
@@ -118,12 +197,77 @@
     "scentFamily": "",
     "description": "J. Fragrances embraces the essence of luxury, sophistication, and imaginative thinker with an invigorating rich woody scent of oud.\nIntroducing Janan Oud, a fragrance that epitomizes wisdom, confidence, and meticulous persona with astonishing notes of zesty citrus seamlessly infused with warm woody-musky notes that ignite the earthy intrigue and leave an indelible impactful impression.\nCategory: Citrus, Spicy\nMain Accords:\nTop Notes: Raspberry, Saffron, Clove Ozone Accord\nHeart Notes: Lily of the valley, Rose, Jasmine, Geranium, Tuberose, Tea\nBase Notes: Musk, Amber, Agarwood, Amyris, Sandalwood, Vanilla, Moss, Leather, Nagarmotha, Patchouli\nSize: 100ml Bottle",
     "featured": true,
-    "inStock": true,
-    "audience": "",
-    "size": "100ml",
+    "inStock": true
+  },
+  {
+    "id": "al-haramain-oud-class",
+    "slug": "al-haramain-oud-class",
+    "name": "Al Haramain – Oud Class",
+    "urduName": "الحرمین",
+    "category": "attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
-    "bestSeller": true,
-    "newArrival": false
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 1100,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/6th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 275
+      },
+      {
+        "label": "6ml",
+        "price": 550
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 1100
+      }
+    ],
+    "scentFamily": "oud, spicy, oriental",
+    "description": "ایک شاندار اور باوقار عود کی خوشبو، جس میں مشرقی مہک اور اسپائسی نوٹس کا دلکش امتزاج شامل ہے۔ گہری، گرم اور پُراثر خوشبو، جو اپنی منفرد پہچان اور شاہانہ انداز سے شخصیت کو نمایاں کرتی ہے۔",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "al-haram",
+    "slug": "al-haram",
+    "name": "Al Haram",
+    "urduName": "عطر الحرم",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 1100,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/7th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 275
+      },
+      {
+        "label": "6ml",
+        "price": 550
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 1100
+      }
+    ],
+    "scentFamily": "citrus, spicy, woody, oriental",
+    "description": "ایک پُروقار اور پُراثر خوشبو، جس میں سٹرس کی تازگی، لوبان کی روح پرور مہک اور اسپائسی نوٹس کا حسین امتزاج ہے۔ لکڑی اور عنبر کی گرم خوشبو اسے ایک گہرا، باوقار اور منفرد انداز عطا کرتی ہے۔\n\nTop Notes: Bergamot, Cedarwood, Tangerine\nMiddle Notes: Frankincense, Rose, Spices\nBase Notes: Woody Notes, Amber, Resins",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "oud-3",
@@ -131,6 +275,11 @@
     "name": "janan platinum",
     "urduName": "",
     "category": "oud",
+    "audience": "",
+    "size": "100ml",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
     "price": 6300,
     "oldPrice": 6900,
     "images": [
@@ -149,12 +298,42 @@
     "scentFamily": "",
     "description": "J. Fragrances crafted to epitomize the driven sophisticated persona of beyond-passionate and creative thinkers with an indulging citrus-spicy scent.\nIntroducing Janan Platinum, a fragrance that ignites the essence of visionary wisdom, confidence, and self-reliance with the fusion of citrusy notes perfectly blended with invigorating spicy notes unveiling a pragmatics foundation beyond the skies. Elevates the enchanting musky note that leaves an indelible and impactful impression.\nCategory: Citrusy, Spicy\nMain Accords\nTop Notes: Bergamot, Petit Grain, Ginger\nHeart Notes: Geranium, Tea, Incense\nBase Notes: Guaiacwood, Ambroxan, Musk\nSize: 100ml Bottle",
     "featured": true,
-    "inStock": true,
-    "audience": "",
-    "size": "100ml",
+    "inStock": true
+  },
+  {
+    "id": "arz-e-haram",
+    "slug": "arz-e-haram",
+    "name": "Arz-e-Haram",
+    "urduName": "ارضِ حرم",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": true
+    "newArrival": true,
+    "price": 700,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/8th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 175
+      },
+      {
+        "label": "6ml",
+        "price": 350
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 700
+      }
+    ],
+    "scentFamily": "oriental, floral",
+    "description": "Also Known As: Organza. ایک منفرد، دلکش اور باوقار یونیسیکس خوشبو، جس نے اپنی خاص مہک کی بدولت خوشبو پسند کرنے والوں میں نمایاں مقبولیت حاصل کی ہے۔ خصوصاً سندھ، کراچی اور حیدرآباد میں اسے بہت پسند کیا جاتا ہے۔ مرد حضرات میں اس کی مقبولیت خاص طور پر نمایاں ہے۔\n\nBest For: Popular In Sindh, Karachi & Hyderabad",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "oud-4",
@@ -162,6 +341,11 @@
     "name": "janan Sport j.",
     "urduName": "",
     "category": "oud",
+    "audience": "",
+    "size": "100ml",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
     "price": 6200,
     "oldPrice": 6800,
     "images": [
@@ -179,12 +363,42 @@
     "scentFamily": "",
     "description": "Discover the new exquisite variant of our popular Janan family; Janan Sport.\nThe fragrance unwraps with a splash of fresh notes of bergamot, lemon, pineapple, pink pepper, blackcurrant, plum, mandarin and marine notes.\nHeart notes comprise a floral bouquet of rose, geranium, jasmine, lily of the valley and the base concludes with warm and rich notes of cedarwood, patchouli, ambergris, tonka, vanilla, and musk.\nCategory: Chypre, Amber, Woody, Citrusy, Musky\nMain Accords\nTop Notes: Bergamot, Lemon, Pineapple, Pink Pepper, Blackcurrant, Plum, Mandarin, Marine Notes\nHeart Notes: Rose, Geranium, Jasmine, Lily of the valley\nBase Notes: Cedarwood, Patchouli, Ambergris, Tonka, Vanilla, Musk\nSize: 100ml Bottle",
     "featured": true,
-    "inStock": true,
-    "audience": "",
-    "size": "100ml",
+    "inStock": true
+  },
+  {
+    "id": "organza-givenchy",
+    "slug": "organza-givenchy",
+    "name": "Organza – Givenchy",
+    "urduName": "آرگینزا",
+    "category": "womens-attars",
+    "audience": "women",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": true
+    "newArrival": true,
+    "price": 700,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/9th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 175
+      },
+      {
+        "label": "6ml",
+        "price": 350
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 700
+      }
+    ],
+    "scentFamily": "floral, oriental, sweet",
+    "description": "ایک نفیس، پُرکشش اور دلکش پھولوں والی خوشبو، جس میں جائفل کی ہلکی اسپائسی مہک، سفید پھولوں کی دلکشی اور ونیلا و عنبر کی گرم مٹھاس کا حسین امتزاج ہے۔ ایک ایسی خوشبو جو شخصیت میں نزاکت، وقار اور دلکشی پیدا کرتی ہے۔\n\nTop Notes: Nutmeg, Gardenia, Bergamot\nMiddle Notes: Tuberose, Jasmine, Honeysuckle\nBase Notes: Vanilla, Amber, Cedarwood",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "tasbeeh-1",
@@ -192,6 +406,11 @@
     "name": "Kökka",
     "urduName": "",
     "category": "tasbeeh",
+    "audience": "",
+    "size": "10MM",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 650,
     "oldPrice": null,
     "images": [
@@ -207,12 +426,42 @@
     "scentFamily": "",
     "description": "اب چونکہ یہ لکڑی انبیاء کرام کے ہاتھوں استعمال ہوئی، تو علمائے کرام، صوفیاء، اور اولیاء اللہ نے اسے روحانیت کا ذریعہ سمجھا:\n• اس سے بنائی گئی تسبیح کو:\n• برکت والی\n• ذکر میں اخلاص بڑھانے والی\n• اور اللہ کے مقربین کے ساتھ نسبت رکھنے والی چیز سمجھا جاتا ہے۔\nاسی وجہ سے کوکہ تسبیح کو عام لکڑی کی تسبیح سے الگ درجہ دیا جاتا ہے۔",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "10MM",
+    "inStock": true
+  },
+  {
+    "id": "aramis-900",
+    "slug": "aramis-900",
+    "name": "Aramis 900",
+    "urduName": "آرامیس نائن ہنڈرڈ",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 500,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/10th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 150
+      },
+      {
+        "label": "6ml",
+        "price": 300
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 500
+      }
+    ],
+    "scentFamily": "woody, green, floral, earthy",
+    "description": "ایک شاندار اور کلاسک مردانہ خوشبو، جس میں ہرے پتوں کی تازگی، دھنیا اور لیموں کے خوشگوار نوٹس کے ساتھ گلاب اور خوشبودار پھولوں کی دلکشی شامل ہے۔ صندل، پیچولی، عنبر اور اوکموس کی گہری مہک اسے ایک باوقار، نفیس اور منفرد پہچان عطا کرتی ہے۔\n\nTop Notes: Green Notes, Coriander, Bergamot, Lemon, Brazilian Rosewood\nMiddle Notes: Rose, Jasmine, Geranium, Carnation, Lily of the Valley\nBase Notes: Oakmoss, Patchouli, Vetiver, Sandalwood, Amber, Civet",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "tasbeeh-2",
@@ -220,6 +469,11 @@
     "name": "Kökka Tasbeeh",
     "urduName": "",
     "category": "tasbeeh",
+    "audience": "",
+    "size": "10MM",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 1050,
     "oldPrice": null,
     "images": [
@@ -235,12 +489,7 @@
     "scentFamily": "",
     "description": "اب چونکہ یہ لکڑی انبیاء کرام کے ہاتھوں استعمال ہوئی، تو علمائے کرام، صوفیاء، اور اولیاء اللہ نے اسے روحانیت کا ذریعہ سمجھا:\n• اس سے بنائی گئی تسبیح کو:\n• برکت والی\n• ذکر میں اخلاص بڑھانے والی\n• اور اللہ کے مقربین کے ساتھ نسبت رکھنے والی چیز سمجھا جاتا ہے۔\nاسی وجہ سے کوکہ تسبیح کو عام لکڑی کی تسبیح سے الگ درجہ دیا جاتا ہے۔",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "10MM",
-    "longevity": "",
-    "bestSeller": false,
-    "newArrival": false
+    "inStock": true
   },
   {
     "id": "empty-bottle-1",
@@ -248,6 +497,11 @@
     "name": "Perfume bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": 280,
     "images": [
@@ -257,12 +511,42 @@
     "scentFamily": "",
     "description": "50 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
+    "inStock": true
+  },
+  {
+    "id": "eternity-calvin-klein",
+    "slug": "eternity-calvin-klein",
+    "name": "Eternity – Calvin Klein",
+    "urduName": "انٹرنٹی گرین",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 500,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/11th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 150
+      },
+      {
+        "label": "6ml",
+        "price": 300
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 500
+      }
+    ],
+    "scentFamily": "aromatic, fresh, woody, musky",
+    "description": "ایک خوبصورت، نفیس اور کلاسک مردانہ خوشبو، جس میں لیونڈر اور مینڈرن کی تازگی، خوشبودار جڑی بوٹیوں کی دلکشی اور صندل و مشک کی نرم لکڑی دار مہک کا حسین امتزاج ہے۔ ایک ایسی خوشبو جو شخصیت میں تازگی، اعتماد اور وقار پیدا کرتی ہے۔\n\nTop Notes: Lavender, Mandarin Orange, Green Notes\nMiddle Notes: Jasmine, Basil, Geranium\nBase Notes: Sandalwood, Vetiver, Musk, Amber\nBest For: روزمرہ استعمال، آفس اور ہر موسم۔",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-2",
@@ -270,6 +554,11 @@
     "name": "Perfume bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": 280,
     "images": [
@@ -279,12 +568,42 @@
     "scentFamily": "",
     "description": "50ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
+    "inStock": true
+  },
+  {
+    "id": "eternity-for-women-calvin-klein",
+    "slug": "eternity-for-women-calvin-klein",
+    "name": "Eternity for Women – Calvin Klein",
+    "urduName": "انٹرنٹی 100",
+    "category": "womens-attars",
+    "audience": "women",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 800,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/12th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 225
+      },
+      {
+        "label": "6ml",
+        "price": 450
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 800
+      }
+    ],
+    "scentFamily": "floral, green, powdery, musky",
+    "description": "ایک نفیس، دلکش اور کلاسک زنانہ خوشبو، جس میں ہریالی کی تازگی، فریشیا اور سٹرس کی خوشگوار مہک کے ساتھ گلاب، جیسمین اور سفید پھولوں کی نزاکت شامل ہے۔ مشک، صندل اور عنبر کی نرم گرم مہک اسے ایک پُرکشش اور باوقار انداز عطا کرتی ہے۔\n\nTop Notes: Green Notes, Freesia, Sage, Mandarin Orange\nMiddle Notes: Rose, Jasmine, Violet, Lily, Carnation\nBase Notes: Musk, Sandalwood, Amber, Patchouli, Heliotrope",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-3",
@@ -292,6 +611,11 @@
     "name": "Perfume bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": 280,
     "images": [
@@ -301,12 +625,77 @@
     "scentFamily": "",
     "description": "50 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
+    "inStock": true
+  },
+  {
+    "id": "escape-for-women-calvin-klein",
+    "slug": "escape-for-women-calvin-klein",
+    "name": "Escape for Women – Calvin Klein",
+    "urduName": "اسکیپ",
+    "category": "womens-attars",
+    "audience": "women",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 500,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/13th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 125
+      },
+      {
+        "label": "6ml",
+        "price": 250
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 500
+      }
+    ],
+    "scentFamily": "fruity, floral, sweet, woody",
+    "description": "ایک دلکش، نفیس اور کلاسک زنانہ خوشبو، جس میں خربوزے اور پھلوں کی تازگی، گلاب اور جیسمین کے پھولوں کی دلکشی، جبکہ صندل، مشک اور ونیلا کی گرم مٹھاس کا حسین امتزاج شامل ہے۔ ایک ایسی خوشبو جو نسوانیت، نزاکت اور دلکشی کا خوبصورت احساس پیدا کرتی ہے۔\n\nTop Notes: Melon, Apple, Apricot, Mandarin, Chamomile\nMiddle Notes: Jasmine, Rose, Peach, Carnation\nBase Notes: Sandalwood, Musk, Amber, Vanilla, Vetiver\nBest For: روزمرہ استعمال، خاص تقریبات اور شام کے مواقع۔",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "al-haramain-madinah",
+    "slug": "al-haramain-madinah",
+    "name": "Al Haramain Madinah",
+    "urduName": "الحرمین مدینہ",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 700,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/14th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 175
+      },
+      {
+        "label": "6ml",
+        "price": 350
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 700
+      }
+    ],
+    "scentFamily": "floral, oriental, spicy, woody",
+    "description": "ایک نفیس، دلکش اور باوقار یونیسیکس خوشبو، جس میں گلاب کی تازگی، زعفران کی ہلکی اسپائسی مہک، سفید پھولوں کی دلکشی اور صندل و عنبر کی گرم خوشبو کا حسین امتزاج ہے۔ ایک ایسی خوشبو جو مشرقی روایات اور نفاست کا خوبصورت احساس پیش کرتی ہے۔\n\nTop Notes: Rose, Geranium, Bergamot, Orange, Davana\nMiddle Notes: Rose, Jasmine, Orchid, Saffron, Clove, Sandalwood, Cedarwood\nBase Notes: Musk, Amber, Sandalwood, Cedarwood, Cashmere Wood",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-4",
@@ -314,6 +703,11 @@
     "name": "Bottle fancy",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 450,
     "oldPrice": 500,
     "images": [
@@ -323,12 +717,7 @@
     "scentFamily": "",
     "description": "50 Ml High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
-    "longevity": "",
-    "bestSeller": false,
-    "newArrival": false
+    "inStock": true
   },
   {
     "id": "empty-bottle-5",
@@ -336,6 +725,11 @@
     "name": "Perfume bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": 280,
     "images": [
@@ -345,12 +739,77 @@
     "scentFamily": "",
     "description": "50 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
+    "inStock": true
+  },
+  {
+    "id": "actor-india",
+    "slug": "actor-india",
+    "name": "Actor India",
+    "urduName": "ایکٹر انڈیا",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": null,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/15th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 0
+      },
+      {
+        "label": "6ml",
+        "price": 0
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 0
+      }
+    ],
+    "scentFamily": "woody, green, earthy",
+    "description": "چیڑ کے درخت کی قدرتی مہک سے متاثر ایک منفرد، تازہ اور لکڑی دار خوشبو۔ اس میں جنگل کی تازگی اور قدرتی لکڑی کا احساس نمایاں ہے۔\n\nTop Notes: Pine\nMiddle Notes: Fresh Green Notes\nBase Notes: Woody Notes, Earthy Notes",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "al-rubab",
+    "slug": "al-rubab",
+    "name": "Al Rubab",
+    "urduName": "الرباب",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 2100,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/16th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 525
+      },
+      {
+        "label": "6ml",
+        "price": 1050
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 2100
+      }
+    ],
+    "scentFamily": "sandalwood, woody, oriental, sweet",
+    "description": "قدرتی بھارتی صندل کی دلکش مہک، لکڑی کی نرم مٹھاس اور مشرقی خوشبو کا حسین امتزاج۔\n\nTop Notes: نرم اور نفیس صندل کی خوشبو\nMiddle Notes: خالص بھارتی صندل کی گہری مہک\nBase Notes: گرم، کریمی اور دیرپا صندل کی خوشبو",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-6",
@@ -358,6 +817,11 @@
     "name": "Perfume bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "35 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": 280,
     "images": [
@@ -367,12 +831,42 @@
     "scentFamily": "",
     "description": "35 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "35 ML",
+    "inStock": true
+  },
+  {
+    "id": "alika-super",
+    "slug": "alika-super",
+    "name": "Alika Super",
+    "urduName": "الیکا سپر",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 800,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/17th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 225
+      },
+      {
+        "label": "6ml",
+        "price": 450
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 800
+      }
+    ],
+    "scentFamily": "spicy, woody",
+    "description": "ایک نفیس اور دلکش خوشبو، جس میں ہلکے مصالحہ دار نوٹس اور گرم لکڑی کی مہک کا خوبصورت امتزاج ہے۔ اس کے آخری نوٹس میں فرانسیسی پرفیومز جیسا نفیس اور دلکش تاثر محسوس ہوتا ہے۔\n\nTop Notes: Spicy Notes\nMiddle Notes: Woody Notes\nBase Notes: French-style Perfume Accord",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-7",
@@ -380,6 +874,11 @@
     "name": "Perfume bottle 50ML",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": null,
     "images": [
@@ -389,12 +888,42 @@
     "scentFamily": "",
     "description": "",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
+    "inStock": true
+  },
+  {
+    "id": "al-fares-al-rehab",
+    "slug": "al-fares-al-rehab",
+    "name": "Al Fares – Al-Rehab",
+    "urduName": "الفارس العالمی",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": null,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/18th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 0
+      },
+      {
+        "label": "6ml",
+        "price": 0
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 0
+      }
+    ],
+    "scentFamily": "fresh, floral, woody, fruity",
+    "description": "ایک دلکش، نفیس اور باوقار یونیسیکس خوشبو، جس میں تازہ پھلوں، خوشبودار پھولوں اور قدرتی لکڑی کی خوبصورت آمیزش پائی جاتی ہے۔ اس کی منفرد مہک مرد و خواتین دونوں کے لیے ایک بہترین انتخاب ہے۔\n\nTop Notes: Fruity Notes, Basil, Amber\nMiddle Notes: Citrus, Jasmine, Coriander, Lily of the Valley\nBase Notes: Lavender, Sage, Musk, Sandalwood, Orange Blossom",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-8",
@@ -402,6 +931,11 @@
     "name": "Perfume bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": 300,
     "images": [
@@ -411,12 +945,7 @@
     "scentFamily": "",
     "description": "High quality perfume bottle, fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "",
-    "longevity": "",
-    "bestSeller": false,
-    "newArrival": false
+    "inStock": true
   },
   {
     "id": "empty-bottle-9",
@@ -424,6 +953,11 @@
     "name": "LV bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "100 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 400,
     "oldPrice": 450,
     "images": [
@@ -433,12 +967,42 @@
     "scentFamily": "",
     "description": "100 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "100 ML",
+    "inStock": true
+  },
+  {
+    "id": "ijlal-mushk-mahal",
+    "slug": "ijlal-mushk-mahal",
+    "name": "Ijlal – Mushk Mahal",
+    "urduName": "اجلال",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 800,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/19th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 200
+      },
+      {
+        "label": "6ml",
+        "price": 400
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 800
+      }
+    ],
+    "scentFamily": "citrus, woody, aromatic, spicy",
+    "description": "ایک نفیس اور دلکش مردانہ خوشبو، جس میں تازہ ترش مہک، مصالحہ دار نوٹس اور لکڑی کی گرم خوشبو کا خوبصورت امتزاج ہے۔\n\nTop Notes: Lemon, Lavender, Bergamot\nMiddle Notes: Sandalwood, Patchouli, Cardamom\nBase Notes: Leather, Amber, Musk, Oakmoss",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-10",
@@ -446,6 +1010,11 @@
     "name": "Perfume bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": 280,
     "images": [
@@ -455,12 +1024,77 @@
     "scentFamily": "",
     "description": "50 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
+    "inStock": true
+  },
+  {
+    "id": "azzaro-pour-homme",
+    "slug": "azzaro-pour-homme",
+    "name": "Azzaro Pour Homme",
+    "urduName": "آزارو",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": null,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/20th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 0
+      },
+      {
+        "label": "6ml",
+        "price": 0
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 0
+      }
+    ],
+    "scentFamily": "aromatic, woody, spicy, musky",
+    "description": "ایک لازوال اور باوقار مردانہ خوشبو، جس میں فرانسیسی نفاست، تازہ خوشبودار جڑی بوٹیوں اور مصالحہ دار نوٹس کا حسین امتزاج ہے۔ اس کی گرم لکڑی، مسک اور عنبر کی مہک شخصیت کو ایک پُرکشش اور بااعتماد تاثر دیتی ہے۔\n\nTop Notes: Lavender, Lemon, Bergamot, Basil\nMiddle Notes: Vetiver, Patchouli, Cedarwood, Sandalwood\nBase Notes: Oakmoss, Leather, Amber, Musk",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "active-man-chris-adams",
+    "slug": "active-man-chris-adams",
+    "name": "Active Man – Chris Adams",
+    "urduName": "ایکٹو مین",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 600,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/21st.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 150
+      },
+      {
+        "label": "6ml",
+        "price": 300
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 600
+      }
+    ],
+    "scentFamily": "aromatic, floral, woody",
+    "description": "ایک تازہ، پُرکشش اور توانائی سے بھرپور مردانہ خوشبو، جس میں لیموں اور تازہ جڑی بوٹیوں کی مہک کے ساتھ خوشبودار پھولوں کا حسین امتزاج ہے۔ صندل، وائٹ مسک اور عنبر کے گرم نوٹس اسے ایک نفیس اور دلکش اختتام دیتے ہیں۔\n\nTop Notes: Bergamot, Herbs, Lime\nMiddle Notes: Lavender, Rose, Jasmine, Violet, Patchouli\nBase Notes: Sandalwood, Cedarwood, Teak, White Musk, Amber, Moss",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-11",
@@ -468,6 +1102,11 @@
     "name": "Perfume bottle Doir",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "100 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 300,
     "oldPrice": 350,
     "images": [
@@ -477,12 +1116,7 @@
     "scentFamily": "",
     "description": "100 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "100 ML",
-    "longevity": "",
-    "bestSeller": false,
-    "newArrival": false
+    "inStock": true
   },
   {
     "id": "empty-bottle-12",
@@ -490,6 +1124,11 @@
     "name": "Bottle perfume",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": 280,
     "images": [
@@ -499,12 +1138,42 @@
     "scentFamily": "",
     "description": "50 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
-    "longevity": "",
+    "inStock": true
+  },
+  {
+    "id": "internet-lady",
+    "slug": "internet-lady",
+    "name": "Internet Lady",
+    "urduName": "انٹرنٹی لیڈی",
+    "category": "womens-attars",
+    "audience": "women",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "Long-Lasting & Distinctive",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 600,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/22nd.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 150
+      },
+      {
+        "label": "6ml",
+        "price": 300
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 600
+      }
+    ],
+    "scentFamily": "floral, sweet",
+    "description": "ایک دلکش، نفیس اور دیرپا زنانہ خوشبو، جس کی منفرد مہک شخصیت میں خوبصورتی اور دلکشی کا احساس پیدا کرتی ہے۔ خاص طور پر ان خواتین کے لیے جو دیر تک قائم رہنے والی نمایاں خوشبو پسند کرتی ہیں۔",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-13",
@@ -512,6 +1181,11 @@
     "name": "Perfume bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 250,
     "oldPrice": 300,
     "images": [
@@ -521,12 +1195,42 @@
     "scentFamily": "",
     "description": "50 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
+    "inStock": true
+  },
+  {
+    "id": "amor-amor-cacharel",
+    "slug": "amor-amor-cacharel",
+    "name": "Amor Amor – Cacharel",
+    "urduName": "امور امور",
+    "category": "womens-attars",
+    "audience": "women",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 700,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/24th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 175
+      },
+      {
+        "label": "6ml",
+        "price": 350
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 700
+      }
+    ],
+    "scentFamily": "fruity, floral, sweet",
+    "description": "Launch Year: 2003\n\nTop Notes: بلیک کرنٹ، مالٹا، کینو، گریپ فروٹ، برگاموٹ، کیسیا\nMiddle Notes: گلاب، خوبانی، جیسمین، کنول، وادی کا کنول\nBase Notes: ونیلا، ٹونکا بین، مسک، عنبر، دیودار کی لکڑی",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-14",
@@ -534,6 +1238,11 @@
     "name": "Perfume bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "100 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 300,
     "oldPrice": 330,
     "images": [
@@ -543,12 +1252,42 @@
     "scentFamily": "",
     "description": "100 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "100 ML",
+    "inStock": true
+  },
+  {
+    "id": "escada-taj",
+    "slug": "escada-taj",
+    "name": "Escada Taj",
+    "urduName": "اسکاڈا تاج",
+    "category": "womens-attars",
+    "audience": "women",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": null,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/25th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 0
+      },
+      {
+        "label": "6ml",
+        "price": 0
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 0
+      }
+    ],
+    "scentFamily": "fruity, floral, sweet",
+    "description": "Launch Year: 2011\n\nTop Notes: آم، آڑو، سرخ مالٹا\nMiddle Notes: رسبری، اسٹار ایپل، واٹر للی، کنول\nBase Notes: ناریل، مسک، صندل",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-15",
@@ -556,6 +1295,11 @@
     "name": "Bottle perfume",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "100 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 300,
     "oldPrice": 350,
     "images": [
@@ -565,12 +1309,42 @@
     "scentFamily": "",
     "description": "100 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "100 ML",
+    "inStock": true
+  },
+  {
+    "id": "aseel-arabic",
+    "slug": "aseel-arabic",
+    "name": "Aseel Arabic",
+    "urduName": "اصیل عربی",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 900,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/27th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 225
+      },
+      {
+        "label": "6ml",
+        "price": 450
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 900
+      }
+    ],
+    "scentFamily": "oriental, woody, spicy",
+    "description": "Top Notes: زعفران، مصالحہ دار نوٹس، ترش پھلوں کی مہک\nMiddle Notes: عود، گلاب اور گرم مصالحہ دار مہک\nBase Notes: مسک، عنبر اور لکڑی کی خوشبو",
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "empty-bottle-16",
@@ -578,6 +1352,11 @@
     "name": "Bottle",
     "urduName": "",
     "category": "empty-bottles",
+    "audience": "",
+    "size": "50 ML",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": false,
     "price": 450,
     "oldPrice": 500,
     "images": [
@@ -587,187 +1366,496 @@
     "scentFamily": "",
     "description": "50 ML High quality perfume bottle, long lasting fragrance",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "50 ML",
-    "longevity": "",
-    "bestSeller": false,
-    "newArrival": false
+    "inStock": true
   },
   {
-    "id": "allother-1",
-    "slug": "allother-1",
-    "name": "Rakan",
-    "urduName": "راکان",
-    "category": "attars",
-    "price": 600,
-    "oldPrice": 700,
+    "id": "emirage",
+    "slug": "emirage",
+    "name": "EMIRAGE",
+    "urduName": "ایمرج دبئی",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 500,
+    "oldPrice": null,
     "images": [
-      "/images/products/allotherproducts/1st.jpg"
+      "/images/products/attars/28th.jpg"
     ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": true,
-    "inStock": true,
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 125
+      },
+      {
+        "label": "6ml",
+        "price": 250
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 500
+      }
+    ],
+    "scentFamily": "floral, fruity, woody, musky",
+    "description": "ایک نفیس اور دلکش خوشبو، جس میں پھلوں کی تازگی، پھولوں کی نزاکت اور لکڑی و مسک کی نرم مہک کا حسین امتزاج ہے۔\n\nTop Notes: برگاموٹ، بلیک کرنٹ اور تازہ الڈیہائیڈز\nMiddle Notes: گلاب، پیونی اور آئرس\nBase Notes: دیودار کی لکڑی، عنبر اور سفید مسک",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "al-badr",
+    "slug": "al-badr",
+    "name": "AL BADR",
+    "urduName": "البدر",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "Long-Lasting & Strong Projection",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 2100,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/29th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 525
+      },
+      {
+        "label": "6ml",
+        "price": 1050
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 2100
+      }
+    ],
+    "scentFamily": "oud, oriental, woody",
+    "description": "انفار کا ایک شاندار اور پُراثر عطر، جس میں عود کی شاہانہ مہک، گلاب کی نفاست اور مسک کی دلکشی شامل ہے۔ بہترین دیرپا خوشبو اور نمایاں پروجیکشن کے شوقین افراد کے لیے ایک خاص انتخاب۔\n\nTop Notes: عود اور گرم عنبر\nMiddle Notes: گلاب اور دیودار کی لکڑی\nBase Notes: سفید مسک اور خالص عود",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "lily-water",
+    "slug": "lily-water",
+    "name": "LILY WATER",
+    "urduName": "لیلی واٹر",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 600,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/32nd.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 150
+      },
+      {
+        "label": "6ml",
+        "price": 300
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 600
+      }
+    ],
+    "scentFamily": "fresh, floral, musky",
+    "description": "ایک دلکش اور نفیس خوشبو، جس میں پھولوں کی نرمی، تازگی اور مسک کی دلکش مہک کا حسین امتزاج ہے۔\n\nTop Notes: ترش پھلوں کی تازگی\nMiddle Notes: گلاب، جیسمین اور پھولوں کی مہک\nBase Notes: سفید مسک اور عنبر",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "aventus-creed",
+    "slug": "aventus-creed",
+    "name": "AVENTUS – CREED",
+    "urduName": "ایوینٹس کریڈ",
+    "category": "mens-attars",
     "audience": "men",
-    "size": "",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": true
+    "newArrival": true,
+    "price": 1700,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/33rd.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 425
+      },
+      {
+        "label": "6ml",
+        "price": 850
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 1700
+      }
+    ],
+    "scentFamily": "fruity, fresh, woody",
+    "description": "ایک شاہانہ اور پُرکشش خوشبو، جس میں انناس کی دلکش مٹھاس، ترش پھلوں کی تازگی اور دھوئیں جیسی لکڑی کی گہری مہک کا حسین امتزاج ہے۔\n\nTop Notes: برگاموٹ، سسلی لیموں اور بلیک کرنٹ\nMiddle Notes: انناس، پنک پیپر اور جیسمین\nBase Notes: برچ ووڈ، پیچولی اور مسک",
+    "featured": false,
+    "inStock": true
   },
   {
-    "id": "allother-3",
-    "slug": "allother-3",
-    "name": "Shamsha Super",
-    "urduName": "شمشہ سپر",
-    "category": "attars",
-    "price": 600,
-    "oldPrice": 700,
-    "images": [
-      "/images/products/allotherproducts/3rd.jpg"
-    ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "",
-    "longevity": "",
-    "bestSeller": false,
-    "newArrival": true
-  },
-  {
-    "id": "allother-4",
-    "slug": "allother-4",
-    "name": "Heaven",
-    "urduName": "ہیون",
-    "category": "attars",
-    "price": 400,
-    "oldPrice": 500,
-    "images": [
-      "/images/products/allotherproducts/4th.jpg"
-    ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": false,
-    "inStock": true,
+    "id": "allure-homme-sport",
+    "slug": "allure-homme-sport",
+    "name": "ALLURE HOMME SPORT",
+    "urduName": "الور ہوم اسپورٹس",
+    "category": "unisex-attars",
     "audience": "unisex",
-    "size": "",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
-  },
-  {
-    "id": "allother-7",
-    "slug": "allother-7",
-    "name": "Blue Ajmal",
-    "urduName": "بلیو اجمل",
-    "category": "attars",
-    "price": 1600,
-    "oldPrice": 1700,
+    "newArrival": true,
+    "price": 700,
+    "oldPrice": null,
     "images": [
-      "/images/products/allotherproducts/7th.jpg"
+      "/images/products/attars/34th.jpg"
     ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": true,
-    "inStock": true,
-    "audience": "",
-    "size": "",
-    "longevity": "",
-    "bestSeller": false,
-    "newArrival": true
-  },
-  {
-    "id": "allother-8",
-    "slug": "allother-8",
-    "name": "Gulab Dubai",
-    "urduName": "گلاب دبئی",
-    "category": "attars",
-    "price": 400,
-    "oldPrice": 500,
-    "images": [
-      "/images/products/allotherproducts/8th.jpg"
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 175
+      },
+      {
+        "label": "6ml",
+        "price": 350
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 700
+      }
     ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
+    "scentFamily": "fresh, woody, citrus",
+    "description": "ایک نفیس، تازہ اور دلکش خوشبو، جس میں ترش پھلوں کی تازگی، لکڑی کی خوبصورتی اور مسک کی نرم مہک کا حسین امتزاج ہے۔\n\nTop Notes: مالٹا اور ترش پھلوں کی تازگی\nMiddle Notes: دیودار کی لکڑی\nBase Notes: ٹونکا بین اور سفید مسک",
     "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "",
-    "longevity": "",
-    "bestSeller": false,
-    "newArrival": false
+    "inStock": true
   },
   {
-    "id": "allother-9",
-    "slug": "allother-9",
-    "name": "Safita Al-Arab",
-    "urduName": "سفیتہ العرب",
-    "category": "attars",
-    "price": 1000,
-    "oldPrice": 1100,
-    "images": [
-      "/images/products/allotherproducts/9th.jpg"
-    ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": false,
-    "inStock": true,
-    "audience": "",
-    "size": "",
+    "id": "ajmal-shadow",
+    "slug": "ajmal-shadow",
+    "name": "AJMAL SHADOW",
+    "urduName": "اجمل شیڈو",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 700,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/35th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 175
+      },
+      {
+        "label": "6ml",
+        "price": 350
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 700
+      }
+    ],
+    "scentFamily": "fresh, spicy, woody",
+    "description": "ایک نفیس اور پُرکشش خوشبو، جس میں تازہ مصالحہ دار نوٹس، خوشبودار جڑی بوٹیوں اور لکڑی و مسک کی گرم مہک کا حسین امتزاج ہے۔\n\nTop Notes: برگاموٹ، الائچی اور پائمنٹو لیف\nMiddle Notes: کلیری سیج اور لوبان\nBase Notes: صندل کی لکڑی اور مسک",
+    "featured": false,
+    "inStock": true
   },
   {
-    "id": "allother-10",
-    "slug": "allother-10",
-    "name": "Chanel 5",
-    "urduName": "چائیل 5",
-    "category": "attars",
-    "price": 400,
-    "oldPrice": 500,
+    "id": "bakhoor-khas",
+    "slug": "bakhoor-khas",
+    "name": "BAKHOOR KHAS",
+    "urduName": "البخور خاص",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 1100,
+    "oldPrice": null,
     "images": [
-      "/images/products/allotherproducts/10th.jpg"
+      "/images/products/attars/36th.jpg"
     ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 275
+      },
+      {
+        "label": "6ml",
+        "price": 550
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 1100
+      }
+    ],
+    "scentFamily": "sweet, musky, woody, oud",
+    "description": "ایک دلکش عربی عطر، جس میں ہلکی مٹھاس، مسک کی نرمی اور بخور و لکڑی کی گہری مہک کا خوبصورت امتزاج ہے۔\n\nTop Notes: ہلکی مٹھاس اور مسکی مہک\nMiddle Notes: بخور اور گرم مصالحہ دار نوٹس\nBase Notes: لکڑی، عود اور نرم مسک",
     "featured": false,
-    "inStock": true,
+    "inStock": true
+  },
+  {
+    "id": "afshan-by-rasasi",
+    "slug": "afshan-by-rasasi",
+    "name": "Afshan by Rasasi",
+    "urduName": "افشاں – رساسی",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "دیرپا خوشبو",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 700,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/41st.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 175
+      },
+      {
+        "label": "6ml",
+        "price": 350
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 700
+      }
+    ],
+    "scentFamily": "oriental, floral, spicy",
+    "description": "رساسی کا ایک کلاسک اور نفیس اورینٹل پرفیوم، جس میں پھولوں کی دلکش مہک، زعفران اور گرم مصالحہ دار نوٹس کا حسین امتزاج ملتا ہے۔ عنبر، مسک اور ووڈی نوٹس اس کی خوشبو کو گہرائی، گرمجوشی اور ایک منفرد پہچان عطا کرتے ہیں۔\n\nTop Notes: پھولوں کی مہک، زعفران، گرین نوٹس\nMiddle Notes: یلانگ یلانگ، گلاب، اسپائسی نوٹس\nBase Notes: مسک، عنبر، ووڈی نوٹس، دیودار\nBest For: تمام موسموں کے لیے",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "chastity-by-rasasi",
+    "slug": "chastity-by-rasasi",
+    "name": "Chastity by Rasasi",
+    "urduName": "چیسٹٹی – رساسی",
+    "category": "womens-attars",
     "audience": "women",
-    "size": "",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": 700,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/42nd.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 175
+      },
+      {
+        "label": "6ml",
+        "price": 350
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 700
+      }
+    ],
+    "scentFamily": "floral, fresh, musky",
+    "description": "رساسی کا ایک نفیس، تازہ اور دلکش پرفیوم، جس میں لیموں، آبی اور گرین نوٹس کے ساتھ جیسمین، گلاب اور اورنج فلاور کی خوبصورت مہک شامل ہے۔ مسک کے نرم بیس نوٹس اس کی خوشبو کو صاف ستھرا اور دلنشین انداز عطا کرتے ہیں۔\n\nTop Notes: Green Notes, Water Notes, Amalfi Lemon\nMiddle Notes: Jasmine, Orange Flower, Rose\nBase Notes: Musk\nBest For: بہار اور گرمیوں کے لیے بہترین",
+    "featured": false,
+    "inStock": true
   },
   {
-    "id": "allother-15",
-    "slug": "allother-15",
-    "name": "Shadha",
-    "urduName": "شادھا",
-    "category": "attars",
-    "price": 600,
-    "oldPrice": 700,
-    "images": [
-      "/images/products/allotherproducts/15th.jpg"
-    ],
-    "sizes": [],
-    "scentFamily": "",
-    "description": "",
-    "featured": false,
-    "inStock": true,
-    "audience": "unisex",
-    "size": "",
+    "id": "leau-dissey-by-issey-miyake",
+    "slug": "leau-dissey-by-issey-miyake",
+    "name": "L’Eau d’Issey by Issey Miyake",
+    "urduName": "ایزی میکی وومین",
+    "category": "womens-attars",
+    "audience": "women",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
     "longevity": "",
     "bestSeller": false,
-    "newArrival": false
+    "newArrival": true,
+    "price": null,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/43rd.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 0
+      },
+      {
+        "label": "6ml",
+        "price": 0
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 0
+      }
+    ],
+    "scentFamily": "floral, fresh",
+    "description": "ازے میاکے کا ایک خوبصورت اور کلاسک زنانہ پرفیوم، جس میں تازہ آبی مہک، لوٹس اور گلاب کے ساتھ سفید پھولوں کی نفیس خوشبو شامل ہے۔ صندل، عنبر اور وائٹ مسک کے بیس نوٹس اسے ایک نرم، دلکش اور پُرسکون خوشبو عطا کرتے ہیں۔\n\nTop Notes: Lotus, Rose, Fresh Aquatic Notes\nMiddle Notes: Lily, White Flowers, Peony\nBase Notes: Sandalwood, Cedarwood, Amber, White Musk\nBest For: بہار اور گرمیوں کے لیے موزوں",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "alf-zahra",
+    "slug": "alf-zahra",
+    "name": "Alf Zahra",
+    "urduName": "الف زہرہ",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 600,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/45th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 150
+      },
+      {
+        "label": "6ml",
+        "price": 300
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 600
+      }
+    ],
+    "scentFamily": "floral, woody, musky",
+    "description": "ایک نفیس اور دلکش یونیسیکس خوشبو، جس میں پھولوں کی خوبصورت مہک، ہلکے مسالوں اور مسکی ووڈی نوٹس کا امتزاج پایا جاتا ہے۔ گلاب، جیسمین اور آئرس کی دلنشین مہک اسے ایک شاندار فلورل انداز دیتی ہے، جبکہ صندل، پیچولی اور مسک اس کی خوشبو کو گہرائی اور منفرد پہچان عطا کرتے ہیں۔\n\nTop Notes: اینجلیکا روٹ، دھنیا، الڈیہائیڈز اور اورنج بلاسم\nMiddle Notes: جیرینیم، آئرس، جیسمین، للی آف دی ویلی اور گلاب\nBase Notes: موس، سیویٹ، مسک، پیچولی، صندل اور ویٹیور",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "joop-nightflight",
+    "slug": "joop-nightflight",
+    "name": "Joop! Nightflight",
+    "urduName": "نائٹ فلائٹ",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 500,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/46th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 125
+      },
+      {
+        "label": "6ml",
+        "price": 250
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 500
+      }
+    ],
+    "scentFamily": "fresh, fruity, citrus, woody",
+    "description": "ایک دلکش اور نفیس مردانہ خوشبو، جس کا آغاز انناس، لیموں اور برگاموٹ کی تازگی سے ہوتا ہے۔ درمیان میں جیسمین، گلاب اور دیگر پھولوں کی نرم مہک اسے خوبصورت توازن دیتی ہے، جبکہ بادام، ٹونکا بین، مسک، صندل اور عنبر اس کے اختتام کو گرم، نرم اور پُرکشش بناتے ہیں۔\n\nTop Notes: انناس، لیونڈر، لیموں، برگاموٹ، سبز نوٹس، جونیپر اور لائم\nMiddle Notes: جیسمین، گلاب، جیرینیم، للی آف دی ویلی، برازیلین روز وُڈ اور ووڈرف\nBase Notes: بادام، ٹونکا بین، مسک، صندل اور عنبر\nBest For: بہار اور گرمی",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "everyone-creation-lamis",
+    "slug": "everyone-creation-lamis",
+    "name": "Everyone – Creation Lamis",
+    "urduName": "ایوری ون",
+    "category": "unisex-attars",
+    "audience": "unisex",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 600,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/47th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 150
+      },
+      {
+        "label": "6ml",
+        "price": 300
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 600
+      }
+    ],
+    "scentFamily": "fresh, citrus, green",
+    "description": "ایک تازہ دم اور دلکش یونیسیکس خوشبو، جس میں برگاموٹ کی ترش و تازہ مہک، انناس کی خوشگوار مٹھاس اور گرین ٹی کا صاف ستھرا احساس شامل ہے۔ اس کا ہلکا پھلکا اور متوازن انداز روزمرہ استعمال کے لیے ایک بہترین انتخاب ہے۔\n\nTop Notes: برگاموٹ\nMiddle Notes: انناس\nBase Notes: گرین ٹی",
+    "featured": false,
+    "inStock": true
+  },
+  {
+    "id": "steel",
+    "slug": "steel",
+    "name": "Steel",
+    "urduName": "اسٹیل",
+    "category": "mens-attars",
+    "audience": "men",
+    "size": "3ml / 6ml / 12ml (1 Tola)",
+    "longevity": "",
+    "bestSeller": false,
+    "newArrival": true,
+    "price": 500,
+    "oldPrice": null,
+    "images": [
+      "/images/products/attars/48th.jpg"
+    ],
+    "sizes": [
+      {
+        "label": "3ml",
+        "price": 125
+      },
+      {
+        "label": "6ml",
+        "price": 250
+      },
+      {
+        "label": "12ml (1 Tola)",
+        "price": 500
+      }
+    ],
+    "scentFamily": "fresh, spicy, woody",
+    "description": "ایک جدید اور پُرکشش مردانہ خوشبو، جس میں برگاموٹ اور کالی مرچ کی تازگی کے ساتھ خوشبودار جڑی بوٹیوں اور مسالوں کا خوبصورت امتزاج پایا جاتا ہے۔ اس کے ووڈی اور عنبری نوٹس خوشبو کو گہرائی، وقار اور ایک منفرد پہچان عطا کرتے ہیں۔\n\nTop Notes: برگاموٹ اور کالی مرچ\nMiddle Notes: جیرینیم، لیونڈر، سچوان پیپر، پنک پیپر، ایلیمی، ویٹیور اور پیچولی\nBase Notes: سیڈر وُڈ، لیبڈینم اور امبروکسن",
+    "featured": false,
+    "inStock": true
   }
 ]
