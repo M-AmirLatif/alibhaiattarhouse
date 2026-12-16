@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BRAND } from "@/lib/brand";
-import { BackButton } from "@/components/BackButton";
+import { PageHero } from "@/components/PageHero";
 import { useLanguage } from "@/components/LanguageContext";
 
 export function AboutContent() {
@@ -12,23 +12,19 @@ export function AboutContent() {
   const isUr = lang === "ur";
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
-      <div>
-        <BackButton fallbackHref="/" label={isUr ? "واپس" : "Back"} />
-      </div>
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <p className="text-[11px] uppercase tracking-[0.24em] text-gold-deep">
-          {isUr ? `${BRAND.trustedSince} سے قابلِ اعتماد` : `Trusted Since ${BRAND.trustedSince}`}
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl text-espresso font-semibold uppercase tracking-wide">
-          {isUr ? `${BRAND.urduName} کے بارے میں` : `About ${BRAND.name}`}
-        </h1>
-        <p className="text-sm sm:text-base text-umber leading-relaxed">
-          {isUr
+    <div>
+      <PageHero
+        eyebrow={isUr ? `${BRAND.trustedSince} سے قابلِ اعتماد` : `Trusted Since ${BRAND.trustedSince}`}
+        title={isUr ? `${BRAND.urduName} کے بارے میں` : `About ${BRAND.name}`}
+        description={
+          isUr
             ? "لاہور روڈ، رائیونڈ میں واقع ایک روایتی عطر اور پرفیوم ہاؤس — مناسب قیمتوں، خالص خوشبوؤں اور بہترین کسٹمر سروس کے لیے معروف۔"
-            : `A traditional attar and perfume house on ${BRAND.address}, built on honest pricing, original fragrances, and attentive customer care.`}
-        </p>
-      </div>
+            : `A traditional attar and perfume house on ${BRAND.address}, built on honest pricing, original fragrances, and attentive customer care.`
+        }
+        image="/images/products/attars/attar3.jpg"
+        backHref="/"
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div className="relative h-[380px] sm:h-[440px]">
@@ -87,6 +83,7 @@ export function AboutContent() {
           </div>
         </div>
       </div>
+      </div>
     </div>
   );
 }
@@ -98,23 +95,19 @@ export function ContactContent() {
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
-      <div>
-        <BackButton fallbackHref="/" label={isUr ? "واپس" : "Back"} />
-      </div>
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <p className="text-[11px] uppercase tracking-[0.24em] text-gold-deep">
-          {isUr ? "دکان یا واٹس ایپ" : "Visit or Message"}
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl text-espresso font-semibold uppercase tracking-wide">
-          {isUr ? "رابطہ کریں" : "Contact Us"}
-        </h1>
-        <p className="text-sm text-umber">
-          {isUr
+    <div>
+      <PageHero
+        eyebrow={isUr ? "دکان یا واٹس ایپ" : "Visit or Message"}
+        title={isUr ? "رابطہ کریں" : "Contact Us"}
+        description={
+          isUr
             ? "رائیونڈ میں ہماری دکان پر تشریف لائیں یا واٹس ایپ پر ملک بھر سے آرڈر کریں۔"
-            : "We welcome walk-in visitors in Raiwind and nationwide orders via WhatsApp."}
-        </p>
-      </div>
+            : "We welcome walk-in visitors in Raiwind and nationwide orders via WhatsApp."
+        }
+        image="/images/products/attars/attar1.jpg"
+        backHref="/"
+      />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="bg-alabaster border border-warm-border p-8 space-y-6">
@@ -183,6 +176,7 @@ export function ContactContent() {
           />
         </div>
       </div>
+      </div>
     </div>
   );
 }
@@ -238,18 +232,14 @@ export function FaqsContent() {
       ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
-      <div>
-        <BackButton fallbackHref="/" label={isUr ? "واپس" : "Back"} />
-      </div>
-      <div className="text-center space-y-3">
-        <p className="text-[11px] uppercase tracking-[0.24em] text-gold-deep">
-          {isUr ? "مدد مرکز" : "Help Center"}
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl text-espresso font-semibold uppercase tracking-wide">
-          {isUr ? "اکثر پوچھے گئے سوالات" : "Frequently Asked Questions"}
-        </h1>
-      </div>
+    <div>
+      <PageHero
+        eyebrow={isUr ? "مدد مرکز" : "Help Center"}
+        title={isUr ? "اکثر پوچھے گئے سوالات" : "Frequently Asked Questions"}
+        image="/images/products/oud/oud1.1.jpg"
+        backHref="/"
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
 
       <div className="space-y-4">
         {faqs.map((item) => (
@@ -261,6 +251,7 @@ export function FaqsContent() {
           </div>
         ))}
       </div>
+      </div>
     </div>
   );
 }
@@ -270,18 +261,14 @@ export function DeliveryReturnsContent() {
   const isUr = lang === "ur";
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
-      <div>
-        <BackButton fallbackHref="/" label={isUr ? "واپس" : "Back"} />
-      </div>
-      <div className="text-center space-y-3">
-        <p className="text-[11px] uppercase tracking-[0.24em] text-gold-deep">
-          {isUr ? "شپنگ پالیسی" : "Shipping Policy"}
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl text-espresso font-semibold uppercase tracking-wide">
-          {isUr ? "ڈیلیوری اور واپسی" : "Delivery & Returns"}
-        </h1>
-      </div>
+    <div>
+      <PageHero
+        eyebrow={isUr ? "شپنگ پالیسی" : "Shipping Policy"}
+        title={isUr ? "ڈیلیوری اور واپسی" : "Delivery & Returns"}
+        image="/images/products/empty-bottles/bottle1.jpg"
+        backHref="/"
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
 
       <div className="bg-alabaster border border-warm-border p-8 space-y-6 text-sm text-umber leading-relaxed">
         <section className="space-y-2">
@@ -317,6 +304,7 @@ export function DeliveryReturnsContent() {
           </p>
         </section>
       </div>
+      </div>
     </div>
   );
 }
@@ -326,18 +314,14 @@ export function PrivacyTermsContent() {
   const isUr = lang === "ur";
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
-      <div>
-        <BackButton fallbackHref="/" label={isUr ? "واپس" : "Back"} />
-      </div>
-      <div className="text-center space-y-3">
-        <p className="text-[11px] uppercase tracking-[0.24em] text-gold-deep">
-          {isUr ? "پالیسیاں" : "Policies"}
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl text-espresso font-semibold uppercase tracking-wide">
-          {isUr ? "پرائیویسی اور شرائط" : "Privacy & Terms"}
-        </h1>
-      </div>
+    <div>
+      <PageHero
+        eyebrow={isUr ? "پالیسیاں" : "Policies"}
+        title={isUr ? "پرائیویسی اور شرائط" : "Privacy & Terms"}
+        image="/images/products/attars/attar2.jpg"
+        backHref="/"
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
 
       <div className="bg-alabaster border border-warm-border p-8 space-y-6 text-sm text-umber leading-relaxed">
         <section className="space-y-2">
@@ -361,6 +345,7 @@ export function PrivacyTermsContent() {
               : `All prices are listed in Pakistani Rupees (PKR). Orders placed via WhatsApp are confirmed directly with ${BRAND.name} (${BRAND.phoneDisplay}) prior to dispatch.`}
           </p>
         </section>
+      </div>
       </div>
     </div>
   );

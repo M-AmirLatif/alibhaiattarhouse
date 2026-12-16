@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { type CategorySlug } from "@/lib/brand";
 import { fetchAllProducts, getCategoryInfo, matchesCategory } from "@/lib/products";
 import { ShopCatalog } from "@/components/ShopCatalog";
-import { BackButton } from "@/components/BackButton";
+import { getHeroImageForCategory, PageHero } from "@/components/PageHero";
 
 export const dynamic = "force-dynamic";
 
@@ -28,23 +28,20 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
 
   const allProducts = await fetchAllProducts();
   const items = allProducts.filter((p) => matchesCategory(p, info.slug));
+  const heroImage = getHeroImageForCategory(info.slug, items[0]?.images?.[0]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-      <div className="mb-6">
-        <BackButton fallbackHref="/shop" />
+    <div>
+      <PageHero
+        title={info.name}
+        urduSubtitle={info.urduName}
+        description={info.description}
+        image={heroImage}
+        backHref="/shop"
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <ShopCatalog products={items} fixedCategory={info.slug as CategorySlug} />
       </div>
-      <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-        <p className="font-urdu text-xl text-gold-deep" dir="rtl">
-          {info.urduName}
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl text-espresso font-semibold uppercase tracking-wide">
-          {info.name}
-        </h1>
-        <p className="text-sm text-umber">{info.description}</p>
-      </div>
-
-      <ShopCatalog products={items} fixedCategory={info.slug as CategorySlug} />
     </div>
   );
 }
