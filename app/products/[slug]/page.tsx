@@ -76,7 +76,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
@@ -87,7 +87,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <ProductDetailView product={product} />
 
       {related.length > 0 && (
-        <section className="pt-12 border-t border-warm-border">
+        <section className="pt-8 sm:pt-12 border-t border-warm-border">
           <h2 className="font-serif-display text-2xl sm:text-3xl text-espresso font-semibold uppercase tracking-wide text-center mb-8">
             More From This Collection
           </h2>

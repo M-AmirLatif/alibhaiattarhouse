@@ -213,7 +213,7 @@ export function CartDrawer() {
               </div>
 
               {/* WhatsApp Advance Payment Checkout Form */}
-              <form onSubmit={handleCheckout} className="space-y-3 border-t border-warm-border pt-5">
+              <form onSubmit={handleCheckout} className="space-y-3 border-t border-warm-border pt-5 pb-2">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-xs uppercase tracking-[0.14em] font-semibold text-espresso">
                     {t("advancePaymentTitle")}
@@ -268,7 +268,7 @@ export function CartDrawer() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-4 bg-[#1e7e48] hover:bg-[#166337] text-white text-[11px] sm:text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2.5 text-center leading-snug transition-colors"
+                  className="w-full py-3.5 px-3 sm:px-4 bg-[#1e7e48] hover:bg-[#166337] text-white text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.12em] font-semibold flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>{t("placeOrderWhatsapp")}</span>
