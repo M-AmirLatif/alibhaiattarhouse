@@ -142,15 +142,15 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
   return (
     <>
       <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-warm-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           {/* Top Row: Hamburger/Browse (left) | Centered Bilingual Logo | Language + Cart (right) */}
-          <div className="flex items-center justify-between gap-2 h-16 sm:h-20 md:h-24">
+          <div className="flex items-center justify-between gap-1.5 sm:gap-2 h-16 sm:h-20 md:h-24">
             <div className="flex items-center gap-2 sm:gap-3 md:w-44 shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open menu"
-                className="md:hidden p-1.5 -ml-1.5 text-espresso hover:text-gold-deep transition-colors"
+                className="md:hidden p-1 -ml-1 text-espresso hover:text-gold-deep transition-colors"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -175,26 +175,26 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
 
             <Link
               href="/"
-              className="flex items-center gap-2 sm:gap-3 group min-w-0"
+              className="flex items-center gap-1.5 sm:gap-3 group min-w-0"
               aria-label={`${BRAND.name} Home`}
             >
-              <div className="w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 relative shrink-0">
+              <div className="w-9 h-9 sm:w-14 sm:h-14 md:w-16 md:h-16 relative shrink-0">
                 <Image
                   src={BRAND.logoPath}
                   alt={`${BRAND.name} ${BRAND.urduName}`}
                   fill
-                  sizes="(max-width: 640px) 44px, (max-width: 768px) 56px, 64px"
+                  sizes="(max-width: 640px) 36px, (max-width: 768px) 56px, 64px"
                   quality={100}
                   className="object-contain"
                   priority
                 />
               </div>
               <div className="text-left min-w-0">
-                <span className="block font-serif-display text-xs sm:text-lg md:text-2xl tracking-[0.1em] sm:tracking-[0.18em] font-semibold text-espresso group-hover:text-gold-deep transition-colors uppercase truncate">
+                <span className="block font-serif-display text-[11px] sm:text-lg md:text-2xl tracking-[0.03em] sm:tracking-[0.18em] font-semibold text-espresso group-hover:text-gold-deep transition-colors uppercase whitespace-nowrap">
                   {BRAND.shortName} {BRAND.subtitle}
                 </span>
                 <span
-                  className="inline-block font-urdu text-[11px] sm:text-sm text-gold-deep leading-tight truncate"
+                  className="inline-block font-urdu text-[11px] sm:text-sm text-gold-deep leading-tight"
                   dir="rtl"
                 >
                   {BRAND.urduName}
@@ -202,12 +202,12 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
               </div>
             </Link>
 
-            <div className="flex items-center justify-end gap-1.5 sm:gap-3 md:w-44 shrink-0">
+            <div className="flex items-center justify-end gap-1 sm:gap-3 md:w-44 shrink-0">
               <button
                 type="button"
                 onClick={toggleLang}
                 aria-label="Switch language between English and Urdu"
-                className="md:hidden inline-flex items-center gap-1 px-2 py-1 border border-warm-border bg-alabaster text-[10px] font-semibold text-espresso"
+                className="md:hidden inline-flex items-center gap-1 px-1.5 py-1 border border-warm-border bg-alabaster text-[10px] font-semibold text-espresso"
               >
                 <span>{lang === "en" ? "اردو" : "EN"}</span>
               </button>
@@ -216,7 +216,7 @@ export function Header({ showScentQuiz = false }: HeaderProps) {
                   type="button"
                   onClick={openCart}
                   aria-label={`Open cart with ${itemCount} items`}
-                  className="relative inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-espresso hover:text-gold-deep transition-colors p-1.5 sm:p-2 -mr-1.5 sm:-mr-2"
+                  className="relative inline-flex items-center gap-1 sm:gap-2 text-xs uppercase tracking-[0.14em] text-espresso hover:text-gold-deep transition-colors p-1 sm:p-2 -mr-1 sm:-mr-2"
                 >
                   <ShoppingBag className="w-5 h-5" />
                   <span className="hidden sm:inline">{t("cart")}</span>
