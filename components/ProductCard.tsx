@@ -128,12 +128,6 @@ export function ProductCard({ product }: ProductCardProps) {
           </p>
         )}
 
-        {product.longevity && (
-          <p className="text-[11px] text-gold-deep uppercase tracking-wider">
-            {t("longevity")}: {product.longevity}
-          </p>
-        )}
-
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-umber">
           {activeOldPrice !== null && (
             <span className="line-through text-umber/65">{formatPKR(activeOldPrice)}</span>
