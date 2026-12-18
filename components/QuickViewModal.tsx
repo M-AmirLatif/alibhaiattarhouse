@@ -6,7 +6,12 @@ import Image from "next/image";
 import { X, ShoppingBag, Gift, ArrowLeft, Edit3 } from "lucide-react";
 import { useCart } from "@/components/CartContext";
 import { useAdminMode } from "@/components/AdminModeContext";
-import { formatPKR, getDiscountPercent } from "@/lib/products";
+import {
+  formatPKR,
+  formatScentFamilyLabels,
+  getDiscountPercent,
+  parseFragranceDescription,
+} from "@/lib/products";
 import { BRAND } from "@/lib/brand";
 import { ProductCornerLogo } from "@/components/ProductCornerLogo";
 
@@ -23,10 +28,13 @@ export function QuickViewModal() {
 
   useEffect(() => {
     if (!quickViewProduct) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
     };
   }, [quickViewProduct]);
 
@@ -67,7 +75,7 @@ export function QuickViewModal() {
         role="dialog"
         aria-modal="true"
         aria-label={quickViewProduct.name}
-        className="relative z-10 w-full max-w-3xl bg-alabaster border border-warm-border shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2"
+        className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain bg-alabaster border border-warm-border shadow-2xl grid grid-cols-1 md:grid-cols-2"
       >
         <button
           type="button"
@@ -148,14 +156,66 @@ export function QuickViewModal() {
               )}
             </div>
 
-            {quickViewProduct.description && (
-              <p
-                className="text-sm text-umber leading-relaxed pt-1 whitespace-pre-line max-h-36 overflow-y-auto"
-                dir="auto"
-              >
-                {quickViewProduct.description}
-              </p>
-            )}
+            {(() => {
+              const scentLabels = formatScentFamilyLabels(quickViewProduct.scentFamily);
+              const parsed = parseFragranceDescription(quickViewProduct.description);
+              const hasNotes =
+                parsed.topNotes || parsed.middleNotes || parsed.baseNotes || parsed.bestFor;
+              return (
+                <div className="space-y-2.5 pt-1">
+                  {scentLabels.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {scentLabels.map((label) => (
+                        <span
+                          key={label}
+                          className="text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 bg-ivory border border-gold/40 text-gold-deep font-medium"
+                        >
+                          {label}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {parsed.story && (
+                    <p
+                      className="text-sm text-umber leading-relaxed whitespace-pre-line max-h-28 overflow-y-auto"
+                      dir="auto"
+                    >
+                      {parsed.story}
+                    </p>
+                  )}
+
+                  {hasNotes && (
+                    <div className="border border-warm-border bg-ivory p-3 space-y-1.5 text-xs">
+                      {parsed.topNotes && (
+                        <div className="flex flex-wrap gap-x-1.5">
+                          <span className="font-semibold text-espresso shrink-0">Top Notes:</span>
+                          <span className="text-umber" dir="auto">{parsed.topNotes}</span>
+                        </div>
+                      )}
+                      {parsed.middleNotes && (
+                        <div className="flex flex-wrap gap-x-1.5">
+                          <span className="font-semibold text-espresso shrink-0">Middle Notes:</span>
+                          <span className="text-umber" dir="auto">{parsed.middleNotes}</span>
+                        </div>
+                      )}
+                      {parsed.baseNotes && (
+                        <div className="flex flex-wrap gap-x-1.5">
+                          <span className="font-semibold text-espresso shrink-0">Base Notes:</span>
+                          <span className="text-umber" dir="auto">{parsed.baseNotes}</span>
+                        </div>
+                      )}
+                      {parsed.bestFor && (
+                        <div className="flex flex-wrap gap-x-1.5 pt-1 border-t border-warm-border/60">
+                          <span className="font-semibold text-espresso shrink-0">Best For:</span>
+                          <span className="text-umber" dir="auto">{parsed.bestFor}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             {hasSizes && (
               <div className="pt-2">

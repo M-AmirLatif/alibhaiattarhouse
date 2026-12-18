@@ -111,7 +111,7 @@ export function CartDrawer() {
           </span>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 py-5 space-y-6">
           {items.length === 0 ? (
             <div className="text-center py-16 space-y-3">
               <ShoppingBag className="w-10 h-10 text-umber/50 mx-auto" />
@@ -214,14 +214,14 @@ export function CartDrawer() {
 
               {/* WhatsApp Advance Payment Checkout Form */}
               <form onSubmit={handleCheckout} className="space-y-3 border-t border-warm-border pt-5">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xs uppercase tracking-[0.16em] font-semibold text-espresso">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-xs uppercase tracking-[0.14em] font-semibold text-espresso">
                     {t("advancePaymentTitle")}
                   </h3>
                   <button
                     type="button"
                     onClick={clearCart}
-                    className="text-[11px] text-umber hover:text-sale underline"
+                    className="text-[11px] text-umber hover:text-sale underline whitespace-nowrap shrink-0"
                   >
                     {t("clearCart")}
                   </button>
@@ -268,9 +268,9 @@ export function CartDrawer() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.16em] font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3.5 px-4 bg-[#1e7e48] hover:bg-[#166337] text-white text-[11px] sm:text-xs uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2.5 text-center leading-snug transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>{t("placeOrderWhatsapp")}</span>
                 </button>
               </form>
