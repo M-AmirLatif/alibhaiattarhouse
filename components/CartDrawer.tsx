@@ -111,7 +111,7 @@ export function CartDrawer() {
           </span>
         </div>
 
-        <div className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 py-5 space-y-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 pt-5 pb-12 sm:pb-6 space-y-6">
           {items.length === 0 ? (
             <div className="text-center py-16 space-y-3">
               <ShoppingBag className="w-10 h-10 text-umber/50 mx-auto" />
