@@ -37,7 +37,9 @@ export function ProductCard({ product }: ProductCardProps) {
   const displaySize = defaultSize?.label || product.size || "";
   const badgeSizeLabel =
     product.sizes && product.sizes.length > 1
-      ? product.sizes.map((s) => s.label).join(" • ")
+      ? product.sizes
+          .map((s) => s.label.replace(/\s*\(1\s*Tola\)/i, "").trim())
+          .join(" • ")
       : displaySize;
   const pricedSizes = (product.sizes || []).filter((s) => s.price > 0).map((s) => s.price);
   const minSizePrice = pricedSizes.length > 1 ? Math.min(...pricedSizes) : null;

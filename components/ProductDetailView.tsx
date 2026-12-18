@@ -116,24 +116,24 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       </div>
 
       {/* Info */}
-      <div className="space-y-6 bg-alabaster border border-warm-border p-6 sm:p-10">
-        <div className="space-y-2 border-b border-warm-border pb-6">
+      <div className="space-y-4 sm:space-y-5 bg-alabaster border border-warm-border p-4 sm:p-8">
+        <div className="space-y-1.5 sm:space-y-2 border-b border-warm-border pb-4">
           <Link
             href={`/collections/${product.category}`}
             className="inline-block text-[11px] uppercase tracking-[0.22em] text-gold-deep hover:underline"
           >
             {product.category.replace("-", " ")}
           </Link>
-          <h1 className="font-serif-display text-3xl sm:text-5xl text-espresso font-semibold">
+          <h1 className="font-serif-display text-2xl sm:text-4xl text-espresso font-semibold leading-tight">
             {product.name}
           </h1>
           {product.urduName && (
-            <p className="font-urdu text-2xl text-umber" dir="rtl">
+            <p className="font-urdu text-xl sm:text-2xl text-umber" dir="rtl">
               {product.urduName}
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-lg">
+          <div className="flex flex-wrap items-center gap-2.5 pt-1 text-lg">
             {displayOldPrice !== null && (
               <span className="line-through text-umber/65 text-base">
                 {formatPKR(displayOldPrice)}
@@ -150,9 +150,9 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
 
         {/* Size & Longevity Specs */}
         {(displaySize || product.longevity) && (
-          <div className="grid grid-cols-2 gap-3 text-xs">
+          <div className={`grid gap-2.5 text-xs ${displaySize && product.longevity ? "grid-cols-2" : "grid-cols-1"}`}>
             {displaySize && (
-              <div className="border border-warm-border bg-ivory p-3 flex items-center gap-2">
+              <div className="border border-warm-border bg-ivory px-3 py-2.5 flex items-center gap-2">
                 <Ruler className="w-4 h-4 text-gold-deep shrink-0" />
                 <div>
                   <span className="block text-[10px] uppercase tracking-wider text-umber">
@@ -163,7 +163,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               </div>
             )}
             {product.longevity && (
-              <div className="border border-warm-border bg-ivory p-3 flex items-center gap-2">
+              <div className="border border-warm-border bg-ivory px-3 py-2.5 flex items-center gap-2">
                 <Clock className="w-4 h-4 text-gold-deep shrink-0" />
                 <div>
                   <span className="block text-[10px] uppercase tracking-wider text-umber">
@@ -176,6 +176,74 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           </div>
         )}
 
+        {hasSizes && (
+          <div className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.16em] text-espresso font-medium">
+              Select {t("size")}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {product.sizes.map((s, idx) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  onClick={() => setSelectedSizeIdx(idx)}
+                  className={`px-3.5 py-1.5 text-xs uppercase tracking-wider border transition-colors ${
+                    idx === selectedSizeIdx
+                      ? "bg-espresso text-gold-light border-espresso"
+                      : "bg-ivory text-espresso border-warm-border hover:border-gold-deep"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="space-y-2.5 pt-1">
+          {isAdmin ? (
+            <>
+              <Link
+                href={`/admin?edit=${encodeURIComponent(product.id)}`}
+                className="w-full py-3.5 bg-espresso hover:bg-gold-deep text-gold-light hover:text-ivory text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <Edit3 className="w-4 h-4" />
+                <span>Edit Product in Admin</span>
+              </Link>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setConfirmOpen(true)}
+                className="w-full py-3 border border-sale text-sale hover:bg-sale hover:text-white text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>{deleting ? "Deleting..." : "Delete Product"}</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <a
+                href={whatsappDirect}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>{t("orderOnWhatsapp")}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={handleAdd}
+                className="w-full py-3 bg-espresso hover:bg-gold-deep text-ivory text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>{t("addToCart")}</span>
+              </button>
+            </>
+          )}
+        </div>
+
         {(() => {
           const scentLabels = formatScentFamilyLabels(product.scentFamily);
           const parsed = parseFragranceDescription(product.description);
@@ -184,7 +252,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           return (
             <>
               {scentLabels.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 pt-1">
                   {scentLabels.map((label) => (
                     <span
                       key={label}
@@ -203,7 +271,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
               )}
 
               {hasNotes && (
-                <div className="border border-warm-border bg-ivory p-4 space-y-2.5 text-xs">
+                <div className="border border-warm-border bg-ivory p-3.5 space-y-2 text-xs">
                   <p className="text-[10px] uppercase tracking-[0.18em] font-semibold text-gold-deep">
                     Fragrance Notes
                   </p>
@@ -236,74 +304,6 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             </>
           );
         })()}
-
-        {hasSizes && (
-          <div className="space-y-2.5">
-            <p className="text-xs uppercase tracking-[0.16em] text-espresso font-medium">
-              Select {t("size")}
-            </p>
-            <div className="flex flex-wrap gap-2.5">
-              {product.sizes.map((s, idx) => (
-                <button
-                  key={s.label}
-                  type="button"
-                  onClick={() => setSelectedSizeIdx(idx)}
-                  className={`px-4 py-2 text-xs uppercase tracking-wider border transition-colors ${
-                    idx === selectedSizeIdx
-                      ? "bg-espresso text-gold-light border-espresso"
-                      : "bg-ivory text-espresso border-warm-border hover:border-gold-deep"
-                  }`}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="space-y-3 pt-2">
-          {isAdmin ? (
-            <>
-              <Link
-                href={`/admin?edit=${encodeURIComponent(product.id)}`}
-                className="w-full py-4 bg-espresso hover:bg-gold-deep text-gold-light hover:text-ivory text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
-              >
-                <Edit3 className="w-4 h-4" />
-                <span>Edit Product in Admin</span>
-              </Link>
-              <button
-                type="button"
-                disabled={deleting}
-                onClick={() => setConfirmOpen(true)}
-                className="w-full py-3.5 border border-sale text-sale hover:bg-sale hover:text-white text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
-              >
-                <Trash2 className="w-4 h-4" />
-                <span>{deleting ? "Deleting..." : "Delete Product"}</span>
-              </button>
-            </>
-          ) : (
-            <>
-              <a
-                href={whatsappDirect}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-4 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>{t("orderOnWhatsapp")}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleAdd}
-                className="w-full py-3.5 bg-espresso hover:bg-gold-deep text-ivory text-xs uppercase tracking-[0.2em] font-semibold flex items-center justify-center gap-2 transition-colors"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>{t("addToCart")}</span>
-              </button>
-            </>
-          )}
-        </div>
 
         <div className="pt-4 border-t border-warm-border space-y-2.5 text-xs text-umber">
           <div className="flex items-center gap-2.5">

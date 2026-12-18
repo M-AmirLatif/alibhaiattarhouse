@@ -75,26 +75,30 @@ export function QuickViewModal() {
         role="dialog"
         aria-modal="true"
         aria-label={quickViewProduct.name}
-        className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain bg-alabaster border border-warm-border shadow-2xl grid grid-cols-1 md:grid-cols-2"
+        className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain bg-alabaster border border-warm-border shadow-2xl flex flex-col"
       >
-        <button
-          type="button"
-          onClick={closeQuickView}
-          aria-label="Go back"
-          className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 bg-alabaster/95 text-espresso hover:text-gold-deep border border-warm-border text-[11px] uppercase tracking-[0.14em] font-medium"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back</span>
-        </button>
+        <div className="sticky top-0 z-20 flex items-center justify-between px-4 py-2.5 bg-ivory/95 backdrop-blur-sm border-b border-warm-border">
+          <button
+            type="button"
+            onClick={closeQuickView}
+            aria-label="Go back"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-alabaster text-espresso hover:text-gold-deep border border-warm-border text-[11px] uppercase tracking-[0.14em] font-medium"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={closeQuickView}
-          aria-label="Close quick view"
-          className="absolute top-3 right-3 z-20 p-2 bg-alabaster/90 text-espresso hover:text-gold-deep border border-warm-border"
-        >
-          <X className="w-4 h-4" />
-        </button>
+          <button
+            type="button"
+            onClick={closeQuickView}
+            aria-label="Close quick view"
+            className="p-2 bg-alabaster text-espresso hover:text-gold-deep border border-warm-border"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2">
 
         {/* Image Gallery */}
         <div className="bg-sand p-4 flex flex-col gap-3">
@@ -275,6 +279,7 @@ export function QuickViewModal() {
               View Full Details
             </Link>
           </div>
+        </div>
         </div>
       </div>
     </div>

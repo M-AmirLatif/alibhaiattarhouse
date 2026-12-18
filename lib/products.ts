@@ -1,3 +1,4 @@
+import { cache } from "react";
 import rawProducts from "@/data/products.json";
 import { CATEGORIES, type CategorySlug } from "@/lib/brand";
 import { getSupabasePublic, isSupabaseConfigured } from "@/lib/supabase";
@@ -192,7 +193,7 @@ export function mapProductToDbRow(p: Product, sortOrder = 0) {
   };
 }
 
-export async function fetchAllProducts(): Promise<Product[]> {
+export const fetchAllProducts = cache(async (): Promise<Product[]> => {
   if (!isSupabaseConfigured()) {
     return products;
   }
@@ -212,7 +213,7 @@ export async function fetchAllProducts(): Promise<Product[]> {
   } catch {
     return products;
   }
-}
+});
 
 export async function fetchProductBySlug(slug: string): Promise<Product | undefined> {
   const list = await fetchAllProducts();
