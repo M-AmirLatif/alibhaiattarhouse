@@ -11,10 +11,10 @@ interface PageHeroProps {
 }
 
 const CATEGORY_HERO_MAP: Record<string, string> = {
-  attars: "/images/banners/attars-ulama.jpg",
+  attars: "/images/banners/attars-heritage.jpg",
   "mens-attars": "/images/banners/mens-attars.jpg",
   "womens-attars": "/images/banners/womens-attars.jpg",
-  "unisex-attars": "/images/banners/attars-ulama.jpg",
+  "unisex-attars": "/images/banners/attars-heritage.jpg",
   "top-selling-ittars": "/images/banners/home-hero.jpg",
   "branded-perfumes": "/images/banners/branded-perfumes.jpg",
   "mens-perfumes": "/images/banners/branded-perfumes.jpg",
@@ -22,7 +22,7 @@ const CATEGORY_HERO_MAP: Record<string, string> = {
   "unisex-perfumes": "/images/banners/branded-perfumes.jpg",
   "janan-perfumes": "/images/banners/branded-perfumes.jpg",
   oud: "/images/banners/oud-heritage.jpg",
-  "everyday-oud": "/images/banners/everyday-oud.jpg",
+  "everyday-oud": "/images/banners/oud-heritage.jpg",
   "traditional-oud": "/images/banners/oud-heritage.jpg",
   "premium-oud-oil": "/images/banners/oud-heritage.jpg",
   tasbeeh: "/images/banners/accessories.jpg",

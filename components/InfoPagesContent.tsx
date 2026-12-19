@@ -104,7 +104,7 @@ export function ContactContent() {
             ? "رائیونڈ میں ہماری دکان پر تشریف لائیں یا واٹس ایپ پر ملک بھر سے آرڈر کریں۔"
             : "We welcome walk-in visitors in Raiwind and nationwide orders via WhatsApp."
         }
-        image="/images/banners/attars-ulama.jpg"
+        image="/images/banners/attars-heritage.jpg"
         backHref="/"
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
