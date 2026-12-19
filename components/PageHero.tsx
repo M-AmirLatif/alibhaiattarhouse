@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { BackButton } from "@/components/BackButton";
-import { PosterFrameOverlay } from "@/components/PosterCornerOrnament";
 
 interface PageHeroProps {
   title: string;
@@ -50,14 +49,12 @@ export function PageHero({
           alt={title}
           fill
           priority
-          quality={100}
+          unoptimized
           sizes="100vw"
-          className="object-cover object-center opacity-95 brightness-105"
+          className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/45 to-espresso/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-espresso/65 via-espresso/35 to-espresso/75" />
       </div>
-
-      <PosterFrameOverlay />
 
       <div className="relative z-20 w-full max-w-5xl mx-auto px-6 sm:px-10 py-10 sm:py-14">
         <div className="mb-4 sm:mb-5">

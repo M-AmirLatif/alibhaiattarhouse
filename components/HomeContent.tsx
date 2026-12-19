@@ -10,7 +10,6 @@ import { ScentQuiz } from "@/components/ScentQuiz";
 import { useLanguage } from "@/components/LanguageContext";
 import { useAdminMode } from "@/components/AdminModeContext";
 import { ProductCornerLogo } from "@/components/ProductCornerLogo";
-import { PosterFrameOverlay } from "@/components/PosterCornerOrnament";
 
 interface HomeContentProps {
   allProducts: Product[];
@@ -101,7 +100,7 @@ export function HomeContent({
 
       {!isAdmin && (
         <>
-          {/* Luxury Mughal Gold Flex Poster Hero */}
+          {/* Luxury Full-HD Flex Poster Hero */}
           <section className="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] bg-espresso text-ivory flex items-center justify-center overflow-hidden border-b border-gold/40">
             <div className="absolute inset-0">
               <Image
@@ -109,14 +108,12 @@ export function HomeContent({
                 alt="Ali Bhai Attar House Pure Attars and Oud"
                 fill
                 priority
-                quality={100}
+                unoptimized
                 sizes="100vw"
-                className="object-cover object-center opacity-95 brightness-105"
+                className="object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/45 to-espresso/88" />
+              <div className="absolute inset-0 bg-gradient-to-b from-espresso/65 via-espresso/35 to-espresso/75" />
             </div>
-
-            <PosterFrameOverlay />
 
             <div className="relative z-20 max-w-4xl mx-auto px-6 sm:px-10 py-14 sm:py-20 w-full text-center flex flex-col items-center">
               <div className="space-y-4 sm:space-y-5 flex flex-col items-center">
