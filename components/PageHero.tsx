@@ -11,26 +11,26 @@ interface PageHeroProps {
 }
 
 const CATEGORY_HERO_MAP: Record<string, string> = {
-  attars: "/images/products/attars/6th.jpg",
-  "mens-attars": "/images/products/attars/2nd.jpg",
-  "womens-attars": "/images/products/attars/9th.jpg",
-  "unisex-attars": "/images/products/attars/4th.jpg",
-  "top-selling-ittars": "/images/products/attars/27th.jpg",
-  "branded-perfumes": "/images/products/attars/33rd.jpg",
-  "mens-perfumes": "/images/products/attars/21st.jpg",
-  "womens-perfumes": "/images/products/attars/24th.jpg",
-  "unisex-perfumes": "/images/products/attars/28th.jpg",
-  "janan-perfumes": "/images/products/oud/oud4.1.jpg",
-  oud: "/images/products/oud/oud1.1.jpg",
-  "everyday-oud": "/images/products/oud/oud1.1.jpg",
-  "traditional-oud": "/images/products/oud/oud2.1.jpg",
-  "premium-oud-oil": "/images/products/oud/oud3.1.jpg",
-  tasbeeh: "/images/products/tasbeeh/tasbih1.jpg",
-  "empty-bottles": "/images/products/empty-bottles/bottle1.jpg",
+  attars: "/images/banners/attars-ulama.jpg",
+  "mens-attars": "/images/banners/mens-attars.jpg",
+  "womens-attars": "/images/banners/womens-attars.jpg",
+  "unisex-attars": "/images/banners/attars-ulama.jpg",
+  "top-selling-ittars": "/images/banners/home-hero.jpg",
+  "branded-perfumes": "/images/banners/branded-perfumes.jpg",
+  "mens-perfumes": "/images/banners/branded-perfumes.jpg",
+  "womens-perfumes": "/images/banners/womens-perfumes.jpg",
+  "unisex-perfumes": "/images/banners/branded-perfumes.jpg",
+  "janan-perfumes": "/images/banners/branded-perfumes.jpg",
+  oud: "/images/banners/oud-heritage.jpg",
+  "everyday-oud": "/images/banners/everyday-oud.jpg",
+  "traditional-oud": "/images/banners/oud-heritage.jpg",
+  "premium-oud-oil": "/images/banners/oud-heritage.jpg",
+  tasbeeh: "/images/banners/accessories.jpg",
+  "empty-bottles": "/images/banners/accessories.jpg",
 };
 
-export function getHeroImageForCategory(slug: string, firstItemImage?: string): string {
-  return firstItemImage || CATEGORY_HERO_MAP[slug] || "/images/products/attars/2nd.jpg";
+export function getHeroImageForCategory(slug: string, _firstItemImage?: string): string {
+  return CATEGORY_HERO_MAP[slug] || "/images/banners/boutique-shop.jpg";
 }
 
 export function PageHero({
@@ -42,7 +42,7 @@ export function PageHero({
   backHref = "/",
 }: PageHeroProps) {
   return (
-    <section className="relative bg-espresso text-ivory overflow-hidden border-b border-gold/30">
+    <section className="relative min-h-[240px] sm:min-h-[300px] lg:min-h-[340px] flex items-center bg-espresso text-ivory overflow-hidden border-b border-gold/30">
       <div className="absolute inset-0">
         <Image
           src={image}
@@ -51,12 +51,12 @@ export function PageHero({
           priority
           quality={100}
           sizes="100vw"
-          className="object-cover object-center opacity-65 brightness-110 contrast-105"
+          className="object-cover object-[72%_center] sm:object-center opacity-90"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-espresso/92 via-espresso/55 to-espresso/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/50 to-espresso/15 sm:bg-gradient-to-r sm:from-espresso/88 sm:via-espresso/45 sm:to-transparent" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="mb-6">
           <BackButton fallbackHref={backHref} />
         </div>

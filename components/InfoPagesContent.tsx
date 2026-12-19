@@ -21,7 +21,7 @@ export function AboutContent() {
             ? "لاہور روڈ، رائیونڈ میں واقع ایک روایتی عطر اور پرفیوم ہاؤس — مناسب قیمتوں، خالص خوشبوؤں اور بہترین کسٹمر سروس کے لیے معروف۔"
             : `A traditional attar and perfume house on ${BRAND.address}, built on honest pricing, original fragrances, and attentive customer care.`
         }
-        image="/images/products/attars/4th.jpg"
+        image="/images/banners/boutique-shop.jpg"
         backHref="/"
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
@@ -104,7 +104,7 @@ export function ContactContent() {
             ? "رائیونڈ میں ہماری دکان پر تشریف لائیں یا واٹس ایپ پر ملک بھر سے آرڈر کریں۔"
             : "We welcome walk-in visitors in Raiwind and nationwide orders via WhatsApp."
         }
-        image="/images/products/attars/6th.jpg"
+        image="/images/banners/attars-ulama.jpg"
         backHref="/"
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
@@ -236,7 +236,7 @@ export function FaqsContent() {
       <PageHero
         eyebrow={isUr ? "مدد مرکز" : "Help Center"}
         title={isUr ? "اکثر پوچھے گئے سوالات" : "Frequently Asked Questions"}
-        image="/images/products/oud/oud1.1.jpg"
+        image="/images/banners/oud-heritage.jpg"
         backHref="/"
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
@@ -265,7 +265,7 @@ export function DeliveryReturnsContent() {
       <PageHero
         eyebrow={isUr ? "شپنگ پالیسی" : "Shipping Policy"}
         title={isUr ? "ڈیلیوری اور واپسی" : "Delivery & Returns"}
-        image="/images/products/empty-bottles/bottle1.jpg"
+        image="/images/banners/accessories.jpg"
         backHref="/"
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
@@ -318,7 +318,7 @@ export function PrivacyTermsContent() {
       <PageHero
         eyebrow={isUr ? "پالیسیاں" : "Policies"}
         title={isUr ? "پرائیویسی اور شرائط" : "Privacy & Terms"}
-        image="/images/products/attars/3rd.jpg"
+        image="/images/banners/home-hero.jpg"
         backHref="/"
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">

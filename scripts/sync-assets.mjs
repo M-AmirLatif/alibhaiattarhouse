@@ -67,5 +67,9 @@ const productCount = syncDirectory(
   path.join(ASSETS_DIR, "products"),
   path.join(PUBLIC_IMAGES_DIR, "products")
 );
+const bannerCount = syncDirectory(
+  path.join(ASSETS_DIR, "banners"),
+  path.join(PUBLIC_IMAGES_DIR, "banners")
+);
 
-console.log(`Synced ${logoCount} logo files and ${productCount} product photos to public/images.`);
+console.log(`Synced ${logoCount} logo files, ${productCount} product photos, and ${bannerCount} banner posters to public/images.`);
