@@ -42,7 +42,7 @@ export function PageHero({
   backHref = "/",
 }: PageHeroProps) {
   return (
-    <section className="relative min-h-[240px] sm:min-h-[300px] lg:min-h-[340px] flex items-center bg-espresso text-ivory overflow-hidden border-b border-gold/30">
+    <section className="relative min-h-[250px] sm:min-h-[340px] lg:min-h-[420px] flex items-center bg-espresso text-ivory overflow-hidden border-b border-gold/30">
       <div className="absolute inset-0">
         <Image
           src={image}
@@ -51,7 +51,7 @@ export function PageHero({
           priority
           quality={100}
           sizes="100vw"
-          className="object-cover object-[72%_center] sm:object-center opacity-90"
+          className="object-cover object-[72%_20%] sm:object-[center_18%] opacity-90"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/50 to-espresso/15 sm:bg-gradient-to-r sm:from-espresso/88 sm:via-espresso/45 sm:to-transparent" />
       </div>
