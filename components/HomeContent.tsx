@@ -10,6 +10,7 @@ import { ScentQuiz } from "@/components/ScentQuiz";
 import { useLanguage } from "@/components/LanguageContext";
 import { useAdminMode } from "@/components/AdminModeContext";
 import { ProductCornerLogo } from "@/components/ProductCornerLogo";
+import { PosterFrameOverlay } from "@/components/PosterCornerOrnament";
 
 interface HomeContentProps {
   allProducts: Product[];
@@ -100,8 +101,8 @@ export function HomeContent({
 
       {!isAdmin && (
         <>
-          {/* Luxury Black, Gold & White Cinematic Hero */}
-          <section className="relative min-h-[68vh] sm:min-h-[82vh] bg-espresso text-ivory flex items-end sm:items-center overflow-hidden">
+          {/* Luxury Mughal Gold Flex Poster Hero */}
+          <section className="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] bg-espresso text-ivory flex items-center justify-center overflow-hidden border-b border-gold/40">
             <div className="absolute inset-0">
               <Image
                 src="/images/banners/home-hero.jpg"
@@ -110,26 +111,31 @@ export function HomeContent({
                 priority
                 quality={100}
                 sizes="100vw"
-                className="object-cover object-[72%_center] sm:object-center opacity-90"
+                className="object-cover object-center opacity-95 brightness-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-espresso/92 via-espresso/55 to-espresso/15 sm:bg-gradient-to-r sm:from-espresso/90 sm:via-espresso/45 sm:to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/45 to-espresso/88" />
             </div>
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
-              <div className="max-w-2xl space-y-6">
-                <p className="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold-light">
+            <PosterFrameOverlay />
+
+            <div className="relative z-20 max-w-4xl mx-auto px-6 sm:px-10 py-14 sm:py-20 w-full text-center flex flex-col items-center">
+              <div className="space-y-4 sm:space-y-5 flex flex-col items-center">
+                <p className="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-gold-light/95 font-medium drop-shadow">
                   {t("heroEyebrow")}
                 </p>
-                <h1 className="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.06] tracking-wide text-ivory">
+                <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-wide text-gold-light drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] uppercase">
                   {t("heroTitle")}
                 </h1>
-                <p className="text-sm sm:text-base text-ivory/85 leading-relaxed max-w-xl">
+                <p className="text-xs sm:text-base text-ivory/95 leading-relaxed max-w-xl drop-shadow">
                   {t("heroSubtitle")}
                 </p>
-                <div className="flex flex-wrap items-center gap-4 pt-2">
+                <div className="inline-block px-4 py-1.5 border border-gold/60 bg-espresso/75 backdrop-blur-xs text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gold-light font-medium">
+                  Free Sample On Every Order • Delivered Nationwide
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
                   <Link
                     href="/shop"
-                    className="inline-flex items-center justify-center px-8 py-3.5 border border-gold text-gold-light hover:bg-gold hover:text-espresso text-xs uppercase tracking-[0.22em] font-semibold transition-colors"
+                    className="inline-flex items-center justify-center px-7 sm:px-8 py-3 border border-gold text-gold-light bg-espresso/70 hover:bg-gold hover:text-espresso text-xs uppercase tracking-[0.22em] font-semibold transition-colors"
                   >
                     {t("shopNow")}
                   </Link>
@@ -137,9 +143,9 @@ export function HomeContent({
                     href={whatsappHeroUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold transition-colors shadow-lg"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4 shrink-0" />
                     <span>{t("orderOnWhatsapp")}</span>
                   </a>
                 </div>
