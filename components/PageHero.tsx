@@ -8,7 +8,35 @@ interface PageHeroProps {
   description?: string;
   image: string;
   backHref?: string;
+  posterKey?: string;
 }
+
+const READY_MADE_POSTERS: Record<string, { desktop: string; mobile: string }> = {
+  shop: {
+    desktop: "/images/banners/shop-desktop.webp",
+    mobile: "/images/banners/shop-mobile.webp",
+  },
+  attars: {
+    desktop: "/images/banners/attars-desktop.webp",
+    mobile: "/images/banners/attars-mobile.webp",
+  },
+  "mens-attars": {
+    desktop: "/images/banners/mens-attars-desktop.webp",
+    mobile: "/images/banners/mens-attars-mobile.webp",
+  },
+  "womens-attars": {
+    desktop: "/images/banners/womens-attars-desktop.webp",
+    mobile: "/images/banners/womens-attars-mobile.webp",
+  },
+  "unisex-attars": {
+    desktop: "/images/banners/unisex-attars-desktop.webp",
+    mobile: "/images/banners/unisex-attars-mobile.webp",
+  },
+  "top-selling-ittars": {
+    desktop: "/images/banners/top-selling-ittars-desktop.webp",
+    mobile: "/images/banners/top-selling-ittars-mobile.webp",
+  },
+};
 
 const CATEGORY_HERO_MAP: Record<string, string> = {
   attars: "/images/banners/attars-heritage.jpg",
@@ -40,7 +68,41 @@ export function PageHero({
   description,
   image,
   backHref = "/",
+  posterKey,
 }: PageHeroProps) {
+  const readyPoster = posterKey ? READY_MADE_POSTERS[posterKey] : undefined;
+
+  if (readyPoster) {
+    return (
+      <section className="bg-[#0e0b09] text-ivory overflow-hidden border-b border-gold/40">
+        <h1 className="sr-only">{title}</h1>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2">
+          <BackButton fallbackHref={backHref} />
+        </div>
+        <div className="w-full max-w-7xl mx-auto">
+          <Image
+            src={readyPoster.desktop}
+            alt={title}
+            width={1920}
+            height={1080}
+            priority
+            unoptimized
+            className="hidden sm:block w-full h-auto"
+          />
+          <Image
+            src={readyPoster.mobile}
+            alt={title}
+            width={1080}
+            height={1350}
+            priority
+            unoptimized
+            className="sm:hidden w-full h-auto"
+          />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="bg-espresso text-ivory overflow-hidden border-b border-gold/40">
       {/* Integrated Poster Header Info (above product visual — never covering bottles) */}

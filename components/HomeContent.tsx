@@ -100,41 +100,32 @@ export function HomeContent({
 
       {!isAdmin && (
         <>
-          {/* Luxury Full-HD Flex Poster Hero */}
-          <section className="bg-espresso text-ivory overflow-hidden border-b border-gold/40">
-            {/* Integrated Poster Header Info (above product visual — never covering bottles) */}
-            <div className="max-w-4xl mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-5 sm:pb-7 text-center flex flex-col items-center space-y-2.5 sm:space-y-3.5">
-              <p className="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-gold-light font-semibold">
-                {t("heroEyebrow")}
-              </p>
-              <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-wide text-gold-light uppercase">
-                {t("heroTitle")}
-              </h1>
-              <p className="text-xs sm:text-base text-ivory/90 leading-relaxed max-w-xl">
-                {t("heroSubtitle")}
-              </p>
-              <div className="inline-block px-4 py-1.5 border border-gold/70 bg-espresso text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gold-light font-medium">
-                Free Sample On Every Order • Delivered Nationwide
-              </div>
-            </div>
-
-            {/* Full-Lighted Full-HD Poster Visual */}
-            <div className="relative w-full max-w-6xl mx-auto aspect-[16/9] sm:aspect-[21/9] overflow-hidden">
+          {/* Ready-Made Full-HD Responsive Posters (Desktop 16:9 + Mobile 4:5) */}
+          <section className="bg-[#0e0b09] text-ivory overflow-hidden border-b border-gold/40">
+            <h1 className="sr-only">{t("heroTitle")}</h1>
+            <div className="w-full max-w-7xl mx-auto">
               <Image
-                src="/images/banners/home-hero.jpg"
-                alt="Ali Bhai Attar House Pure Attars and Oud"
-                fill
+                src="/images/banners/home-desktop.webp"
+                alt="Ali Bhai Attar House — Pure Attars & Traditional Oud"
+                width={1920}
+                height={1080}
                 priority
                 unoptimized
-                sizes="(max-width: 1280px) 100vw, 1152px"
-                className="object-cover object-center brightness-110 contrast-105 saturate-110"
+                className="hidden sm:block w-full h-auto"
               />
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-espresso to-transparent" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-espresso/80 to-transparent" />
+              <Image
+                src="/images/banners/home-mobile.webp"
+                alt="Ali Bhai Attar House — Pure Attars & Traditional Oud"
+                width={1080}
+                height={1350}
+                priority
+                unoptimized
+                className="sm:hidden w-full h-auto"
+              />
             </div>
 
             {/* Action Buttons Below Poster */}
-            <div className="max-w-4xl mx-auto px-5 py-5 sm:py-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <div className="max-w-4xl mx-auto px-5 py-4 sm:py-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <Link
                 href="/shop"
                 className="inline-flex items-center justify-center px-7 sm:px-8 py-3 border border-gold text-gold-light bg-espresso hover:bg-gold hover:text-espresso text-xs uppercase tracking-[0.22em] font-semibold transition-colors"

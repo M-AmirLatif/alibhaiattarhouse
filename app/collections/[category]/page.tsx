@@ -38,6 +38,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         description={info.description}
         image={heroImage}
         backHref="/shop"
+        posterKey={info.slug}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <ShopCatalog products={items} fixedCategory={info.slug as CategorySlug} />
