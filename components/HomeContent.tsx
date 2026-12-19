@@ -101,52 +101,55 @@ export function HomeContent({
       {!isAdmin && (
         <>
           {/* Luxury Full-HD Flex Poster Hero */}
-          <section className="relative min-h-[520px] sm:min-h-[580px] lg:min-h-[620px] bg-espresso text-ivory flex items-end sm:items-center overflow-hidden border-b border-gold/40">
-            <div className="absolute inset-0">
+          <section className="bg-espresso text-ivory overflow-hidden border-b border-gold/40">
+            {/* Integrated Poster Header Info (above product visual — never covering bottles) */}
+            <div className="max-w-4xl mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-5 sm:pb-7 text-center flex flex-col items-center space-y-2.5 sm:space-y-3.5">
+              <p className="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-gold-light font-semibold">
+                {t("heroEyebrow")}
+              </p>
+              <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-wide text-gold-light uppercase">
+                {t("heroTitle")}
+              </h1>
+              <p className="text-xs sm:text-base text-ivory/90 leading-relaxed max-w-xl">
+                {t("heroSubtitle")}
+              </p>
+              <div className="inline-block px-4 py-1.5 border border-gold/70 bg-espresso text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gold-light font-medium">
+                Free Sample On Every Order • Delivered Nationwide
+              </div>
+            </div>
+
+            {/* Full-Lighted Full-HD Poster Visual */}
+            <div className="relative w-full max-w-6xl mx-auto aspect-[16/9] sm:aspect-[21/9] overflow-hidden">
               <Image
                 src="/images/banners/home-hero.jpg"
                 alt="Ali Bhai Attar House Pure Attars and Oud"
                 fill
                 priority
                 unoptimized
-                sizes="100vw"
-                className="object-cover object-[70%_center] sm:object-center brightness-110 contrast-105 saturate-110"
+                sizes="(max-width: 1280px) 100vw, 1152px"
+                className="object-cover object-center brightness-110 contrast-105 saturate-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/25 via-55% to-transparent sm:bg-gradient-to-r sm:from-espresso/85 sm:via-espresso/30 sm:via-45% sm:to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-espresso to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-espresso/80 to-transparent" />
             </div>
 
-            <div className="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-16 w-full">
-              <div className="max-w-xl space-y-3.5 sm:space-y-5 text-left">
-                <p className="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-gold-light font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                  {t("heroEyebrow")}
-                </p>
-                <h1 className="font-serif-display text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-wide text-gold-light drop-shadow-[0_3px_12px_rgba(0,0,0,0.95)] uppercase">
-                  {t("heroTitle")}
-                </h1>
-                <p className="text-xs sm:text-base text-ivory leading-relaxed max-w-lg drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-                  {t("heroSubtitle")}
-                </p>
-                <div className="inline-block px-3.5 py-1.5 border border-gold/70 bg-espresso/80 text-[10px] sm:text-xs uppercase tracking-[0.16em] text-gold-light font-medium">
-                  Free Sample On Every Order • Delivered Nationwide
-                </div>
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
-                  <Link
-                    href="/shop"
-                    className="inline-flex items-center justify-center px-7 sm:px-8 py-3 border border-gold text-gold-light bg-espresso/85 hover:bg-gold hover:text-espresso text-xs uppercase tracking-[0.22em] font-semibold transition-colors"
-                  >
-                    {t("shopNow")}
-                  </Link>
-                  <a
-                    href={whatsappHeroUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold transition-colors shadow-lg"
-                  >
-                    <MessageCircle className="w-4 h-4 shrink-0" />
-                    <span>{t("orderOnWhatsapp")}</span>
-                  </a>
-                </div>
-              </div>
+            {/* Action Buttons Below Poster */}
+            <div className="max-w-4xl mx-auto px-5 py-5 sm:py-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <Link
+                href="/shop"
+                className="inline-flex items-center justify-center px-7 sm:px-8 py-3 border border-gold text-gold-light bg-espresso hover:bg-gold hover:text-espresso text-xs uppercase tracking-[0.22em] font-semibold transition-colors"
+              >
+                {t("shopNow")}
+              </Link>
+              <a
+                href={whatsappHeroUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 bg-[#1e7e48] hover:bg-[#166337] text-white text-xs uppercase tracking-[0.2em] font-semibold transition-colors shadow-lg"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>{t("orderOnWhatsapp")}</span>
+              </a>
             </div>
           </section>
 
